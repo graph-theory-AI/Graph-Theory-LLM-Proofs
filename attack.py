@@ -100,6 +100,34 @@ TIER_MULTIPLIER = {"default": 1.0, "flex": 0.5, "batch": 0.5, "priority": 2.0}
 WINDOW_MODELS = {"gpt-6.2-astra", "gpt-6.2-sol", "gpt-6.1-terra", "gpt-6-luna"}
 WINDOW_FACTOR = {"8h": 0.6, "2h": 0.7}
 WINDOW: str | None = None
+# Optional wall-clock deadline (epoch seconds, --deadline): every call must finish
+# before it, so the window is chosen per call from the time left (see choose_window).
+DEADLINE: float | None = None
+# Per-call reserve floor from the command line; overrides the wallet's
+# conservative_max_usd_per_call (lets a wallet block an older process that
+# still reads that field, while this one keeps working).
+RESERVE_FLOOR_USD: float | None = None
+_UNSET = object()
+
+
+def choose_window():
+    """The completion window for a call started now: "8h", "2h", None (standard) or "stop".
+
+    Without --deadline this is the configured WINDOW. With it, the cheapest window
+    whose target completion (plus 30 min margin) still falls before the deadline;
+    standard rates in the last stretch (a pro call takes ~15-40 min); "stop" when
+    not even that fits.
+    """
+    if DEADLINE is None or MODEL not in WINDOW_MODELS:
+        return WINDOW
+    left = DEADLINE - time.time()
+    if left >= 8.5 * 3600:
+        return "8h"
+    if left >= 2.5 * 3600:
+        return "2h"
+    if left >= 3600:
+        return None
+    return "stop"
 
 # Built-in web_search tool: $10 per 1K calls (pricing page, 2026-11-30); the
 # search content tokens are billed as model tokens and are already in `usage`.
@@ -273,14 +301,15 @@ def remaining(spend: dict) -> dict:
     }
 
 
-def tier_mult() -> float:
-    if WINDOW:
-        return WINDOW_FACTOR[WINDOW]
+def tier_mult(window=_UNSET) -> float:
+    w = WINDOW if window is _UNSET else window
+    if w:
+        return WINDOW_FACTOR[w]
     return TIER_MULTIPLIER.get(SERVICE_TIER, 1.0)
 
 
-def price_usd(input_tokens: int, output_tokens: int, cached_tokens: int = 0) -> float:
-    mult = tier_mult()
+def price_usd(input_tokens: int, output_tokens: int, cached_tokens: int = 0, window=_UNSET) -> float:
+    mult = tier_mult(window)
     long_ctx = input_tokens > PRICE["long_threshold"]
     uncached = max(input_tokens - cached_tokens, 0)
     if long_ctx:
@@ -296,23 +325,22 @@ def price_usd(input_tokens: int, output_tokens: int, cached_tokens: int = 0) -> 
     )
 
 
-def hard_ceiling_usd(max_output_tokens: int, assumed_input: int = 30_000) -> float:
+def hard_ceiling_usd(max_output_tokens: int, assumed_input: int = 30_000, window=_UNSET) -> float:
     """Worst-case bill if the call fills max_output_tokens (short-context rates)."""
-    return price_usd(assumed_input, max_output_tokens)
+    return price_usd(assumed_input, max_output_tokens, window=window)
 
 
-def reserve_amount(max_output_tokens: int, spend: dict) -> float:
-    return max(
-        spend.get("conservative_max_usd_per_call", 3.5),
-        hard_ceiling_usd(max_output_tokens) * 1.15,
-    )
+def reserve_amount(max_output_tokens: int, spend: dict, window=_UNSET) -> float:
+    floor = (RESERVE_FLOOR_USD if RESERVE_FLOOR_USD is not None
+             else spend.get("conservative_max_usd_per_call", 3.5))
+    return max(floor, hard_ceiling_usd(max_output_tokens, window=window) * 1.15)
 
 
-def try_reserve(max_output_tokens: int) -> tuple[bool, float, dict]:
+def try_reserve(max_output_tokens: int, window=_UNSET) -> tuple[bool, float, dict]:
     """Atomically reserve worst-case USD for one in-flight call."""
     with SpendLock():
         spend = load_spend()
-        amount = reserve_amount(max_output_tokens, spend)
+        amount = reserve_amount(max_output_tokens, spend, window)
         rem = remaining(spend)
         if spend.get("stopped"):
             return False, amount, rem
@@ -608,15 +636,26 @@ def more_open_records() -> list[dict]:
 LANDMARK_PATH = CATALOG / "landmark_2026_12.json"
 
 
+SECOND_SUFFIX = "__b"
+
+
 def landmark_index() -> dict[str, dict]:
     data = json.loads(LANDMARK_PATH.read_text())
     return {it["id"]: it for it in data["items"]}
 
 
+def landmark_item(rec_id: str) -> dict:
+    return landmark_index()[rec_id.removesuffix(SECOND_SUFFIX)]
+
+
 def landmark_records() -> list[dict]:
     """Important unsolved problems (Bondy–Murty + OpenProblemGarden), in the import's priority order."""
     rows = []
-    for it in sorted(landmark_index().values(), key=lambda x: x["rank"]):
+    items = sorted(landmark_index().values(), key=lambda x: x["rank"])
+    # After every problem has had one attempt: an independent second attempt on the
+    # top band (Bondy–Murty, OPG Outstanding/High), same prompt, id `<id>__b`.
+    second = [dict(it, id=it["id"] + SECOND_SUFFIX) for it in items if it["band"] == 0]
+    for it in items + second:
         rows.append(
             {
                 "id": it["id"],
@@ -1027,8 +1066,8 @@ For this problem the JSON block must also contain these keys:
 
 
 def fetch_landmark_dossier(rec: dict) -> dict:
-    it = landmark_index()[rec["id"]]
-    return {"id": it["id"], "url": it.get("canonical_url") or "", "source": "landmark",
+    it = landmark_item(rec["id"])
+    return {"id": rec["id"], "url": it.get("canonical_url") or "", "source": "landmark",
             "arxiv_id": None, "page_text": "", "abstract": "", "status": it["review"]["status"],
             "item": it}
 
@@ -1276,7 +1315,7 @@ def usage_from_response(resp) -> dict:
     }
 
 
-def call_sol(prompt: str, max_output_tokens: int, timeout_s: int):
+def call_sol(prompt: str, max_output_tokens: int, timeout_s: int, window=_UNSET):
     from openai import OpenAI
 
     client = OpenAI(timeout=timeout_s)
@@ -1294,12 +1333,13 @@ def call_sol(prompt: str, max_output_tokens: int, timeout_s: int):
     )
     if CORPUS in WEB_CORPORA:
         kwargs["tools"] = [{"type": "web_search", "filters": {"blocked_domains": WEB_SEARCH_BLOCKED}}]
-    if WINDOW:
+    win = WINDOW if window is _UNSET else window
+    if win:
         kwargs["service_tier"] = "default"
-        kwargs["extra_body"] = {"background_options": {"completion_window": WINDOW}}
+        kwargs["extra_body"] = {"background_options": {"completion_window": win}}
     elif SERVICE_TIER != "default":
         kwargs["service_tier"] = SERVICE_TIER
-    poll_s = 60 if WINDOW else 8
+    poll_s = 60 if win else 8
     last_exc: Exception | None = None
     for attempt in range(8):
         try:
@@ -1307,7 +1347,7 @@ def call_sol(prompt: str, max_output_tokens: int, timeout_s: int):
                 resp = client.responses.create(background=True, **kwargs)
                 background = True
             except Exception as exc:  # noqa: BLE001
-                if WINDOW:  # a window request only exists in background: never fall back to a sync call
+                if win:  # a window request only exists in background: never fall back to a sync call
                     raise
                 log(f"background create failed ({exc}); retrying synchronously")
                 resp = client.responses.create(**kwargs)
@@ -1326,7 +1366,7 @@ def call_sol(prompt: str, max_output_tokens: int, timeout_s: int):
                     except Exception as exc:  # noqa: BLE001 -- transient poll failure: the response lives on
                         log(f"  … {rid} poll failed ({exc}); retrying")
                         continue
-                    if not WINDOW or int(time.time() - t0) % 1800 < poll_s:
+                    if not win or int(time.time() - t0) % 1800 < poll_s:
                         log(f"  … {rid} status={resp.status}  {int(time.time()-t0)}s")
             return resp
         except Exception as exc:  # noqa: BLE001
@@ -1419,7 +1459,11 @@ def attack_one(rec: dict, max_out: int, timeout_s: int, force: bool = False) -> 
     """Attack one record. Returns a short status tag."""
     out_dir = ATTACKS / rec["id"]
     out_dir.mkdir(parents=True, exist_ok=True)
-    ok, reserved, rem = try_reserve(max_out)
+    win = choose_window()
+    if win == "stop":
+        log(f"STOP {rec['id']}: too close to the deadline for any call")
+        return "deadline"
+    ok, reserved, rem = try_reserve(max_out, win)
     if not ok:
         log(f"STOP {rec['id']}: {rem.get('stop_reason')}")
         return "budget"
@@ -1461,8 +1505,8 @@ def attack_one(rec: dict, max_out: int, timeout_s: int, force: bool = False) -> 
                     },
                     "started": utc_now(),
                     "model": MODEL,
-                    "service_tier": "default" if WINDOW else SERVICE_TIER,
-                    "completion_window": WINDOW,
+                    "service_tier": "default" if MODEL in WINDOW_MODELS else SERVICE_TIER,
+                    "completion_window": win,
                     "tools": ["web_search"] if CORPUS in WEB_CORPORA else [],
                     "corpus": CORPUS,
                     "reasoning": {"effort": "max", "mode": "pro"},
@@ -1472,11 +1516,11 @@ def attack_one(rec: dict, max_out: int, timeout_s: int, force: bool = False) -> 
             + "\n"
         )
         t0 = time.time()
-        resp = call_sol(prompt, max_output_tokens=max_out, timeout_s=timeout_s)
+        resp = call_sol(prompt, max_output_tokens=max_out, timeout_s=timeout_s, window=win)
         elapsed = time.time() - t0
         usage = usage_from_response(resp)
         usage["web_search_calls"] = web_search_calls(resp)
-        usd = price_usd(usage["input_tokens"], usage["output_tokens"], usage["cached_tokens"])
+        usd = price_usd(usage["input_tokens"], usage["output_tokens"], usage["cached_tokens"], window=win)
         usd += usage["web_search_calls"] * WEB_SEARCH_USD_PER_CALL
         spend = load_spend()
         text = getattr(resp, "output_text", None) or ""
@@ -1562,7 +1606,7 @@ def cmd_run(args: argparse.Namespace) -> None:
             timeout_s=args.timeout,
             force=bool(args.id),
         )
-        if tag == "budget":
+        if tag in ("budget", "deadline"):
             break
 
 
@@ -1578,7 +1622,10 @@ def _sweep_worker(deadline: float, max_out: int, timeout_s: int) -> None:
     while time.time() < deadline:
         spend = load_spend()
         rem = remaining(spend)
-        need_eur = usd_to_eur(spend.get("conservative_max_usd_per_call", 3.5), spend)
+        win = choose_window()
+        if win == "stop":
+            return
+        need_eur = usd_to_eur(reserve_amount(max_out, spend, win), spend)
         if rem["remaining_usable_eur"] < need_eur:
             if rem["in_flight"] == 0:
                 return
@@ -1601,6 +1648,9 @@ def _sweep_worker(deadline: float, max_out: int, timeout_s: int) -> None:
         if rec is None:
             return
         tag = attack_one(rec, max_out=max_out, timeout_s=timeout_s, force=False)
+        if tag == "deadline":
+            _unclaim(rec["id"])
+            return
         if tag == "budget":
             _unclaim(rec["id"])
             time.sleep(10)
@@ -1801,7 +1851,7 @@ def configure(args: argparse.Namespace) -> None:
     The OPG campaign keeps its own output directory, budget and ledger so it
     cannot disturb the arXiv/Sol artifacts already in `attacks/`.
     """
-    global CORPUS, MODEL, PRICE, SERVICE_TIER, DONE_DIRS, WINDOW
+    global CORPUS, MODEL, PRICE, SERVICE_TIER, DONE_DIRS, WINDOW, DEADLINE, RESERVE_FLOOR_USD
     global ATTACKS, SPEND_PATH, LEDGER_PATH, LOCK_PATH, RESULTS_PATH
     CORPUS = getattr(args, "corpus", None) or "arxiv"
     MODEL = getattr(args, "model", None) or {
@@ -1823,6 +1873,9 @@ def configure(args: argparse.Namespace) -> None:
             raise SystemExit(f"--window {WINDOW} needs the standard tier, not {SERVICE_TIER!r}")
     elif win not in ("auto", "none"):
         raise SystemExit(f"{MODEL} has no discounted background window")
+    if getattr(args, "deadline", None):
+        DEADLINE = datetime.fromisoformat(args.deadline).timestamp()
+    RESERVE_FLOOR_USD = getattr(args, "reserve_usd", None)
     if WINDOW and hasattr(args, "timeout"):
         args.timeout = max(args.timeout, (int(WINDOW[:-1]) + 1) * 3600)
     def _abs(value: str) -> Path:
@@ -1869,6 +1922,11 @@ def main() -> None:
     common.add_argument("--window", choices=["auto", "8h", "2h", "none"], default="auto",
                         help="background completion window for models without Flex (gpt-6.2-*): "
                              "auto = 8h (40%% off); 2h = 30%% off; none = standard rates")
+    common.add_argument("--deadline", help="ISO time with offset, e.g. 2026-11-30T23:45+01:00: every call must "
+                        "finish before it; the window (8h, 2h, standard) is picked per call from the time left, "
+                        "and no call starts when not even standard fits")
+    common.add_argument("--reserve-usd", type=float,
+                        help="per-call reserve floor, overriding the wallet's conservative_max_usd_per_call")
     common.add_argument("--service-tier", choices=sorted(TIER_MULTIPLIER), default="flex",
                         help="default flex: half the standard rate for the same model and "
                              "reasoning settings, which is the right trade for a batch sweep. "
