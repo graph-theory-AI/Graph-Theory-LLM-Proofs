@@ -1,0 +1,29 @@
+{
+  "verdict": "partial",
+  "confidence": "high",
+  "one_line": "For every fixed r \u2265 3, every 86R(4,r)-tough graph on at least three vertices with no induced K_{1,r} is Hamiltonian, where R is the ordinary Ramsey number.",
+  "would_publish": true,
+  "caveats": "The threshold depends on the excluded star. The proof uses Lemma 2.6 of Shan's November 2026 preprint; it does not establish a universal toughness threshold.",
+  "status_check": "partially_advanced",
+  "status_sources": [
+    "D. Bauer, H. J. Broersma and H. J. Veldman, Not every 2-tough graph is Hamiltonian, DOI:10.1016/S0166-218X(99)00141-9",
+    "Levi Segal and Jacques Verstraete, Polynomial Length Cycles In Tough Graphs, arXiv:2609.16398v2",
+    "Micha Christoph, Zach Hunter and Benny Sudakov, Thinning and sprinkling: from robust sampling to almost Hamiltonicity, arXiv:2609.30165",
+    "Songling Shan, Chv\u00e1tal's Toughness Conjecture for Dense Almost Regular Graphs, arXiv:2611.12519",
+    "Xiaoyao Huang, A Necessary and Sufficient Hall Condition for Hypergraphs, arXiv:2608.10193",
+    "Zhiyu Wang, Toughness Bounds for Fractional Hamiltonicity and Resistance Positivity, arXiv:2609.03412",
+    "Yong Lu, Qi Wu and Qiannan Zhou, Hamiltonian cycles in 7-tough (P_4 \u222a P_1)-free graphs, arXiv:2607.19862",
+    "Qiuyu Chen, Hamilton cycles in 1-tough graphs with no induced P_4 \u222a P_1, Euler project manuscript, October 3, 2026; accompanying Lean revision 69f3a96, no arXiv ID or DOI located",
+    "Tom\u00e1\u0161 Kaiser and Petr Vr\u00e1na, Hamilton cycles in line graphs of 3-hypergraphs, arXiv:2201.13115",
+    "Xiaofeng Gu, Hong-Jian Lai and Sulin Song, On Hamiltonian line graphs of hypergraphs, DOI:10.1002/jgt.22791"
+  ],
+  "new_relative_to": "Shan's Lemma 2.6 connects large parts of a partition. A clique-cover extension and a Ramsey\u2013matching argument give the excluded-star result without density or regularity assumptions. A second application gives a connectivity bound for line graphs of every fixed hypergraph rank, improving Kaiser\u2013Vr\u00e1na's stated rank-three bound from 52 to 31.",
+  "id": "bm-089",
+  "model": "gpt-6.2-astra",
+  "usd": 5.492518,
+  "eur": 5.689122,
+  "elapsed_s": 10196.5,
+  "status": "completed",
+  "response_id": "resp_0364704c78760374006b0d3b58341887d2a9b7a02f01872a9d",
+  "when": "2026-11-30T11:51:08Z"
+}

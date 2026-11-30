@@ -1,0 +1,32 @@
+{
+  "record": {
+    "id": "star_chromatic_index_of_cubic_graphs",
+    "tier": 1,
+    "score": 4,
+    "lean": "prove",
+    "status": "partial",
+    "title_md": "Star chromatic index of cubic graphs",
+    "paper": "Medium",
+    "source": "landmark",
+    "url": "http://www.openproblemgarden.org/op/star_chromatic_index_of_cubic_graphs"
+  },
+  "dossier_meta": {
+    "id": "star_chromatic_index_of_cubic_graphs",
+    "url": "http://www.openproblemgarden.org/op/star_chromatic_index_of_cubic_graphs",
+    "source": "landmark",
+    "arxiv_id": null,
+    "status": "partial"
+  },
+  "started": "2026-11-30T16:11:25Z",
+  "model": "gpt-6.2-astra",
+  "service_tier": "default",
+  "completion_window": "2h",
+  "tools": [
+    "web_search"
+  ],
+  "corpus": "landmark",
+  "reasoning": {
+    "effort": "max",
+    "mode": "pro"
+  }
+}

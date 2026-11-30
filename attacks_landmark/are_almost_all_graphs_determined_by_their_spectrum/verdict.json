@@ -1,0 +1,25 @@
+{
+  "verdict": "partial",
+  "confidence": "high",
+  "one_line": "The adjacency-only conjecture remains open, but with high probability every nonempty set of at most n/(100 log\u2082 n) edge edits changes the spectrum of G(n,1/2), and no cospectral mate has a rational orthogonal witness of height at most c\u221a(n/log n).",
+  "would_publish": true,
+  "caveats": "Distant mates without a small-height rational witness are not excluded. The matching upper bound on the edit radius is only for the characteristic polynomial modulo 2.",
+  "status_check": "partially_advanced",
+  "status_sources": [
+    "Ziqing Xiang, Almost all graphs are determined by their generalized spectrum, arXiv:2610.11047v2",
+    "Illya Koval and Matthew Kwan, Exponentially Many Graphs Are Determined By Their Spectrum, arXiv:2309.09788, DOI:10.1093/qmath/haae030",
+    "Da Zhao, Almost all graphs have no cospectral mates with height relative small to its order, arXiv:2604.02165v2",
+    "Wei Wang and Da Zhao, Almost all graphs have no cospectral mate with fixed level, arXiv:2509.05781",
+    "Alexander Van Werde, Finding all cospectral mates over a number field, arXiv:2608.12410",
+    "Zhipeng Lu, Integral saturation of adjacency-degree lattices, arXiv:2611.01838"
+  ],
+  "new_relative_to": "The first result gives an n/log n edit radius in the direction of Koval\u2013Kwan's conjectured linear radius, with no restriction on the conjugating matrix. The second improves the ordinary-cospectrality height range in Zhao's Theorem 1.2 from o((n/log n)^(1/10)) to c_p(n/log n)^(1/2).",
+  "id": "are_almost_all_graphs_determined_by_their_spectrum",
+  "model": "gpt-6.2-astra",
+  "usd": 1.97511,
+  "eur": 2.045809,
+  "elapsed_s": 8630.5,
+  "status": "completed",
+  "response_id": "resp_04ea1d6a063dcba9006b0d38a9546887d29cc4ae64d2a194c4",
+  "when": "2026-11-30T11:13:34Z"
+}

@@ -1,0 +1,24 @@
+{
+  "verdict": "partial",
+  "confidence": "high",
+  "one_line": "I prove that an outerplanarly drawn cycle is the only cycle in its radius-one neighborhood in a thrackle, and that radius two works if it is drawn as a standard odd musquash.",
+  "would_publish": true,
+  "caveats": "The neighborhoods are measured in graph distance, and the hypothesis concerns the drawing of the cycle. This does not improve the general edge bound or settle the even-cycle case.",
+  "status_check": "partially_advanced",
+  "status_sources": [
+    "D\u00e1niel G\u00e1bor Simon, Conway's thrackle conjecture: a new upper bound of 4n/3, arXiv:2610.31589v2",
+    "Tejasvi Singh Tomar, A thrackle on n vertices has fewer than 4n/3 edges, DOI:10.5281/zenodo.23549048",
+    "Truman Scoppetto, Another Brick in the Wall: A Computationally Assisted Proof of an Improved Upper Bound for Thrackles, arXiv:2610.17508",
+    "Eric Hanchen Jiang et al., Continual Graph Memory and Community Infrastructure for AI-Assisted Mathematical Discovery, arXiv:2610.02945v2",
+    "J\u00fcrgen Pammer, Rotation Systems and Good Drawings, DOI:10.3217/7hsbt-14135"
+  ],
+  "new_relative_to": "Cairns and Nikolayevsky, Outerplanar Thrackles, DOI:10.1007/s00373-010-1010-1, exclude a one-edge chord and ask about a two-edge path in Section 6, Problem 2. I exclude two- and three-edge paths for every outerplanarly drawn cycle. For a standard odd musquash I extend this to five-edge paths, using Misereh and Nikolayevsky, arXiv:1601.05562, and Pammer's small-case theorem.",
+  "id": "bm-031",
+  "model": "gpt-6.2-astra",
+  "usd": 2.368669,
+  "eur": 2.453455,
+  "elapsed_s": 11882.2,
+  "status": "completed",
+  "response_id": "resp_09f0fa2239362c5b006b0d3b576e6c87d2b0c5273eb00a684c",
+  "when": "2026-11-30T12:19:13Z"
+}

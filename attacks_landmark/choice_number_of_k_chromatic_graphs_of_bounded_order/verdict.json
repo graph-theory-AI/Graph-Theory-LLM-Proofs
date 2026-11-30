@@ -1,0 +1,24 @@
+{
+  "verdict": "partial",
+  "confidence": "high",
+  "one_line": "For graphs of order at most 4k, the maximum choice number is within O(log k) of the conjectured value floor(3k/2); for order at most 5k, its leading term is 8k/5.",
+  "would_publish": true,
+  "caveats": "The exact conjecture remains open. For m=4, the argument confines any counterexample to a complete multipartite profile with only O(log k) parts of size different from four.",
+  "status_check": "open",
+  "status_sources": [
+    "Jonathan A. Noel, Choosability of Graphs with Bounded Order: Ohba's Conjecture and Beyond, arXiv:1309.0225",
+    "Jonathan A. Noel, Douglas B. West, Hehui Wu, Xuding Zhu, Beyond Ohba's Conjecture: A bound on the choice number of k-chromatic graphs with n vertices, arXiv:1308.6739",
+    "H. A. Kierstead, Andrew Salmon, Ran Wang, On the choice number of complete multipartite graphs with part size four, arXiv:1407.3817",
+    "Noga Alon, Problems and results in Extremal Combinatorics -- IV, arXiv:2009.12692",
+    "Nandana K Vasudevan, K Somasundaram, N Narayanan, List-Coloring and Chromatic-Choosability -- A Dynamic Survey, arXiv:2606.31702"
+  ],
+  "new_relative_to": "For arbitrary part sizes, Noel\u2013West\u2013Wu\u2013Zhu give ceilings of (5k-1)/3 at order 4k and 2k at order 5k. Kierstead\u2013Salmon\u2013Wang give the exact 4k target for equal parts. The bounds here cover arbitrary profiles, and give the exact 4k target whenever at least C log(k+2) parts have size different from four.",
+  "id": "choice_number_of_k_chromatic_graphs_of_bounded_order",
+  "model": "gpt-6.2-astra",
+  "usd": 2.049565,
+  "eur": 2.122929,
+  "elapsed_s": 8869.4,
+  "status": "completed",
+  "response_id": "resp_0c0b528ed8614f16006b0d5d87a9a087d28c42824419e9256e",
+  "when": "2026-11-30T13:54:52Z"
+}

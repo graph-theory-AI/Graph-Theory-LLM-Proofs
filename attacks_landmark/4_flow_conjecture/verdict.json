@@ -1,0 +1,24 @@
+{
+  "verdict": "partial",
+  "confidence": "high",
+  "one_line": "Every finite bridgeless Petersen-minor-free graph with at most 16 odd-degree vertices per component has a nowhere-zero 4-flow, with no bound on the number or degrees of its even-degree vertices.",
+  "would_publish": true,
+  "caveats": "The proof is for the bounded-odd-vertex case only; the unrestricted conjecture remains open. I did not find this precise bound in the literature searched.",
+  "status_check": "partially_advanced",
+  "status_sources": [
+    "J\u00f3zsef Pint\u00e9r, Nowhere-zero 4-flows in graphs excluding a proper minor of the Petersen graph, arXiv:2607.22267v2",
+    "Yuta Inoue, Ken-ichi Kawarabayashi, Rintaro Matsuo, Atsuyuki Miyashita, Bojan Mohar, Tomohiro Sonobe, Three-edge-coloring apex cubic graphs, arXiv:2608.22870",
+    "Le Chen, Songling Shan, A characterization of edge-chromatic 3-critical graphs, arXiv:2606.27131v2",
+    "Yuta Inoue, Ken-ichi Kawarabayashi, Atsuyuki Miyashita, Bojan Mohar, Tomohiro Sonobe, Three-edge-coloring projective planar cubic graphs: A generalization of the Four Color Theorem, arXiv:2405.16586",
+    "Yuta Inoue, Ken-ichi Kawarabayashi, Atsuyuki Miyashita, Bojan Mohar, Tomohiro Sonobe, Three-edge-coloring (Tait coloring) cubic graphs and nowhere-zero 4-flow for graphs on the torus, DOI:10.1137/1.9781611978971.218"
+  ],
+  "new_relative_to": "For the Petersen-minor-free flow conclusion, this replaces Hong-Jian Lai's bound of 17 on total order (DOI:10.1002/jgt.3190190311) by a bound of 16 on odd-degree vertices alone. It also extends the 12-odd-vertex flow corollary of Chen\u2013Lai\u2013Li\u2013Li\u2013Mao (DOI:10.1002/jgt.10094), not their stronger closed-trail conclusion.",
+  "id": "4_flow_conjecture",
+  "model": "gpt-6.2-astra",
+  "usd": 5.013247,
+  "eur": 5.192695,
+  "elapsed_s": 9896.6,
+  "status": "completed",
+  "response_id": "resp_073c1a1749b7f6d1006b0d5820c0d487d285c46b5369655f8f",
+  "when": "2026-11-30T13:48:57Z"
+}

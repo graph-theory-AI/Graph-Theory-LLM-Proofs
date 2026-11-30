@@ -1,0 +1,27 @@
+{
+  "verdict": "partial",
+  "confidence": "high",
+  "one_line": "The general problem remains open, but every connected bipartite vertex-transitive graph with p^a vertices in each part, for p prime and a at least 1, has a Hamilton cycle.",
+  "would_publish": true,
+  "caveats": "The proof uses Lemma 2.4 of arXiv:2611.13415v1. It does not settle all graphs of order 2p^a or all bipartite vertex-transitive graphs.",
+  "status_check": "partially_advanced",
+  "status_sources": [
+    "Farzad Maghsoudi, Dragan Maru\u0161i\u010d, Bobby Miraftab, Hamilton cycles in vertex-transitive graphs of prime-power order, arXiv:2611.13415",
+    "Jie Ma, Ziyuan Zhao, Linear circumference in vertex-transitive graphs, arXiv:2610.02053",
+    "Bowen Li, Abhishek Methuku, A nearly linear bound for the Lov\u00e1sz conjecture, arXiv:2609.38135",
+    "Matija Buci\u0107, Micha Christoph, Alexey Pokrovskiy, Raphael Steiner, Towards the Lov\u00e1sz conjecture via sublinear expanders, arXiv:2606.09742",
+    "Sergey Norin, Raphael Steiner, Stephan Thomass\u00e9, Paul Wollan, Small hitting sets for longest paths and cycles, arXiv:2505.08634",
+    "Tianlei Zhou, On Hamilton cycles in connected vertex-transitive graphs of order 2pq, arXiv:2608.02349",
+    "Hao Yu, Tianlei Zhou, On Hamilton cycles in quasiprimitive graphs of order 2pq, arXiv:2610.35976",
+    "Misa Nakanishi, Proof of Lov\u00e1sz conjecture for odd order, arXiv:2407.00646"
+  ],
+  "new_relative_to": "Maghsoudi\u2013Maru\u0161i\u010d\u2013Miraftab prove Hamiltonicity for prime-power total order and for strongly connected cyclic layers with a p-group regular on each layer. The stabilizer reduction below removes the regularity requirement for a transitive graph with a cyclic quotient on at most p independent blocks of prime-power size. In particular it gives the bipartite order 2p^a case for unbounded a and odd p.",
+  "id": "hamiltonian_paths_and_cycles_in_vertex_transitive_graphs",
+  "model": "gpt-6.2-astra",
+  "usd": 2.281266,
+  "eur": 2.362923,
+  "elapsed_s": 9353.1,
+  "status": "completed",
+  "response_id": "resp_09fcf7deb6771ca1006b0d3b56dcbc87d2951361f403f4573f",
+  "when": "2026-11-30T11:37:03Z"
+}

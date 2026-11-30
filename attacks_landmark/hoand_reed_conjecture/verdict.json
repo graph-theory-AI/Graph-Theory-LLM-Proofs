@@ -1,0 +1,26 @@
+{
+  "verdict": "partial",
+  "confidence": "high",
+  "one_line": "I prove the Ho\u00e0ng\u2013Reed conjecture for every bipartite tournament when k \u2264 8, with all k cycles of length four, and for arbitrary k when one part has at most 2k+1 vertices.",
+  "would_publish": true,
+  "caveats": "This does not settle unrestricted digraphs for k = 4, or all bipartite tournaments for k \u2265 9. The novelty comparison is with the literature I could locate.",
+  "status_check": "partially_advanced",
+  "status_sources": [
+    "C. T. Ho\u00e0ng and B. Reed, A note on short cycles in digraphs, DOI 10.1016/0012-365X(87)90122-1",
+    "F. Havet, S. Thomass\u00e9 and A. Yeo, Ho\u00e0ng\u2013Reed conjecture holds for tournaments, DOI 10.1016/j.disc.2007.06.033",
+    "M. Welhan, The Ho\u00e0ng\u2013Reed Conjecture for \u03b4\u207a = 3, DOI 10.1016/j.disc.2010.03.001",
+    "C. Balbuena, D. Gonz\u00e1lez-Moreno and M. Olsen, Vertex disjoint 4-cycles in bipartite tournaments, DOI 10.1016/j.disc.2017.10.023",
+    "R. Steiner, Openly disjoint cycles and directed tree-width of regular digraphs, arXiv:2604.13700v2",
+    "J. Bang-Jensen, G. Wang and Y. Wang, An asymptotic bound for the Bermond\u2013Thomassen Conjecture, arXiv:2610.11517v1",
+    "B. Chen, W. Wu and M. Chen, New results on openly disjoint cycles in regular digraphs, arXiv:2610.41372v1"
+  ],
+  "new_relative_to": "Welhan gives the exact conclusion through k = 3 for general digraphs; Havet\u2013Thomass\u00e9\u2013Yeo treat ordinary tournaments. The result here gives the exact outdegree-k conclusion for k = 4, 5, 6, 7, 8 in all bipartite tournaments, without regularity, an indegree bound, or a part-size restriction.",
+  "id": "hoand_reed_conjecture",
+  "model": "gpt-6.2-astra",
+  "usd": 3.176104,
+  "eur": 3.289792,
+  "elapsed_s": 8987.9,
+  "status": "completed",
+  "response_id": "resp_042478ff7b397663006b0d3b58ffe087d29f1c56e9f3ca90a3",
+  "when": "2026-11-30T11:31:00Z"
+}

@@ -1,0 +1,28 @@
+{
+  "verdict": "partial",
+  "confidence": "high",
+  "one_line": "The eighth primitive graph remains unknown, but an affine plane gives a 30-branch counterexample to a proposed local obstruction for degree 57, and any full solution must generate a primitive matching group of order at least 40320 even after one branch is deleted.",
+  "would_publish": true,
+  "caveats": "The 30-branch graph cannot extend to a Moore graph. The group bound concerns permutations describing matchings, not graph automorphisms.",
+  "status_check": "partially_advanced",
+  "status_sources": [
+    "Kay Akiyama, Nonexistence of a Strongly Regular Graph with Parameters (266,45,0,9): A Certificate-Free Lean Proof, arXiv:2609.08319",
+    "Anton Kova\u013e, The Bannai\u2013Munemasa\u2013Venkov lattice method for strongly regular graphs: a uniform discriminant-form condition and new nonexistence results, DOI:10.5281/zenodo.23281359",
+    "Yawara Ishida, No involutions in the missing Moore graph, arXiv:2606.29183v2",
+    "Paul Stankovski Wagner, Less is Moore, arXiv:2610.04815",
+    "Derek H. Smith and Roberto Montemanni, Potential Subgraphs of the Missing Moore Graph, DOI:10.3390/sym16121563",
+    "Derek H. Smith and Roberto Montemanni, The Moore Graph of Diameter 2 and Degree 57 via Cyclic Derangements, DOI:10.3390/axioms15050332",
+    "Derek H. Smith and Roberto Montemanni, A Moore Graph of Diameter 2 and Degree 57 Cannot Be Constructed Using a Group of Derangements, DOI:10.3390/math14234318",
+    "V. I. Belousova, H. Lee and A. A. Makhnev, Primitive Strongly Regular Triangle-Free Graphs with \u03bc = 3 do not Exist, DOI:10.46698/b1924-8658-8779-p",
+    "V. I. Belousova, A. A. Makhnev and A. A. Tokbaeva, A Strongly Regular Graph With Parameters (1666, 105, 0, 7) Does not Exist, DOI:10.17072/1993-0550-2026-1-29-34"
+  ],
+  "new_relative_to": "Smith\u2013Montemanni reached 20 branches and conjectured that 21 were impossible even without the cyclic restriction. I construct 30 and characterize equality when the leaf graph is bipartite. For a full solution, their November 24, 2026 theorem excludes semiregular matching groups; the primitive-group restriction below is stronger.",
+  "id": "triangle_free_strongly_regular_graphs",
+  "model": "gpt-6.2-astra",
+  "usd": 4.668422,
+  "eur": 4.835527,
+  "elapsed_s": 8808.3,
+  "status": "completed",
+  "response_id": "resp_06209fc3b8137899006b0d3c8a12bc87d2a83e40961df21fd5",
+  "when": "2026-11-30T11:33:06Z"
+}

@@ -1,0 +1,25 @@
+{
+  "verdict": "partial",
+  "confidence": "high",
+  "one_line": "For every even n, I obtain a 1-factorization when d \u2265 (1+\u221a5)n/4, lowering the all-order sufficient coefficient from 0.822876 to 0.809017.",
+  "would_publish": true,
+  "caveats": "This improves the degree bound without an order cutoff; it does not reach d = n/2. The proof uses the published Cariolaro\u2013Hilton reduction.",
+  "status_check": "partially_advanced",
+  "status_sources": [
+    "B. Csaba, D. K\u00fchn, A. Lo, D. Osthus, A. Treglown, Proof of the 1-factorization and Hamilton decomposition conjectures, DOI 10.1090/memo/1154",
+    "J. Lai, D. Li, W. Yan, Covering dense r-graphs by perfect matchings, arXiv:2611.24019",
+    "G. Chen, S. Shan, An Asymptotically Sharp Form of the Overfull Conjecture, arXiv:2611.32763",
+    "A. G. Chetwynd, A. J. W. Hilton, 1-factorizing regular graphs of high degree\u2014an improved bound, DOI 10.1016/0012-365X(89)90082-4",
+    "T. Niessen, L. Volkmann, Class 1 conditions depending on the minimum degree and the number of vertices of maximum degree, DOI 10.1002/jgt.3190140211",
+    "D. Cariolaro, A. J. W. Hilton, An application of Tutte\u2019s Theorem to 1-factorization of regular graphs of high degree, DOI 10.1016/j.disc.2008.05.046"
+  ],
+  "new_relative_to": "The all-order coefficient (\u221a7\u22121)/2 of Chetwynd\u2013Hilton and independently Niessen\u2013Volkmann is replaced by (1+\u221a5)/4. The new step rules out the remaining large-Tutte-set obstruction of Cariolaro\u2013Hilton in this degree range.",
+  "id": "bm-057",
+  "model": "gpt-6.2-astra",
+  "usd": 4.37647,
+  "eur": 4.533124,
+  "elapsed_s": 9772.6,
+  "status": "completed",
+  "response_id": "resp_0cfa3559ddda3a07006b0d3b57e72487d29269150820698601",
+  "when": "2026-11-30T11:44:04Z"
+}

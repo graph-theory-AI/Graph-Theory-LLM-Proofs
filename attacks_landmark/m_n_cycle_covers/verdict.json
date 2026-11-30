@@ -1,0 +1,26 @@
+{
+  "verdict": "partial",
+  "confidence": "high",
+  "one_line": "The universal conjecture remains open, but a prescribed even edge set whose deletion leaves at most four components is a member of a 5-cycle double cover exactly when its contraction admits a nowhere-zero 4-flow, and four is sharp.",
+  "would_publish": true,
+  "caveats": "Sharpness concerns prescribing one member, not the unrestricted conjecture. I do not prove that every bridgeless graph has a prescribed member satisfying the criterion.",
+  "status_check": "partially_advanced",
+  "status_sources": [
+    "Sang-il Oum, A proof of the cycle double cover conjecture by OpenAI: An exposition, arXiv:2607.16356v3",
+    "Radek Hu\u0161ek and Robert \u0160\u00e1mal, Exponentially Many Circuit Double Covers, arXiv:2607.24724",
+    "Nikolay Ulyanov, Graph Puzzles III.2-preview: Strong five-cycle double covers, DOI:10.5281/zenodo.23189149",
+    "Huaibin Zhou and Xiumei Wang, Covering Bridgeless Claw-Free Cubic Graphs with Perfect Matchings, arXiv:2610.01137v2",
+    "Jan Goedgebeur, Jorik Jooken, Edita M\u00e1\u010dajov\u00e1, Davide Mattiolo, Giuseppe Mazzuoccolo and Nikolay Ulyanov, Disproving the Petersen Coloring Conjecture: Theoretical Analysis and an Infinite Family of Counterexamples, arXiv:2608.10028v4",
+    "Felipe Santib\u00e1\u00f1ez-Leal, Exact Invariants of Five Counterexamples to the Petersen Coloring Conjecture: Covers, Flows, Defect Two and Unbounded Abnormal Edges, DOI:10.5281/zenodo.24239715",
+    "Arthur Hoffmann-Ostenhof, Cun-Quan Zhang and Zhang Zhang, Cycle double covers and non-separating cycles, DOI:10.1016/j.ejc.2019.06.006"
+  ],
+  "new_relative_to": "Hoffmann-Ostenhof\u2013Zhang\u2013Zhang, Theorem 3.1, proves sufficiency when the complement of the prescribed even set is connected. Ulyanov proves it for a single prescribed circuit in a cubic graph. The result below allows both sides to be disconnected: up to four complement components, or arbitrarily many under a cactus incidence condition.",
+  "id": "m_n_cycle_covers",
+  "model": "gpt-6.2-astra",
+  "usd": 2.051661,
+  "eur": 2.1251,
+  "elapsed_s": 8568.7,
+  "status": "completed",
+  "response_id": "resp_0c83e2af177922c3006b0d3c8a5cfc87d2bf98db6f3f701efb",
+  "when": "2026-11-30T11:29:06Z"
+}

@@ -1,0 +1,32 @@
+{
+  "record": {
+    "id": "reconstruction_conjecture",
+    "tier": 0,
+    "score": 2,
+    "lean": "balanced",
+    "status": "partial",
+    "title_md": "Reconstruction conjecture",
+    "paper": "Outstanding",
+    "source": "landmark",
+    "url": "http://www.openproblemgarden.org/op/reconstruction_conjecture"
+  },
+  "dossier_meta": {
+    "id": "reconstruction_conjecture",
+    "url": "http://www.openproblemgarden.org/op/reconstruction_conjecture",
+    "source": "landmark",
+    "arxiv_id": null,
+    "status": "partial"
+  },
+  "started": "2026-11-30T09:06:18Z",
+  "model": "gpt-6.2-astra",
+  "service_tier": "default",
+  "completion_window": "8h",
+  "tools": [
+    "web_search"
+  ],
+  "corpus": "landmark",
+  "reasoning": {
+    "effort": "max",
+    "mode": "pro"
+  }
+}

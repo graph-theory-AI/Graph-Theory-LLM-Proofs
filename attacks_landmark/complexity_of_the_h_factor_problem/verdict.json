@@ -1,0 +1,25 @@
+{
+  "verdict": "partial",
+  "confidence": "high",
+  "one_line": "For H consisting of a copies of P4 and b copies of K2, the problem is NP-complete below c=a/(4a+2b) and polynomial above it; it is also polynomial at equality when b>=100a.",
+  "would_publish": true,
+  "caveats": "Here a,b are positive integers and the promise is minimum degree at least cn. The general classification remains open, as does equality for b<100a in this argument.",
+  "status_check": "partially_advanced",
+  "status_sources": [
+    "Daniela K\u00fchn and Deryk Osthus, Critical chromatic number and the complexity of perfect packings in graphs, DOI:10.1145/1109557.1109651, Theorem 3.1",
+    "Jie Han, The Complexity of Perfect Packings in Dense Graphs, DOI:10.1007/978-3-319-55911-7_21",
+    "Jie Han and Andrew Treglown, The complexity of perfect matchings and packings in dense hypergraphs, arXiv:1609.06147, Theorem 1.11",
+    "Luyining Gan, Jie Han and Jie Hu, A Parameterized Algorithm for Kr-Factors in Graphs of High Minimum Degree, arXiv:2307.08056, DOI:10.1137/25M1777670",
+    "Lirong Deng, Luyining Gan, Jie Han, Jie Hu, Shoichi Tsuchiya, Bin Wang and Feihao Zhan, Finding bipartite graph factors in FPT time below the critical threshold, submitted; authors' abstract verified, no arXiv ID or DOI located",
+    "Jie Han, Bin Wang and Jingwen Zhao, On the number of factorable induced subgraphs, arXiv:2607.27870"
+  ],
+  "new_relative_to": "For these balanced bipartite patterns the Han\u2013Treglown bound is 1/2, and the announced bipartite FPT result handles an additive deficit from n/2. The matching-and-path exchange argument below identifies a strictly smaller, pattern-dependent linear transition and gives an endpoint algorithm for an infinite subfamily.",
+  "id": "complexity_of_the_h_factor_problem",
+  "model": "gpt-6.2-astra",
+  "usd": 2.067694,
+  "eur": 2.141707,
+  "elapsed_s": 8688.4,
+  "status": "completed",
+  "response_id": "resp_0b304a5a75cd9a56006b0d5820c96087d2821d928a8e9d58da",
+  "when": "2026-11-30T13:28:49Z"
+}

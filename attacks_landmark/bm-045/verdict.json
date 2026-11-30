@@ -1,0 +1,23 @@
+{
+  "verdict": "partial",
+  "confidence": "high",
+  "one_line": "I prove the prescribed split when every independent triple meets a fixed edge, and, if both target chromatic numbers are at least three, when every independent triple meets any fixed set of two vertices.",
+  "would_publish": false,
+  "caveats": "The general conjecture remains open; the novelty comparison is limited to the sources located.",
+  "status_check": "open",
+  "status_sources": [
+    "Zi-Xia Song, The Erd\u0151s-Lov\u00e1sz Tihany Conjecture holds for all even-hole-free graphs, arXiv:2607.20376",
+    "Sean Longbrake and Juvaria Tariq, Some Cases of the Erd\u0151s-Lov\u00e1sz Tihany Conjecture for Claw-free Graphs, arXiv:2406.15164",
+    "Maria Chudnovsky, Alexandra Fradkin and Matthieu Plumettaz, On the Erd\u0151s-Lov\u00e1sz Tihany Conjecture for Claw-Free Graphs, arXiv:1309.1020",
+    "J\u00f3zsef Balogh, Alexandr V. Kostochka, Noah Prince and Michael Stiebitz, The Erd\u0151s-Lov\u00e1sz Tihany conjecture for quasi-line graphs, DOI:10.1016/j.disc.2008.11.016"
+  ],
+  "new_relative_to": "Balogh\u2013Kostochka\u2013Prince\u2013Stiebitz, Theorem 1.3, proves all splits when there are no independent triples. Theorem 1 below allows a two-vertex transversal of those triples. Chudnovsky\u2013Fradkin\u2013Plumettaz, Lemma 5.4, treats a related clique-transversal hypothesis under claw-freeness and gives a clique of bounded rather than prescribed order.",
+  "id": "bm-045",
+  "model": "gpt-6.2-astra",
+  "usd": 2.80164,
+  "eur": 2.901924,
+  "elapsed_s": 8806.3,
+  "status": "completed",
+  "response_id": "resp_05f1d72518df220f006b0d3b57c1fc87d2ae1c3f2684429499",
+  "when": "2026-11-30T11:27:57Z"
+}

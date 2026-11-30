@@ -1,0 +1,32 @@
+{
+  "record": {
+    "id": "splitting_a_digraph_with_minimum_outdegree_constraints",
+    "tier": 0,
+    "score": 4,
+    "lean": "prove",
+    "status": "partial",
+    "title_md": "Splitting a digraph with minimum outdegree constraints",
+    "paper": "High",
+    "source": "landmark",
+    "url": "http://www.openproblemgarden.org/op/splitting_a_digraph_with_minimum_outdegree_constraints"
+  },
+  "dossier_meta": {
+    "id": "splitting_a_digraph_with_minimum_outdegree_constraints",
+    "url": "http://www.openproblemgarden.org/op/splitting_a_digraph_with_minimum_outdegree_constraints",
+    "source": "landmark",
+    "arxiv_id": null,
+    "status": "partial"
+  },
+  "started": "2026-11-30T09:01:10Z",
+  "model": "gpt-6.2-astra",
+  "service_tier": "default",
+  "completion_window": "8h",
+  "tools": [
+    "web_search"
+  ],
+  "corpus": "landmark",
+  "reasoning": {
+    "effort": "max",
+    "mode": "pro"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "record": {
+    "id": "list_colourings_of_complete_multipartite_graphs_with_2_big_parts",
+    "tier": 1,
+    "score": 4,
+    "lean": "prove",
+    "status": "partial",
+    "title_md": "List Colourings of Complete Multipartite Graphs with 2 Big Parts",
+    "paper": "Medium",
+    "source": "landmark",
+    "url": "http://www.openproblemgarden.org/op/list_colourings_of_complete_multipartite_graphs_with_2_big_parts"
+  },
+  "dossier_meta": {
+    "id": "list_colourings_of_complete_multipartite_graphs_with_2_big_parts",
+    "url": "http://www.openproblemgarden.org/op/list_colourings_of_complete_multipartite_graphs_with_2_big_parts",
+    "source": "landmark",
+    "arxiv_id": null,
+    "status": "partial"
+  },
+  "started": "2026-11-30T11:38:08Z",
+  "model": "gpt-6.2-astra",
+  "service_tier": "default",
+  "completion_window": "8h",
+  "tools": [
+    "web_search"
+  ],
+  "corpus": "landmark",
+  "reasoning": {
+    "effort": "max",
+    "mode": "pro"
+  }
+}

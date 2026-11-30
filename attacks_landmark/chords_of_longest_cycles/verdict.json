@@ -1,0 +1,23 @@
+{
+  "verdict": "partial",
+  "confidence": "high",
+  "one_line": "The every-cycle conjecture remains open, but I prove that circumference at least n \u2212 \u03b7 n^(3/4) suffices for an absolute \u03b7 > 0, even with minimum degree three in place of 3-connectivity.",
+  "would_publish": true,
+  "caveats": "The bound is asymptotic in strength; the constant is not optimized, and the argument does not cover arbitrary circumference.",
+  "status_check": "partially_advanced",
+  "status_sources": [
+    "Carsten Thomassen, Chords in longest cycles in 3-connected graphs, DOI:10.1016/j.jctb.2026.03.001",
+    "Haidong Wu and Shunzhe Zhang, Chords of longest cycles in graphs with large circumferences, arXiv:2511.03422",
+    "Carsten Thomassen, Chords in longest cycles, DOI:10.1016/j.jctb.2017.09.008",
+    "\u00c9tienne Birmel\u00e9, Every longest circuit of a 3-connected, K_{3,3}-minor free graph has a chord, arXiv:0711.2360"
+  ],
+  "new_relative_to": "Wu\u2013Zhang, arXiv:2511.03422, Theorem 1.5: the allowable circumference deficit grows from order n^(1/2) to a positive constant times n^(3/4), under the same minimum-degree hypothesis.",
+  "id": "chords_of_longest_cycles",
+  "model": "gpt-6.2-astra",
+  "usd": 2.409563,
+  "eur": 2.495813,
+  "elapsed_s": 8748.7,
+  "status": "completed",
+  "response_id": "resp_0c997c89329986af006b0d3b56018c87d29856a8db21c1e050",
+  "when": "2026-11-30T11:26:58Z"
+}

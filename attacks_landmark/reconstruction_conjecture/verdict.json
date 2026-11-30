@@ -1,0 +1,25 @@
+{
+  "verdict": "partial",
+  "confidence": "high",
+  "one_line": "The conjecture remains open; I prove a quadratic order bound in terms of vertex-cover number for any counterexample, and construct reconstructible bipartite graphs whose decks differ in only O(n/log n) cards.",
+  "would_publish": true,
+  "caveats": "The order bound is necessary for a counterexample, not sufficient; the high-overlap construction does not give equal decks. Priority is assessed against the literature located.",
+  "status_check": "partially_advanced",
+  "status_sources": [
+    "Max Zinchenko, Two Types of Cards in Kelly-Ulam Conjecture, arXiv:2611.13728, Theorem 1.1",
+    "Sergey Ivanov, Nonisomorphic Graphs Can Share an Arbitrarily Large Fraction of Their Vertex-Deleted Cards, arXiv:2608.11930, Theorem 3.3 and Corollary 3.4",
+    "George Tsoukalas et al., Advancing Mathematics Research with AI-Driven Formal Proof Search, arXiv:2605.22763, Appendix B.4",
+    "J. Antony Aravind and S. Monikandan, A Reduction of the Reconstruction Conjecture using Domination and Vertex Pair Parameters, arXiv:2601.00620",
+    "Irene Heinrich, Masashi Kiyomi, Yota Otachi and Pascal Schweitzer, Interval Graphs are Reconstructible, arXiv:2504.02353v2",
+    "Brendan D. McKay, Reconstruction of small graphs and digraphs, arXiv:2102.01942"
+  ],
+  "new_relative_to": "Alon\u2013Caro\u2013Krasikov\u2013Roditty, Combinatorial reconstruction problems, DOI 10.1016/0095-8956(89)90016-6, \u00a73.1, treat distinct neighborhoods on one side of a bipartite graph. I give a multiplicity-sensitive extension and a bound for arbitrary graphs with small vertex cover. Relative to Ivanov, arXiv:2608.11930, I replace the superexponential selector in Theorem 3.3 by a bipartite O(2^r)-vertex selector and obtain an explicit overlap rate for every sufficiently large order.",
+  "id": "reconstruction_conjecture",
+  "model": "gpt-6.2-astra",
+  "usd": 6.426578,
+  "eur": 6.656616,
+  "elapsed_s": 10378.0,
+  "status": "completed",
+  "response_id": "resp_00c6782286c240cf006b0d3c8a6c4c87d2be7183634ddee571",
+  "when": "2026-11-30T11:59:16Z"
+}

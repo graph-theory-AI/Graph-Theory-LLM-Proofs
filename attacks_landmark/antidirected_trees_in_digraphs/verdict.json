@@ -1,0 +1,22 @@
+{
+  "verdict": "already_resolved",
+  "confidence": "high",
+  "one_line": "Santos, Stein and Williams proved the full arc-density conjecture in Theorem 6.1 of arXiv:2609.09142v2.",
+  "would_publish": false,
+  "caveats": "The standard digraph convention allows opposite arcs but excludes loops and repeated arcs in the same direction.",
+  "status_check": "solved",
+  "status_sources": [
+    "Giovanne Santos, Maya Stein and Ella Williams, Are trees really just butterflies in disguise?, arXiv:2609.09142v2, \u00a76, Theorem 6.1.",
+    "Oliver Riordan and Alex Scott, A short proof of the Erd\u0151s\u2013S\u00f3s Conjecture, arXiv:2609.15893v3, \u00a72, deduction of Conjecture 3 after Theorem 8.",
+    "Bryce Frederickson, Erd\u0151s-S\u00f3s via random cyclic orderings, arXiv:2609.21159v2, Theorem 1.2, proved in \u00a72."
+  ],
+  "new_relative_to": "",
+  "id": "antidirected_trees_in_digraphs",
+  "model": "gpt-6.2-astra",
+  "usd": 0.326187,
+  "eur": 0.337863,
+  "elapsed_s": 7359.9,
+  "status": "completed",
+  "response_id": "resp_0e20dc26689fc8c2006b0d59c3ca4487d2b9b4b076ff227d82",
+  "when": "2026-11-30T13:13:39Z"
+}

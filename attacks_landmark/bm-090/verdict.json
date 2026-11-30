@@ -1,0 +1,26 @@
+{
+  "verdict": "partial",
+  "confidence": "high",
+  "one_line": "Every projective-planar hypohamiltonian graph has at least two cubic vertices, and in the remaining crossing-number-two case the three vertices of the unique 3-cut must each have degree exactly four.",
+  "would_publish": true,
+  "caveats": "The unrestricted existence question remains open. In particular, the argument does not rule out a crossing-number-two example with the specified degree-four cut.",
+  "status_check": "open",
+  "status_sources": [
+    "C. Thomassen, Hypohamiltonian graphs and digraphs, DOI 10.1007/BFb0070410",
+    "C. T. Zamfirescu, Cubic vertices in planar hypohamiltonian graphs, DOI 10.1002/jgt.22388",
+    "K. Ozeki and C. T. Zamfirescu, Every 4-Connected Graph with Crossing Number 2 is Hamiltonian, DOI 10.1137/17M1138443",
+    "C. T. Zamfirescu, On the hamiltonicity of a planar graph and its vertex-deleted subgraphs, DOI 10.1002/jgt.22864",
+    "J. Goedgebeur, T. Gringore, and C. T. Zamfirescu, On non-hamiltonian polyhedra without cubic vertices and their vertex-deleted subgraphs, DOI 10.7151/dmgt.2514",
+    "S. Durias, S. Guerrero, B. Jaiyen, D. Kaplan, A. Lapine, C. Peralta, and A. Shrivastav, Local modifications in planar hypohamiltonian graphs, arXiv:2610.21210",
+    "J. Jooken, An infinite family of bipartite hypotraceable graphs, arXiv:2611.23018"
+  ],
+  "new_relative_to": "Ozeki\u2013Zamfirescu, Corollary 12, gives two cubic vertices at crossing number one; I extend this to all projective-planar graphs. Their Theorem 13 and its following paragraph give a unique 3-cut at crossing number two under the minimum-degree hypothesis; I sharpen this to an exact 2+2 neighbor split at every vertex of the cut.",
+  "id": "bm-090",
+  "model": "gpt-6.2-astra",
+  "usd": 5.174801,
+  "eur": 5.360032,
+  "elapsed_s": 10196.6,
+  "status": "completed",
+  "response_id": "resp_0b14ffbc450dca23006b0d3b584f4c87d2aa327fa000a232c5",
+  "when": "2026-11-30T11:51:08Z"
+}

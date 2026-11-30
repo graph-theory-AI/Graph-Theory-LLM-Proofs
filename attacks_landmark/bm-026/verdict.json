@@ -1,0 +1,26 @@
+{
+  "verdict": "partial",
+  "confidence": "high",
+  "one_line": "The general conjecture remains open, but five is the exact orientable cover number for both 52-vertex Petersen-coloring counterexamples of Goedgebeur et al. and for their infinite family at every even order at least 60.",
+  "would_publish": true,
+  "caveats": "This proves a result for a specific family, not for all snarks of those orders; the local reduction does not handle graphs without the Petersen four-pole.",
+  "status_check": "open",
+  "status_sources": [
+    "Sang-il Oum, A proof of the cycle double cover conjecture by OpenAI: An exposition, arXiv:2607.16356v3",
+    "Radek Hu\u0161ek and Robert \u0160\u00e1mal, Exponentially Many Circuit Double Covers, arXiv:2607.24724",
+    "Gunnar Brinkmann, Jan Goedgebeur, Jonas H\u00e4gglund and Klas Markstr\u00f6m, Generation and properties of snarks, DOI:10.1016/j.jctb.2013.05.001",
+    "Davide Mattiolo, Giuseppe Mazzuoccolo, Jozef Rajn\u00edk and Gloria Tabarelli, Geometric description of d-dimensional flows of a graph, arXiv:2510.19411",
+    "Jan Goedgebeur, Jorik Jooken, Edita M\u00e1\u010dajov\u00e1, Davide Mattiolo, Giuseppe Mazzuoccolo and Nikolay Ulyanov, Disproving the Petersen Coloring Conjecture: Theoretical Analysis and an Infinite Family of Counterexamples, arXiv:2608.10028v4",
+    "Nikolay Ulyanov, Graph Puzzles III.2-preview: Strong five-cycle double covers, DOI:10.5281/zenodo.23189149",
+    "Felipe Santib\u00e1\u00f1ez-Leal, Exact Invariants of Five Counterexamples to the Petersen Coloring Conjecture: Covers, Flows, Defect Two and Unbounded Abnormal Edges, DOI:10.5281/zenodo.24239715"
+  ],
+  "new_relative_to": "Goedgebeur et al. checked ordinary five-covers on five individual Petersen-coloring counterexamples; Santib\u00e1\u00f1ez-Leal reports ordinary five-covers and separate nowhere-zero 5-flows. Here the orientations are compatible, and the proof covers the infinite family in Theorem 8 of arXiv:2608.10028v4 by classifying the boundary flows of its Petersen four-pole.",
+  "id": "bm-026",
+  "model": "gpt-6.2-astra",
+  "usd": 2.361973,
+  "eur": 2.446519,
+  "elapsed_s": 9108.5,
+  "status": "completed",
+  "response_id": "resp_03354ef9332951b5006b0d3b576b1487d2b07f186f1302f213",
+  "when": "2026-11-30T11:32:59Z"
+}

@@ -1,0 +1,24 @@
+{
+  "verdict": "partial",
+  "confidence": "high",
+  "one_line": "For every trivalent tree with n leaves, all but an O((log n)^2/n) fraction of the simple 2-factors on its leaves extend to five-class cycle double covers containing the prescribed 2-factor.",
+  "would_publish": false,
+  "caveats": "The bound is uniform in the tree but not a worst-case guarantee for the prescribed subgraph; the full conjecture remains unresolved.",
+  "status_check": "partially_advanced",
+  "status_sources": [
+    "Arthur Hoffmann-Ostenhof, Cun-Quan Zhang, Zhang Zhang, Cycle double covers and non-separating cycles, arXiv:1711.10614, DOI 10.1016/j.ejc.2019.06.006",
+    "Xiaoyu Li, Rong-Xia Hao, Rong Luo, Cun-Quan Zhang, Non-separating cycles and 5-cycle double covers, DOI 10.1016/j.disc.2025.114515",
+    "Nikolay Ulyanov, Graph Puzzles III.2-preview: Strong five-cycle double covers, DOI 10.5281/zenodo.23189149",
+    "Sang-il Oum, A proof of the cycle double cover conjecture by OpenAI: An exposition, arXiv:2607.16356",
+    "Herbert Fleischner, Roland H\u00e4ggkvist, Circuit double covers in special types of cubic graphs, DOI 10.1016/j.disc.2008.05.018"
+  ],
+  "new_relative_to": "The tree-complement theorems of Hoffmann-Ostenhof\u2013Zhang\u2013Zhang and Li\u2013Hao\u2013Luo\u2013Zhang give a worst-case guarantee up to three prescribed components. The density bound below allows unboundedly many components and proves that the contracted graph has a nowhere-zero 4-flow for almost every placement, uniformly over the tree shape. There is also a deterministic six-class consequence of Ulyanov's single-circuit theorem.",
+  "id": "cycle_double_covers_containing_predefined_2_regular_subgraphs",
+  "model": "gpt-6.2-astra",
+  "usd": 2.243061,
+  "eur": 2.323351,
+  "elapsed_s": 9472.6,
+  "status": "completed",
+  "response_id": "resp_08541745291e2238006b0d5820c7f887d29bcbb9f5c6205b58",
+  "when": "2026-11-30T13:41:53Z"
+}

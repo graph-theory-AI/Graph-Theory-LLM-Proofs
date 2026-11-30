@@ -1,0 +1,25 @@
+{
+  "verdict": "proved",
+  "confidence": "high",
+  "one_line": "For some absolute c > 0, undirected planar MaxEDP admits a polynomial-time O(sqrt(n)/(log log n)^c)-approximation with congestion one.",
+  "would_publish": true,
+  "caveats": "This is a little-o(sqrt(n)) improvement, not an n^(1/2-epsilon) bound. The approximation theorem is for planar supply graphs; the structural lemma used in its proof also holds for nonplanar graphs.",
+  "status_check": "partially_advanced",
+  "status_sources": [
+    "Chandra Chekuri, Sanjeev Khanna, F. Bruce Shepherd, An O(\u221an) Approximation and Integrality Gap for Disjoint Paths and Unsplittable Flow, DOI 10.4086/toc.2006.v002a007",
+    "Julia Chuzhoy, David H. K. Kim, Rachit Nimavat, Almost Polynomial Hardness of Node-Disjoint Paths in Grids, DOI 10.4086/toc.2021.v017a006, Theorem 1.2",
+    "Julia Chuzhoy, David H. K. Kim, Shi Li, Improved Approximation for Node-Disjoint Paths in Planar Graphs, arXiv:1603.05520, Theorem 1.3",
+    "Niklas Schlomberg, An improved integrality gap for disjoint cycles in planar graphs, arXiv:2404.17813, Theorem 27",
+    "Chandra Chekuri, Guyslain Naves, Joseph Poremba, F. Bruce Shepherd, Uncrossed Multiflows and Applications to Disjoint Paths, arXiv:2511.00254, DOI 10.4230/LIPIcs.APPROX/RANDOM.2026.12",
+    "Dario Cavallaro, Maximilian Gorsky, Stephan Kreutzer, Dimitrios M. Thilikos, Sebastian Wiederrecht, Optimal Bounds for the k-Disjoint Paths Problem, arXiv:2605.14902, Theorem 2.2"
+  ],
+  "new_relative_to": "The O(sqrt(n)) bound of Chekuri\u2013Khanna\u2013Shepherd on unrestricted planar supply graphs. The improvement does not require the demand edges to be planar, the supply graph to be nearly subcubic, or a modulator to be supplied.",
+  "id": "approximation_ratio_for_maximum_edge_disjoint_paths_problem",
+  "model": "gpt-6.2-astra",
+  "usd": 4.96706,
+  "eur": 5.144855,
+  "elapsed_s": 9292.5,
+  "status": "completed",
+  "response_id": "resp_0bc0b2eb5cc4400b006b0d5a6c44bc87d2b278eec50ba7edde",
+  "when": "2026-11-30T13:48:40Z"
+}

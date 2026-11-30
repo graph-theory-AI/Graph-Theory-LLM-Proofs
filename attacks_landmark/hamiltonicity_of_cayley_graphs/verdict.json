@@ -1,0 +1,27 @@
+{
+  "verdict": "partial",
+  "confidence": "high",
+  "one_line": "Every connected Cayley graph on a finite group with a nontrivial odd-order abelian subgroup A of index two is Hamiltonian if |A| \u2265 e\u00b2(e\u22121)/2, where e is the exponent of A.",
+  "would_publish": true,
+  "caveats": "The unrestricted conjecture remains open. The mixed-prime case uses the generalized-dihedral theorem in arXiv:1810.13311v3; the prime-power case does not require that preprint.",
+  "status_check": "partially_advanced",
+  "status_sources": [
+    "Benjamin Bedert, Nemanja Dragani\u0107, Alp M\u00fcyesser, Mat\u00edas Pavez-Sign\u00e9, The Lov\u00e1sz conjecture holds for moderately dense Cayley graphs, arXiv:2603.08675",
+    "Domagoj Brada\u010d, Matija Buci\u0107, Micha Christoph, Zach Hunter, Oliver Janzer, Alp M\u00fcyesser, Hamilton cycles in Cayley graphs of polylogarithmic degree, September 25, 2026 research draft, Theorem 1.1; formalization PALOMAR-2026-09-26-000003",
+    "Bowen Li, Abhishek Methuku, A nearly linear bound for the Lov\u00e1sz conjecture, arXiv:2609.38135",
+    "Jie Ma, Ziyuan Zhao, Linear circumference in vertex-transitive graphs, arXiv:2610.02053",
+    "Florian Lehner, Farzad Maghsoudi, Bobby Miraftab, Cayley Graphs of Order pqrs Are Hamiltonian, arXiv:2607.14440",
+    "Jiyong Chen, Jianyu Ou, Yan-Li Qin, Binzhou Xia, Kai Yuan, Hamilton cycles in generalized dihedral Cayley graphs and digraphs, arXiv:1810.13311v3",
+    "Farzad Maghsoudi, Dragan Maru\u0161i\u010d, Bobby Miraftab, Hamilton cycles in vertex-transitive graphs of prime-power order, arXiv:2611.13415",
+    "Misa Nakanishi, Proof of Lov\u00e1sz conjecture for odd order, arXiv:2407.00646"
+  ],
+  "new_relative_to": "Chen\u2013Ou\u2013Qin\u2013Xia\u2013Yuan handle inversion on the abelian subgroup. For undirected graphs the argument below allows an arbitrary involutory action under the stated size\u2013exponent bound, and with no size bound unless the connection set meets A in exactly one inverse pair. I did not find this criterion in the literature.",
+  "id": "hamiltonicity_of_cayley_graphs",
+  "model": "gpt-6.2-astra",
+  "usd": 2.269389,
+  "eur": 2.350621,
+  "elapsed_s": 9229.9,
+  "status": "completed",
+  "response_id": "resp_05490b4d2593be03006b0d3b58ef8887d28bf7c097b056eb82",
+  "when": "2026-11-30T11:35:02Z"
+}

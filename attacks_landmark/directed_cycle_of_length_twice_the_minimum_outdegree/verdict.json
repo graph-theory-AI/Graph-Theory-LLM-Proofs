@@ -1,0 +1,21 @@
+{
+  "verdict": "partial",
+  "confidence": "high",
+  "one_line": "I improve the general path-length bound to 2k \u2212 O(k exp(\u2212a(log k)^(1/3))) for an absolute a > 0, and prove the exact 2k bound when k \u2265 0.4999n and n is sufficiently large.",
+  "would_publish": true,
+  "caveats": "The general bound still has an unbounded additive error; the new arguments below have not been independently refereed.",
+  "status_check": "partially_advanced",
+  "status_sources": [
+    "Xinyao Ren, Yisai Xue, Ai Yang, An asymptotic form of Thomass\u00e9\u2019s directed path conjecture, arXiv:2611.29486v1, Theorem 1.2",
+    "Yangyang Cheng, Peter Keevash, On the Length of Directed Paths in Digraphs, arXiv:2402.16776, DOI:10.1137/24M1648375, Proposition 2 and Theorem 4"
+  ],
+  "new_relative_to": "Ren\u2013Xue\u2013Yang prove a deficit of O(k log log k / log k). I replace their linear-in-r reachability-depth estimate by O((log r)^2), improving the deficit to O(k exp(\u2212a(log k)^(1/3))). The exact dense case is a separate argument.",
+  "id": "directed_cycle_of_length_twice_the_minimum_outdegree",
+  "model": "gpt-6.2-astra",
+  "usd": 1.469864,
+  "eur": 1.522477,
+  "elapsed_s": 8144.4,
+  "status": "completed",
+  "response_id": "resp_067c7e1f98b0fc4e006b0d3b56bfcc87d2b6e73c9e0fb809b5",
+  "when": "2026-11-30T11:16:54Z"
+}

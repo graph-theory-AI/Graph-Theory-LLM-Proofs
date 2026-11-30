@@ -1,0 +1,24 @@
+{
+  "verdict": "partial",
+  "confidence": "high",
+  "one_line": "For every k, the conjecture holds if some vertex belongs to r of the defining cliques with 3r \u2265 2k \u2212 3; a related precoloring extension bound is sharp.",
+  "would_publish": false,
+  "caveats": "This excludes a structural class of counterexamples, not an entire new value of k. I did not find this criterion in the literature searched, but do not claim exhaustive priority.",
+  "status_check": "open",
+  "status_sources": [
+    "Dong Yeap Kang, Tom Kelly, Daniela K\u00fchn, Abhishek Methuku, Deryk Osthus, A proof of the Erd\u0151s\u2013Faber\u2013Lov\u00e1sz conjecture, arXiv:2101.04698, DOI 10.4007/annals.2023.198.2.2, Theorem 1.1",
+    "David Romero, Federico Alonso-Pecina, The Erd\u0151s\u2013Faber\u2013Lov\u00e1sz conjecture is true for n \u2264 12, DOI 10.1142/S1793830914500396",
+    "Markus Kirchweger, Tom\u00e1\u0161 Peitl, Stefan Szeider, A SAT Solver\u2019s Opinion on the Erd\u0151s-Faber-Lov\u00e1sz Conjecture, DOI 10.4230/LIPIcs.SAT.2023.13, Proposition 9 and Theorem 14",
+    "Bill Jackson, G. Sethuraman, Carol Whitehead, A note on the Erd\u0151s\u2013Farber\u2013Lov\u00e1sz conjecture, DOI 10.1016/j.disc.2005.11.053, Corollary 3.2",
+    "Charles Edou Nze, Erd\u0151s-Faber-Lov\u00e1sz Conjecture, DOI 10.5281/zenodo.22132855"
+  ],
+  "new_relative_to": "Kang et al. require sufficiently large order; Kirchweger\u2013Peitl\u2013Szeider leave reduced 13-point spaces with 33\u201354 lines outside their verified ranges. The large-line criterion below applies at every order and excludes all such 13-point spaces having a line of size at least 8, without assuming the other long lines are disjoint or have bipartite intersection graph.",
+  "id": "erdos_faber_lovasz_conjecture",
+  "model": "gpt-6.2-astra",
+  "usd": 2.457646,
+  "eur": 2.545617,
+  "elapsed_s": 8876.5,
+  "status": "completed",
+  "response_id": "resp_025df09c82a9f41e006b0d38a9589c87d2b6fcedb21d3bc80e",
+  "when": "2026-11-30T11:17:40Z"
+}

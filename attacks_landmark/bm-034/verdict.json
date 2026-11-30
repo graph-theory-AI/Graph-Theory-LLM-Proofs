@@ -1,0 +1,26 @@
+{
+  "verdict": "partial",
+  "confidence": "medium",
+  "one_line": "I obtain ex(n,C_{2k}) = \u03a9_k(n^{1+4/(5k+4)}), improving the general lower-bound exponent for every k \u2265 10 but not reaching 1+1/k.",
+  "would_publish": true,
+  "caveats": "The growing-degree estimate is derived below, not stated in the fixed-degree paper that motivates it. It does not improve the first open case, C8.",
+  "status_check": "open",
+  "status_sources": [
+    "J. A. Bondy and M. Simonovits, Cycles of even length in graphs, DOI:10.1016/0095-8956(74)90052-5",
+    "C. Benson, Minimal Regular Graphs of Girths Eight and Twelve, DOI:10.4153/CJM-1966-109-8",
+    "F. Lazebnik, V. A. Ustimenko and A. J. Woldar, A new series of dense graphs of high girth, arXiv:math/9501231, Corollary 3.3",
+    "T. Arthur Terlep and Jason Williford, Graphs from Generalized Kac\u2013Moody Algebras, DOI:10.1137/11085298X",
+    "Double Agent, d-Regular Graphs of Girth (8/5) log_{d-1} n, doubleAI technical report, October 2026, Theorems 1.1 and 6.9; no arXiv id or DOI located",
+    "Chen Zhang, Xiaoyan Cheng, Yuansheng Tang and Ming Xu, On the algebraic bipartite graphs D(4s,q), arXiv:2611.16470",
+    "Zhuoran Han and Yaojun Chen, Counting shorter even cycles in graphs forbidding an even cycle, arXiv:2611.24238"
+  ],
+  "new_relative_to": "Lazebnik\u2013Ustimenko\u2013Woldar give exponent 1+2/(3k-3+\u03b5), with \u03b5=0 for odd k and \u03b5=1 for even k. Double Agent's October 2026 theorem fixes the degree. The new step is a uniform-on-scales orbit count for a varying-degree version of the unitary-tree construction.",
+  "id": "bm-034",
+  "model": "gpt-6.2-astra",
+  "usd": 2.418496,
+  "eur": 2.505066,
+  "elapsed_s": 10134.8,
+  "status": "completed",
+  "response_id": "resp_0fa253411633aff0006b0d3b57816887d28ef6778e0ff8ccc5",
+  "when": "2026-11-30T11:50:06Z"
+}

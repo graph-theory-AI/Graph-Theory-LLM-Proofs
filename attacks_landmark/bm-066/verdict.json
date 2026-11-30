@@ -1,0 +1,23 @@
+{
+  "verdict": "partial",
+  "confidence": "high",
+  "one_line": "Eight vertices suffice if no theta subgraph has exactly one cycle of length at least k; in particular, this proves the conjecture for k \u2265 8 whenever the shortest long cycle has length at least 2k\u22123.",
+  "would_publish": true,
+  "caveats": "The eight-vertex bound is conditional. I do not resolve the configurations containing a theta with exactly one long cycle, or claim that eight is optimal.",
+  "status_check": "open",
+  "status_sources": [
+    "\u00c9tienne Birmel\u00e9, J. Adrian Bondy, Bruce A. Reed, The Erd\u0151s\u2013P\u00f3sa Property for Long Circuits, DOI 10.1007/s00493-007-0047-0",
+    "Jie Ma, Chunlei Zu, Towards a conjecture of Birmel\u00e9\u2013Bondy\u2013Reed on the Erd\u0151s\u2013P\u00f3sa property of long cycles, arXiv:2112.14065, DOI 10.1002/jgt.22911",
+    "F. Mousset, A. Noever, N. \u0160kori\u0107, F. Weissenberger, A tight Erd\u0151s\u2013P\u00f3sa function for long cycles, arXiv:1603.07588, DOI 10.1016/j.jctb.2017.01.004",
+    "Gwena\u00ebl Joret, Piotr Micek, Note on the treewidth of graphs excluding a disjoint union of cycles as a minor, arXiv:2602.05844"
+  ],
+  "new_relative_to": "Ma\u2013Zu give (3k+7)/2 unconditionally. For a bound independent of k at packing number one, Joret\u2013Micek, Theorem 3, extract such a bound when all lengths from k through 6k are absent. The result below gives eight when only lengths from k through 2k\u22124 are absent, and more generally under a local theta condition.",
+  "id": "bm-066",
+  "model": "gpt-6.2-astra",
+  "usd": 7.274922,
+  "eur": 7.535327,
+  "elapsed_s": 10860.1,
+  "status": "completed",
+  "response_id": "resp_0c92058065269af0006b0d3b57fe6087d280571aed83f31379",
+  "when": "2026-11-30T12:02:11Z"
+}

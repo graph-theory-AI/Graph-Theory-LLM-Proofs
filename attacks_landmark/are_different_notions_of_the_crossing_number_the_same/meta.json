@@ -1,0 +1,32 @@
+{
+  "record": {
+    "id": "are_different_notions_of_the_crossing_number_the_same",
+    "tier": 0,
+    "score": 4,
+    "lean": "prove",
+    "status": "partial",
+    "title_md": "Are different notions of the crossing number the same?",
+    "paper": "High",
+    "source": "landmark",
+    "url": "http://www.openproblemgarden.org/op/are_different_notions_of_the_crossing_number_the_same"
+  },
+  "dossier_meta": {
+    "id": "are_different_notions_of_the_crossing_number_the_same",
+    "url": "http://www.openproblemgarden.org/op/are_different_notions_of_the_crossing_number_the_same",
+    "source": "landmark",
+    "arxiv_id": null,
+    "status": "partial"
+  },
+  "started": "2026-11-30T08:49:44Z",
+  "model": "gpt-6.2-astra",
+  "service_tier": "default",
+  "completion_window": "8h",
+  "tools": [
+    "web_search"
+  ],
+  "corpus": "landmark",
+  "reasoning": {
+    "effort": "max",
+    "mode": "pro"
+  }
+}

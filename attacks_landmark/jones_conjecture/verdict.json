@@ -1,0 +1,26 @@
+{
+  "verdict": "partial",
+  "confidence": "high",
+  "one_line": "Jones\u2019 inequality holds for every claw-free planar graph, and more generally for every claw-free graph with no K5 minor.",
+  "would_publish": true,
+  "caveats": "The general planar conjecture remains open; the proof uses claw-freeness to control vertex neighborhoods.",
+  "status_check": "open",
+  "status_sources": [
+    "Hong-Bin Chen, Hung-Lin Fu, Chie-Huai Shih, Feedback vertex set on planar graphs, DOI 10.11650/twjm/1500406840",
+    "Jie Ma, Xingxing Yu, Wenan Zang, Approximate min-max relations on plane graphs, DOI 10.1007/s10878-011-9440-0",
+    "Glenn G. Chappell, John Gimbel, Chris Hartman, On cycle packings and feedback vertex sets, DOI 10.55016/ojs/cdm.v9i2.62105",
+    "Andrea Munaro, On line graphs of subcubic triangle-free graphs, DOI 10.1016/j.disc.2017.01.006",
+    "Marthe Bonamy, Fran\u00e7ois Dross, Tom\u00e1\u0161 Masa\u0159\u00edk, Andrea Munaro, Wojciech Nadara, Marcin Pilipczuk, Micha\u0142 Pilipczuk, Jones\u2019 Conjecture in subcubic graphs, arXiv:1912.01570, DOI 10.37236/9192",
+    "P\u00e1l B\u00e4rnkopf, Ervin Gy\u0151ri, Jones\u2019 Conjecture for Halin Graphs and a Bit More, arXiv:2401.07376, DOI 10.1007/s00026-025-00800-y",
+    "Hanzhi Bai, Jin Yan, Packing and Covering Cycles Through Prescribed Vertices, arXiv:2608.26772"
+  ],
+  "new_relative_to": "This removes the maximum-degree-four hypothesis from Munaro\u2019s Theorem 17 for claw-free planar graphs, answering the question in his Section 7. It also removes the diamond-free hypothesis from his Theorem 16 for K4-free claw-free graphs without assuming planarity.",
+  "id": "jones_conjecture",
+  "model": "gpt-6.2-astra",
+  "usd": 1.72253,
+  "eur": 1.784187,
+  "elapsed_s": 8688.0,
+  "status": "completed",
+  "response_id": "resp_0280c5154d6dd578006b0d5f6966d087d287a46dfd3f530c32",
+  "when": "2026-11-30T13:59:53Z"
+}

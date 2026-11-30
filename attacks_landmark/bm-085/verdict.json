@@ -1,0 +1,23 @@
+{
+  "verdict": "partial",
+  "confidence": "high",
+  "one_line": "A smallest counterexample has no cyclic 3-edge-cut and every cyclic 4-edge-cut isolates a square; independently, every simple planar cubic graph with exactly three Hamilton cycles has automorphism group of order dividing 24.",
+  "would_publish": false,
+  "caveats": "The cut reduction does not eliminate isolated squares or cyclically 5-edge-connected graphs, and the symmetry bound does not constrain asymmetric graphs.",
+  "status_check": "open",
+  "status_sources": [
+    "Jan Goedgebeur, Barbara Meersman, Carol T. Zamfirescu, Graphs with few Hamiltonian cycles, arXiv:1812.05650, DOI:10.1090/mcom/3465",
+    "Jorik Jooken, Carol T. Zamfirescu, On the girth and connectivity of cubic graphs with a unique longest cycle, arXiv:2409.17205, DOI:10.1016/j.disc.2025.114702",
+    "John L. Goldwasser, Cun-Quan Zhang, Uniquely Edge-3-Colorable Graphs and Snarks, DOI:10.1007/PL00007221",
+    "OpenAI, Paired states and Hamiltonian cycles in cubic bipartite planar graphs, openai/math family 180, September 24, 2026"
+  ],
+  "new_relative_to": "Goedgebeur\u2013Meersman\u2013Zamfirescu prove 3-connectivity and verify orders through 48, or 68 at girth 5. The four-edge-cut reduction below uses exactly three Hamilton cycles, not unique edge-colourability, and applies at arbitrary order. The symmetry bound also gives an all-orders case for graphs with at most two vertex orbits.",
+  "id": "bm-085",
+  "model": "gpt-6.2-astra",
+  "usd": 4.456962,
+  "eur": 4.616498,
+  "elapsed_s": 9170.0,
+  "status": "completed",
+  "response_id": "resp_0f1c5efb02083c32006b0d3b58226487d2bb0966faf67e63d9",
+  "when": "2026-11-30T11:34:01Z"
+}

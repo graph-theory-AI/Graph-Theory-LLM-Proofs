@@ -1,0 +1,22 @@
+{
+  "verdict": "partial",
+  "confidence": "high",
+  "one_line": "I obtain integer-coordinate, integer-edge-length drawings for every planar graph of treewidth at most 5, every capped antiprism, and every simple planar graph on at most 15 vertices.",
+  "would_publish": true,
+  "caveats": "The treewidth and small-order deductions use Kintali's November 2026 quadrilateral theorems as preprint inputs; the capped-antiprism proof does not. None of the arguments handles arbitrary degree-five insertions.",
+  "status_check": "partially_advanced",
+  "status_sources": [
+    "Shiva Kintali, On the Harborth Conjecture. Part I. Quadrilaterals, arXiv:2607.02535v3",
+    "Aaron B\u00fcngener, Henry F\u00f6rster, Stephen Kobourov, Jacob Miller, Johannes Zink, Embedding Trees and Cactus Graphs with Integer Edge Lengths on a Compact Integer Grid, arXiv:2509.04168v2",
+    "Daniel J. Chang, Timothy Sun, Harborth's Conjecture for 4-Regular Planar Graphs, DOI:10.4230/LIPIcs.GD.2024.38"
+  ],
+  "new_relative_to": "Kintali's Theorems 3.1 and 5.1 give local quadrilateral insertions. I derive an excluded-icosahedron-minor theorem for triangulations and a width-five existence result, beyond the planar 3-tree case. A separate reflection construction treats an infinite family of minimum-degree-five triangulations, extending beyond the known icosahedron example.",
+  "id": "bm-032",
+  "model": "gpt-6.2-astra",
+  "usd": 6.224537,
+  "eur": 6.447343,
+  "elapsed_s": 10498.4,
+  "status": "completed",
+  "response_id": "resp_08fc8741a781b5b2006b0d3b57809c87d29be5b376f853236c",
+  "when": "2026-11-30T11:56:09Z"
+}

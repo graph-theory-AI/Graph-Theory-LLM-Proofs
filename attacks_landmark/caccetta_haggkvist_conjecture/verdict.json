@@ -1,0 +1,24 @@
+{
+  "verdict": "partial",
+  "confidence": "high",
+  "one_line": "I prove the full cycle-length bound for digraphs admitting an abelian automorphism group with two vertex orbits, and the triangle bound for digraphs admitting a two-cell in/out-equitable partition.",
+  "would_publish": true,
+  "caveats": "Neither result covers arbitrary digraphs. I did not find these extensions in the literature searched; that is not an exhaustive priority determination.",
+  "status_check": "partially_advanced",
+  "status_sources": [
+    "OpenAI, A proof of Seymour\u2019s second-neighborhood conjecture, OpenAI math release family 173, manuscript dated September 23, 2026, Theorem 1.1 and Corollaries 5.1 and 6.1.",
+    "Romain Bourneuf, Pierre Charbit, Samuel Coulomb, St\u00e9phan Thomass\u00e9, A short proof of Seymour\u2019s Second Neighborhood Conjecture, arXiv:2611.32872v1.",
+    "Andrzej Grzesik, Justyna Jaworska, Piotr Kuc, Minimum outdegree forcing directed cycles, arXiv:2611.22909v1.",
+    "Josh P. (Codex-generated manuscript), Fixed outdegree six in the Caccetta-Haggkvist conjecture, v0.2.0, DOI listed by the authors: 10.5281/zenodo.21495432.",
+    "Jan Hladk\u00fd, Daniel Kr\u00e1l\u2019, Sergey Norin, Counting flags in triangle-free digraphs, arXiv:0908.2791v4."
+  ],
+  "new_relative_to": "Hamidoune\u2019s vertex-transitive theorem, stated and proved in Nathanson, arXiv:math/0603469, Theorem 8, covers one vertex orbit. The all-length result below permits two orbits of an abelian group, of unequal sizes and without regularity. For triangles, OpenAI\u2019s Corollary 6.1 assumes both minimum degrees; the equitable-partition result below needs only the outdegree bound.",
+  "id": "caccetta_haggkvist_conjecture",
+  "model": "gpt-6.2-astra",
+  "usd": 2.589096,
+  "eur": 2.681772,
+  "elapsed_s": 9050.1,
+  "status": "completed",
+  "response_id": "resp_06636565d7fe6ee7006b0d3b58b94087d2a137cdb289fec8d5",
+  "when": "2026-11-30T11:32:02Z"
+}

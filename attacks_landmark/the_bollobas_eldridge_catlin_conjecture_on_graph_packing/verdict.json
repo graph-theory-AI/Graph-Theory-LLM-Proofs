@@ -1,0 +1,22 @@
+{
+  "verdict": "partial",
+  "confidence": "high",
+  "one_line": "For sufficiently large n, I obtain BEC for every bipartite guest of maximum degree at most n/(C log n), and extend the logarithmic improvement for bipartite guests to degree n^(99/100), allowing some edges inside one part as well.",
+  "would_publish": true,
+  "caveats": "The result is asymptotic and requires a partition condition on one graph; it does not settle unrestricted BEC.",
+  "status_check": "partially_advanced",
+  "status_sources": [
+    "Peter Allen, Julia B\u00f6ttcher, Jozef Skokan and Benny Sudakov, Breaking the Bollob\u00e1s\u2013Eldridge\u2013Catlin Barrier for Bipartite Graphs, arXiv:2607.17808v2, Theorems 1 and 2",
+    "B\u00e9la Csaba, On the Bollob\u00e1s\u2013Eldridge Conjecture for Bipartite Graphs, DOI:10.1017/S0963548307008395",
+    "James M. Shook, Packing a Degree Sequence Realization With A Graph, arXiv:2308.13130"
+  ],
+  "new_relative_to": "Allen\u2013B\u00f6ttcher\u2013Skokan\u2013Sudakov, Theorem 1: the upper cutoff 0.001 n^(1/5) is raised to n^(99/100) at the same host-degree bound; in the growing-degree range the guest can also have a nonempty graph of controlled maximum degree inside its larger part.",
+  "id": "the_bollobas_eldridge_catlin_conjecture_on_graph_packing",
+  "model": "gpt-6.2-astra",
+  "usd": 1.602675,
+  "eur": 1.660043,
+  "elapsed_s": 8265.6,
+  "status": "completed",
+  "response_id": "resp_07f92c18183c2eb4006b0d5570a88887d287bf2844c606d047",
+  "when": "2026-11-30T13:10:18Z"
+}

@@ -1,0 +1,32 @@
+{
+  "record": {
+    "id": "directed_cycle_of_length_twice_the_minimum_outdegree",
+    "tier": 0,
+    "score": 4,
+    "lean": "balanced",
+    "status": "partial",
+    "title_md": "Directed path of length twice the minimum outdegree",
+    "paper": "High",
+    "source": "landmark",
+    "url": "http://www.openproblemgarden.org/op/directed_cycle_of_length_twice_the_minimum_outdegree"
+  },
+  "dossier_meta": {
+    "id": "directed_cycle_of_length_twice_the_minimum_outdegree",
+    "url": "http://www.openproblemgarden.org/op/directed_cycle_of_length_twice_the_minimum_outdegree",
+    "source": "landmark",
+    "arxiv_id": null,
+    "status": "partial"
+  },
+  "started": "2026-11-30T09:01:10Z",
+  "model": "gpt-6.2-astra",
+  "service_tier": "default",
+  "completion_window": "8h",
+  "tools": [
+    "web_search"
+  ],
+  "corpus": "landmark",
+  "reasoning": {
+    "effort": "max",
+    "mode": "pro"
+  }
+}

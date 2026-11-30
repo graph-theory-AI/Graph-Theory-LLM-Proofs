@@ -1,0 +1,32 @@
+{
+  "record": {
+    "id": "hamiltonian_cycles_in_line_graphs",
+    "tier": 0,
+    "score": 4,
+    "lean": "prove",
+    "status": "partial",
+    "title_md": "Hamiltonian cycles in line graphs",
+    "paper": "High",
+    "source": "landmark",
+    "url": "http://www.openproblemgarden.org/op/hamiltonian_cycles_in_line_graphs"
+  },
+  "dossier_meta": {
+    "id": "hamiltonian_cycles_in_line_graphs",
+    "url": "http://www.openproblemgarden.org/op/hamiltonian_cycles_in_line_graphs",
+    "source": "landmark",
+    "arxiv_id": null,
+    "status": "partial"
+  },
+  "started": "2026-11-30T09:01:10Z",
+  "model": "gpt-6.2-astra",
+  "service_tier": "default",
+  "completion_window": "8h",
+  "tools": [
+    "web_search"
+  ],
+  "corpus": "landmark",
+  "reasoning": {
+    "effort": "max",
+    "mode": "pro"
+  }
+}

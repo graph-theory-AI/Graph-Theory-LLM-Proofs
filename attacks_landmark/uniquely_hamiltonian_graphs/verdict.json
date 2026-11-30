@@ -1,0 +1,22 @@
+{
+  "verdict": "partial",
+  "confidence": "high",
+  "one_line": "The general conjecture remains open, but a second Hamiltonian cycle through a prescribed cycle edge is guaranteed at degree 16 if deleting that edge leaves no 4-cycle, and at degree 14 if deleting it leaves girth at least 7.",
+  "would_publish": false,
+  "caveats": "The proof does not settle either degree without a structural hypothesis, or degree 4. A 2007 conference abstract already announced degree 14 for unspecified sufficiently large girth.",
+  "status_check": "partially_advanced",
+  "status_sources": [
+    "Haiyang Liu, Xu Liu, Bo Ning, Every r-regular Hamiltonian graph with r \u2265 17 contains a second Hamilton cycle, arXiv:2611.06985, Theorems 1.3 and 1.4",
+    "Penny Haxell, Ben Seamone, Jacques Verstra\u00ebte, Independent dominating sets and Hamiltonian cycles, DOI:10.1002/jgt.20205, Theorem 1",
+    "A. G. Thomason, Hamiltonian cycles and uniquely edge colourable graphs, DOI:10.1016/S0167-5060(08)70511-9"
+  ],
+  "new_relative_to": "Liu\u2013Liu\u2013Ning give the unrestricted threshold r \u2265 17. Haxell\u2013Seamone\u2013Verstra\u00ebte give r > 14 at girth at least 7. The results below cover degree 16 with only 4-cycles excluded, and degree 14 at explicit girth 7, with the exclusions required only after deleting the prescribed edge.",
+  "id": "uniquely_hamiltonian_graphs",
+  "model": "gpt-6.2-astra",
+  "usd": 3.169038,
+  "eur": 3.282473,
+  "elapsed_s": 9110.4,
+  "status": "completed",
+  "response_id": "resp_0d511eec31e6d648006b0d3b57171087d2ad6466b92f80b879",
+  "when": "2026-11-30T11:33:01Z"
+}

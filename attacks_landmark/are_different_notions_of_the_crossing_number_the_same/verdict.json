@@ -1,0 +1,24 @@
+{
+  "verdict": "partial",
+  "confidence": "high",
+  "one_line": "The general problem remains open, but equality holds after deleting any matching of size one or two from any complete graph or complete bipartite graph.",
+  "would_publish": true,
+  "caveats": "The proof uses the local detector theorem of Schaefer and \u0160tefankovi\u010d from a November 2026 preprint; it does not give a redrawing theorem for arbitrary graphs.",
+  "status_check": "partially_advanced",
+  "status_sources": [
+    "Marcus Schaefer and Daniel \u0160tefankovi\u010d, Crossing Numbers of Complete Graphs: the independent odd crossing number, arXiv:2611.21516",
+    "Ankan Sadhu, The crossing number of K_{m,n} with one edge deleted, DOI:10.13140/RG.2.2.30591.44965",
+    "Stefan Felsner, Antipodal Pairs and Crossing Numbers, DOI:10.4230/LIPIcs.GD.2026.22",
+    "Oriol Sol\u00e9 Pi, Pair Crossing Number, Cutwidth, and Good Drawings on Arbitrary Point Sets, DOI:10.1007/s00454-024-00708-z",
+    "Jacob Fox, J\u00e1nos Pach, and Andrew Suk, From Local Pair-Crossing Number to Local Crossing Number, DOI:10.4230/LIPIcs.GD.2025.31"
+  ],
+  "new_relative_to": "Schaefer\u2013\u0160tefankovi\u010d prove equality for the intact complete and complete bipartite graphs. Sadhu and Kang give ordinary crossing-number formulas for one-edge deletions. The result below gives sharp lower bounds for independent oddly crossing pairs after one or two matching edges are deleted, including the two-edge bipartite case raised by Sadhu.",
+  "id": "are_different_notions_of_the_crossing_number_the_same",
+  "model": "gpt-6.2-astra",
+  "usd": 4.657427,
+  "eur": 4.824139,
+  "elapsed_s": 8630.9,
+  "status": "completed",
+  "response_id": "resp_01ef12246447f400006b0d38a9589c87d2b7844015f7999a79",
+  "when": "2026-11-30T11:13:34Z"
+}

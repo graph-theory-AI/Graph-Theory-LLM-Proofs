@@ -1,0 +1,26 @@
+{
+  "verdict": "partial",
+  "confidence": "high",
+  "one_line": "The variable-k problem is NP-complete even on bipartite graphs of maximum degree three with leaf terminals, so it belongs to co-NP if and only if NP = co-NP.",
+  "would_publish": false,
+  "caveats": "NP-completeness is unconditional; nonmembership in co-NP is not. I do not claim priority for unrestricted hardness.",
+  "status_check": "open",
+  "status_sources": [
+    "J. A. Bondy and U. S. R. Murty, Graph Theory, Appendix A, Problem 20, DOI: 10.1007/978-1-84628-970-5",
+    "J. Geelen, B. Gerards, B. Reed, P. Seymour and A. Vetta, On the odd-minor variant of Hadwiger's conjecture, \u00a74, DOI: 10.1016/j.jctb.2008.03.006",
+    "K. Kawarabayashi, B. Reed and P. Wollan, The Graph Minor Algorithm with Parity Conditions, Theorem 1.1, DOI: 10.1109/FOCS.2011.52",
+    "H. Hirai and G. Pap, Tree metrics and edge-disjoint S-paths, Theorem 5.3, DOI: 10.1007/s10107-013-0713-5",
+    "H. Hirai and H. Namba, Shortest (A+B)-path packing via hafnian, \u00a73.1, arXiv:1603.08073",
+    "T. Huynh, The k-disjoint paths problem for group-labelled graphs, Theorem 1.1, arXiv:2611.34307",
+    "M. Cygan, D. Marx, M. Pilipczuk, M. Pilipczuk and I. Schlotter, Parameterized Complexity of Eulerian Deletion Problems, Lemma 5, DOI: 10.1007/s00453-012-9667-x"
+  ],
+  "new_relative_to": "Hirai and Namba identify hard instances of one prescribed path disjoint from an unpaired linkage. Here oddness alone enforces that prescribed pair, and hardness persists simultaneously with maximum degree three, arbitrarily large fixed girth, and a supplied packing of k\u22121 odd paths.",
+  "id": "bm-022",
+  "model": "gpt-6.2-astra",
+  "usd": 5.441812,
+  "eur": 5.636601,
+  "elapsed_s": 11943.5,
+  "status": "completed",
+  "response_id": "resp_00740a588e66d3c8006b0d3b5749e087d28b0be00f9fff0fe3",
+  "when": "2026-11-30T12:20:14Z"
+}

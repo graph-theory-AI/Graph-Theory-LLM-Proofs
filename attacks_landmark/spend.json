@@ -1,24 +1,48 @@
 {
-  "budget_eur": 300.0,
+  "budget_eur": 400.0,
   "eur_per_usd": 1.0357947977479733,
   "usd_per_eur": 0.965442192,
   "fx_as_of": "2026-08-31-openai-prepaid",
-  "safety_margin_eur": 5.0,
-  "conservative_max_usd_per_call": 6.0,
-  "spent_usd": 0.0,
-  "spent_eur": 0.0,
-  "reserved_usd": 30.0,
-  "in_flight": 5,
-  "n_calls": 0,
-  "n_attacks": 0,
-  "stopped": false,
-  "stop_reason": null,
+  "safety_margin_eur": 12.0,
+  "conservative_max_usd_per_call": 10000.0,
+  "spent_usd": 371.804036,
+  "spent_eur": 385.112686,
+  "reserved_usd": 4.3148,
+  "in_flight": 1,
+  "n_calls": 132,
+  "n_attacks": 132,
+  "stopped": true,
+  "stop_reason": "usable budget exhausted: spent \u20ac385.1127 / \u20ac400.00 (margin \u20ac12.00)",
   "budget_history": [
     {
       "when": "2026-11-30T00:00:00Z",
       "from_eur": 0.0,
       "to_eur": 300.0,
       "note": "EUR 300 for the gpt-6.2-astra campaign on the important unsolved problems (catalog/landmark_2026_12.json: 33 Bondy-Murty + 174 OpenProblemGarden), 8h background window, web_search (user, 2026-11-30)."
+    },
+    {
+      "when": "2026-11-30T09:00:53Z",
+      "from_eur": 300.0,
+      "to_eur": 300.0,
+      "note": "Per-call reserve lowered from 6.0 to 3.0 USD so ~95 attacks fit in flight at once (8h window queues). Worst case per call ~3.7 USD (128K out at 0.6 x $40/M + input + searches), so the overshoot bound is ~(3.7-3.0) x 95 = ~66 USD, inside the month's remaining EUR 100 (user plan: EUR 300 now, decide the other 100 later)."
+    },
+    {
+      "when": "2026-11-30T09:06:10Z",
+      "from_eur": 300.0,
+      "to_eur": 400.0,
+      "note": "User: the whole EUR 400 hard budget, to be spent by midnight. conservative_max_usd_per_call set to 10000 on purpose: it stops the first sweep process (old code, 8h window only) from starting new calls while it finishes its in-flight ones; the second process (--deadline 2026-11-30T23:45+01:00, --reserve-usd 0) ignores this field and reserves each call's hard ceiling for its window (8h 3.70, 2h 4.31, standard 6.16 USD)."
+    },
+    {
+      "when": "2026-11-30T11:20:00Z",
+      "from_eur": 400.0,
+      "to_eur": 400.0,
+      "note": "safety_margin_eur 5 -> 30. First real attacks: web_search pushes input to 120-310K tokens (no caching); one crossed 272K (long-context rates) and cost $4.66 against a $3.70 reserve. The margin absorbs such overshoots of calls already in flight so the total stays under EUR 400."
+    },
+    {
+      "when": "2026-11-30T16:15:00Z",
+      "from_eur": 400.0,
+      "to_eur": 400.0,
+      "note": "safety_margin_eur 30 -> 12: only 1 call in flight, so the overshoot the margin protected against is gone; the freed ~EUR 18 funds about 4 more 2h-window attacks before midnight. Worst overshoot seen so far: $7.27 on a $3.70 reserve."
     }
   ]
 }

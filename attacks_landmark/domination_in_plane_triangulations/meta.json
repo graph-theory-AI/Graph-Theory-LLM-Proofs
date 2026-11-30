@@ -1,0 +1,32 @@
+{
+  "record": {
+    "id": "domination_in_plane_triangulations",
+    "tier": 1,
+    "score": 4,
+    "lean": "prove",
+    "status": "partial",
+    "title_md": "Domination in plane triangulations",
+    "paper": "Medium",
+    "source": "landmark",
+    "url": "http://www.openproblemgarden.org/op/domination_in_plane_triangulations"
+  },
+  "dossier_meta": {
+    "id": "domination_in_plane_triangulations",
+    "url": "http://www.openproblemgarden.org/op/domination_in_plane_triangulations",
+    "source": "landmark",
+    "arxiv_id": null,
+    "status": "partial"
+  },
+  "started": "2026-11-30T11:31:08Z",
+  "model": "gpt-6.2-astra",
+  "service_tier": "default",
+  "completion_window": "8h",
+  "tools": [
+    "web_search"
+  ],
+  "corpus": "landmark",
+  "reasoning": {
+    "effort": "max",
+    "mode": "pro"
+  }
+}

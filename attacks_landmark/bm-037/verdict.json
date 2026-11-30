@@ -1,0 +1,24 @@
+{
+  "verdict": "partial",
+  "confidence": "high",
+  "one_line": "The asymptotic problem remains open, but every sufficiently large N-vertex Ihringer\u2013Mattheus trace-ratio graph has a homogeneous set of size at least 2^{\u03a9(sqrt(log N))}, regardless of the vertex order.",
+  "would_publish": true,
+  "caveats": "The literal statement fails at k=1. The new result is an obstruction for a particular algebraic construction, not an upper bound on Ramsey numbers or on arbitrary explicit constructions.",
+  "status_check": "partially_advanced",
+  "status_sources": [
+    "Xin Li, Two Source Extractors for Asymptotically Optimal Entropy, and (Many) More, arXiv:2303.06802, Corollary 1.9",
+    "Ferdinand Ihringer and Sam Mattheus, An improved algebraic construction for Ramsey numbers, arXiv:2608.21769, Definition 2.1, Theorem 1.3, and Section 5",
+    "Brecht F. Verbeken, Polynomial families of incident flags and explicit off-diagonal Ramsey graphs, arXiv:2610.06081",
+    "Yue Ma, R(12,12) \u2265 1661 by extending the Mathon\u2013Shearer coloring, hexagon:2611.00248v2, Theorem 1.1; witness archive DOI:10.5281/zenodo.23963534",
+    "Xin Li, Asymptotically Optimal Two Source Extractors for Arbitrary Constant Entropy Rate, arXiv:2611.32086, Section 1"
+  ],
+  "new_relative_to": "Ihringer\u2013Mattheus bound clique and independence numbers from above for their trace-ratio construction and ask about its diagonal potential. I give a lower bound on homogeneous-set size for every choice of its parameters and order: the full construction can witness at most 2^{O((log k)^2)} vertices with no homogeneous k-set. This does not improve Li's unrestricted construction.",
+  "id": "bm-037",
+  "model": "gpt-6.2-astra",
+  "usd": 1.982682,
+  "eur": 2.053651,
+  "elapsed_s": 8807.9,
+  "status": "completed",
+  "response_id": "resp_054a86af73d3a821006b0d3b578a0c87d2a28011ca169a2c6a",
+  "when": "2026-11-30T11:27:59Z"
+}

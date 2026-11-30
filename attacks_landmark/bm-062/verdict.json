@@ -1,0 +1,25 @@
+{
+  "verdict": "partial",
+  "confidence": "high",
+  "one_line": "For either parity of k, a counterexample has at most floor((k-1)/4) cycles of length k+1 and must contain an edge whose endpoints both have degree at least four.",
+  "would_publish": true,
+  "caveats": "These are necessary conditions. They do not settle any new value of k without restrictions on the graph.",
+  "status_check": "open",
+  "status_sources": [
+    "A. V. Kostochka, The nonexistence of certain generalized friendship graphs, Colloq. Math. Soc. J\u00e1nos Bolyai 52 (1988), 341\u2013356, Corollary 6.",
+    "K. Xing and B. Hu, On Kotzig's conjecture for graphs with a regular path-connectedness, DOI 10.1016/0012-365X(93)E0106-E.",
+    "M. Aigner and G. M. Ziegler, Of friends and politicians, Proofs from THE BOOK, 6th ed., DOI 10.1007/978-3-662-57265-8_44.",
+    "M. Winter, Notes on P(k)-graphs and the conjecture of Kotzig, MSc thesis, TU Chemnitz (2016), \u00a72.6 and Chapter 3.",
+    "P. S. Wenger and D. B. West, Uniquely Cycle-Saturated Graphs, DOI 10.1002/jgt.22049.",
+    "J. Goedgebeur, J. Jooken, M. Provoost and C. T. Zamfirescu, On a conjecture of Faudree and Schelp, arXiv:2506.09667, \u00a71."
+  ],
+  "new_relative_to": "The bound halves Bondy's upper bound (k-1)/2 for odd k, as recorded by Winter, and gives an explicit quadratic edge bound for even k beyond the fixed-k finiteness result of Wenger and West.",
+  "id": "bm-062",
+  "model": "gpt-6.2-astra",
+  "usd": 2.659221,
+  "eur": 2.754407,
+  "elapsed_s": 8929.2,
+  "status": "completed",
+  "response_id": "resp_08a5776db580ccc4006b0d3b57e83c87d287ef42405d6a78d5",
+  "when": "2026-11-30T11:30:00Z"
+}

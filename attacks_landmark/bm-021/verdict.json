@@ -1,0 +1,24 @@
+{
+  "verdict": "partial",
+  "confidence": "high",
+  "one_line": "The general polynomial-time question remains open, but for a cubic bipartite graph I obtain a linear-time algorithm at a supplied edge st of the given cycle whenever deleting s and t leaves a Pfaffian graph.",
+  "would_publish": false,
+  "caveats": "The new criterion does not cover arbitrary cubic graphs. The general subexponential bound uses recent counting preprints; I did not independently audit their formalizations.",
+  "status_check": "partially_advanced",
+  "status_sources": [
+    "Argyrios Deligkas, George B. Mertzios, Paul G. Spirakis, Viktor Zamaraev, Exact and Approximate Algorithms for Computing a Second Hamiltonian Cycle, arXiv:2004.06036, DOI 10.4230/LIPIcs.MFCS.2020.27",
+    "Andreas Bj\u00f6rklund, Petteri Kaski, Jesper Nederlof, Another Hamiltonian Cycle in Bipartite Pfaffian Graphs, arXiv:2308.01574, DOI 10.4230/LIPIcs.ICALP.2024.26",
+    "Vaibhav Tulsyan, Counting Hamiltonian cycles in sparse graphs in subexponential time, assuming the new #SAT algorithms, hexagon:2610.00672v1 (no DOI assigned)",
+    "OpenAI, The Exponential Time Hypothesis is False, OpenAI Math preprint, October 25, 2026 revision, formalization record 378",
+    "Noam Mazor, Rafael Pass, Counting from Geographic Information Retrieval: An Elementary Refutation of ETH, ECCC TR26-347"
+  ],
+  "new_relative_to": "Bj\u00f6rklund\u2013Kaski\u2013Nederlof, ICALP 2024, Theorems 1 and 3: for cubic bipartite input, both linear-time search and the linear bound on anchored lollipop rotations extend from Pfaffian G to Pfaffian G\u2212{s,t}, where st is the anchor.",
+  "id": "bm-021",
+  "model": "gpt-6.2-astra",
+  "usd": 2.514357,
+  "eur": 2.604358,
+  "elapsed_s": 9109.0,
+  "status": "completed",
+  "response_id": "resp_0c17807af9232d05006b0d3b57456487d2b33f9414cb2656cb",
+  "when": "2026-11-30T11:33:00Z"
+}

@@ -1,0 +1,25 @@
+{
+  "verdict": "already_resolved",
+  "confidence": "high",
+  "one_line": "Both problems admit a constant-factor approximation for each fixed width, but a single polynomial-time constant-factor approximation independent of width would put NP in deterministic quasipolynomial time.",
+  "would_publish": false,
+  "caveats": "The negative status refers to the review's width-independent claim with uniform polynomial running time and no capacity violation; it does not rule out running times that are polynomial only after fixing the width.",
+  "status_check": "disproved",
+  "status_sources": [
+    "Julia Chuzhoy, David Hong Kyun Kim, and Rachit Nimavat, Almost Polynomial Hardness of Node-Disjoint Paths in Grids, DOI 10.4086/toc.2021.v017a006, Theorem 1.2, p. 6.",
+    "C\u00e9dric Bentz, Disjoint paths in sparse graphs, DOI 10.1016/j.dam.2009.03.009, Section 6.",
+    "Chandra Chekuri, Guyslain Naves, and F. Bruce Shepherd, Maximum Edge-Disjoint Paths in k-sums of Graphs, arXiv:1303.4897, Theorem 1.1.",
+    "Alina Ene, Matthias Mnich, Marcin Pilipczuk, and Andrej Risteski, On Routing Disjoint Paths in Bounded Treewidth Graphs, DOI 10.4230/LIPIcs.SWAT.2016.15, Theorem 2.",
+    "Naveen Garg, Vijay V. Vazirani, and Mihalis Yannakakis, Primal-Dual Approximation Algorithms for Integral Flow and Multicut in Trees, DOI 10.1007/BF02523685, Proposition 6.1.",
+    "Chandra Chekuri, Guyslain Naves, Joseph Poremba, and F. Bruce Shepherd, Uncrossed Multiflows and Applications to Disjoint Paths, DOI 10.4230/LIPIcs.APPROX/RANDOM.2026.12, Corollary 4 and Section 4.2."
+  ],
+  "new_relative_to": "",
+  "id": "approximation_ratio_for_k_outerplanar_graphs",
+  "model": "gpt-6.2-astra",
+  "usd": 1.36047,
+  "eur": 1.409168,
+  "elapsed_s": 7969.3,
+  "status": "completed",
+  "response_id": "resp_005565d2fafb8e7c006b0d59fe299c87d2ae32bfa543233c9d",
+  "when": "2026-11-30T13:24:47Z"
+}

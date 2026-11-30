@@ -1,0 +1,32 @@
+{
+  "record": {
+    "id": "are_almost_all_graphs_determined_by_their_spectrum",
+    "tier": 0,
+    "score": 4,
+    "lean": "disprove",
+    "status": "partial",
+    "title_md": "Are almost all graphs determined by their spectrum?",
+    "paper": "High",
+    "source": "landmark",
+    "url": "http://www.openproblemgarden.org/op/are_almost_all_graphs_determined_by_their_spectrum"
+  },
+  "dossier_meta": {
+    "id": "are_almost_all_graphs_determined_by_their_spectrum",
+    "url": "http://www.openproblemgarden.org/op/are_almost_all_graphs_determined_by_their_spectrum",
+    "source": "landmark",
+    "arxiv_id": null,
+    "status": "partial"
+  },
+  "started": "2026-11-30T08:49:43Z",
+  "model": "gpt-6.2-astra",
+  "service_tier": "default",
+  "completion_window": "8h",
+  "tools": [
+    "web_search"
+  ],
+  "corpus": "landmark",
+  "reasoning": {
+    "effort": "max",
+    "mode": "pro"
+  }
+}

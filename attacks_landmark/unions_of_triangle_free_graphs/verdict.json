@@ -1,0 +1,23 @@
+{
+  "verdict": "partial",
+  "confidence": "high",
+  "one_line": "In ZFC, every K4-free graph whose complete first-order theory is simple is a countable union of triangle-free graphs, with no restriction on its cardinality.",
+  "would_publish": true,
+  "caveats": "Simplicity is a model-theoretic hypothesis, not the convention that a graph has no loops or multiple edges. The unrestricted existence question remains open.",
+  "status_check": "partially_advanced",
+  "status_sources": [
+    "Saharon Shelah, Consistency of positive partition theorems for graphs and models, DOI 10.1007/BFb0097339, \u00a75, Lemma 5.1.",
+    "P\u00e9ter Komj\u00e1th and Saharon Shelah, A consistent edge partition theorem for infinite graphs, DOI 10.1007/BF01872104, Theorem 2.",
+    "Yatir Halevi, Itay Kaplan and Saharon Shelah, Infinite cliques in simple and stable graphs, arXiv:2408.05605, DOI 10.2140/mt.2025.4.231, Lemma 3.1 and Proposition 3.2.",
+    "Sarosh Adenwalla, Samuel Braunfeld, Tom\u00e1\u0161 Hons, John Sylvester and Viktor Zamaraev, Set-defined graph classes: \u03c7-boundedness meets tropical algebra, arXiv:2607.23754v2, Theorem 1.2."
+  ],
+  "new_relative_to": "For graphs with simple theory omitting a fixed finite clique, Halevi\u2013Kaplan\u2013Shelah Proposition 3.2 implies countable triangle-coverability up to size 2^(2^aleph_0). The argument below removes that size restriction and gives a countable vertex partition into parts with finite triangle-cover number. It requires neither a fixed equality-labeling rule nor the tripartite omission in the earlier attempt.",
+  "id": "unions_of_triangle_free_graphs",
+  "model": "gpt-6.2-astra",
+  "usd": 5.575142,
+  "eur": 5.774703,
+  "elapsed_s": 9411.3,
+  "status": "completed",
+  "response_id": "resp_0f002173991a23a2006b0d3c8a23f087d2918dde15fe9a01bd",
+  "when": "2026-11-30T11:43:09Z"
+}

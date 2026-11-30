@@ -1,0 +1,25 @@
+{
+  "verdict": "partial",
+  "confidence": "high",
+  "one_line": "For every fixed finite connected graph G, Graham\u2019s inequality holds with every sufficiently long path or cycle, without a two-pebbling hypothesis; for paths and even cycles there is also an exact criterion for attaining the diameter lower bound.",
+  "would_publish": true,
+  "caveats": "The length threshold depends on G and is not optimized. The result does not settle arbitrary pairs or determine the pebbling number of the unextended Lemke square.",
+  "status_check": "partially_advanced",
+  "status_sources": [
+    "Lluis Eriksson, The 2-Pebbling Property, Sharp t-Pebbling Numbers, and Graham\u2019s Conjecture for Split Graphs, DOI 10.5281/zenodo.24641968, v1, Theorem 1.3",
+    "David S. Herscovici, Pebbling Cartesian products of C5, DOI 10.1016/j.disc.2025.114943",
+    "Jonad Pulaj, Kenan Wood and Carl Yerger, Bilevel Programming for Pebbling Numbers of Lemke Graph Products, arXiv:2411.19314, Theorem 1",
+    "David Moews, Pebbling Graphs, expanded manuscript dated December 17, 1995, Lemmas 10\u201311; journal version DOI 10.1016/0095-8956(92)90043-W",
+    "John Asplund, Glenn Hurlbert and Franklin Kenter, Pebbling on Graph Products and other Binary Graph Constructions, arXiv:1801.07808",
+    "Nopparat Pleanmani, Nuttawoot Nupo and Somnuek Worawiset, Bounds for the pebbling number of product graphs, DOI 10.22108/TOC.2021.128705.1855"
+  ],
+  "new_relative_to": "Moews\u2019s long-path estimate leaves an additive O_G(k) error, which matters when p(G)=2^diam(G). I remove that error exactly when every diametral interval covers G, extend the criterion to even cycles, and prove the eventual product inequality for odd cycles as well. The path and cycle product theorems I found do not give this arbitrary-factor conclusion.",
+  "id": "pebbling_a_cartesian_product",
+  "model": "gpt-6.2-astra",
+  "usd": 5.465682,
+  "eur": 5.661325,
+  "elapsed_s": 10256.2,
+  "status": "completed",
+  "response_id": "resp_03a141f8e8fe780e006b0d3c89bb7c87d28b41b2ffab3faff8",
+  "when": "2026-11-30T11:57:13Z"
+}

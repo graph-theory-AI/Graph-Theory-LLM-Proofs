@@ -1,0 +1,26 @@
+{
+  "verdict": "partial",
+  "confidence": "high",
+  "one_line": "The general conjecture remains open, but the argument below gives a nowhere-zero 5-flow for every bridgeless graph of Euler genus at most 37 and for every bridgeless graph on fewer than 142 vertices.",
+  "would_publish": true,
+  "caveats": "The proof uses previously reported exact rational matrix ranks for short cycles, including the 11-cycle computation; I inspected the tables and their use but did not rerun those computations.",
+  "status_check": "partially_advanced",
+  "status_sources": [
+    "P. D. Seymour, Nowhere-zero 6-flows, DOI 10.1016/0095-8956(81)90058-7",
+    "Giuseppe Mazzuoccolo and Eckhard Steffen, Nowhere-zero 5-flows on cubic graphs with oddness 4, arXiv:1412.5398",
+    "Jiaao Li and Bo Su, Nowhere-zero 5-flows for graphs with bounded genus, DOI 10.15960/j.cnki.issn.1007-6093.2025.03.006",
+    "Amir Jafari, The Modular Nash\u2013Williams Theorem, arXiv:2610.07034v4",
+    "Sang-il Oum, A proof of the cycle double cover conjecture by OpenAI: An exposition, arXiv:2607.16356v3",
+    "Felipe Santib\u00e1\u00f1ez-Leal, Exact Invariants of Five Counterexamples to the Petersen Coloring Conjecture: Covers, Flows, Defect Two and Unbounded Abnormal Edges, DOI 10.5281/zenodo.24239715",
+    "Imran Allie, Weak oddness to resistance ratios in snarks, arXiv:2611.32276"
+  ],
+  "new_relative_to": "Li and Su prove the conjecture through Euler genus 20. I obtain Euler genus 37 by combining a surface-preserving short-face reduction with an order bound from the irregular Moore bound and a balanced valuation.",
+  "id": "5_flow_conjecture",
+  "model": "gpt-6.2-astra",
+  "usd": 5.003073,
+  "eur": 5.182157,
+  "elapsed_s": 11764.1,
+  "status": "completed",
+  "response_id": "resp_0fb73174cf1ecdbe006b0d3c8a301c87d2bbc22f6e1d5f757d",
+  "when": "2026-11-30T12:22:22Z"
+}

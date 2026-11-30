@@ -1,0 +1,26 @@
+{
+  "verdict": "partial",
+  "confidence": "high",
+  "one_line": "I obtain a uniform bound of 24-edge-connectivity, and at the conjectured bound of 6 I prove the result whenever every non-loop edge has a parallel mate.",
+  "would_publish": true,
+  "caveats": "The unrestricted 6-edge-connected case remains open. The parallel-edge result uses the 2026 cycle double cover theorem; the bound of 24 does not. Novelty is relative to the literature located.",
+  "status_check": "open",
+  "status_sources": [
+    "Matt DeVos, Stable Bases and Circuit Decompositions, SFU manuscript, Conjecture 1.4, Theorem 1.5 and Corollary 1.6",
+    "Ron Aharoni and Eli Berger, The intersection of a matroid and a simplicial complex, DOI 10.1090/S0002-9947-06-03833-5, Theorem 12.2",
+    "Herbert Fleischner, Behrooz Bagheri Gh., Cun-Quan Zhang and Zhang Zhang, Cycle covers (III) \u2013 Compatible circuit decomposition and K5-transition minor, DOI 10.1016/j.jctb.2018.11.008, Theorem 1",
+    "Nikolay Ulyanov, Graph Puzzles III.1: A proof of Sabidussi\u2019s compatibility conjecture with 4 colours, arXiv:2607.13225v2, Theorem 1.1",
+    "OpenAI, A proof of the cycle double cover conjecture, July 2026; independent exposition by Sang-il Oum, A proof of the cycle double cover conjecture by OpenAI: An exposition, arXiv:2607.16356, Theorem 1",
+    "Guantao Chen and Songling Shan, An Asymptotically Sharp Form of the Overfull Conjecture, arXiv:2611.32763, Theorem 5.16 and its application",
+    "Hideto Ishihara, Fundamental theory of information technology, DOI 10.11517/jsaisigtwo.2025.AGI-031_01, \u00a72.196, Theorem 104 (claim without a lifting argument)"
+  ],
+  "new_relative_to": "DeVos explicitly obtains 80; substituting Aharoni\u2013Berger into his five-tree argument already gives 40. The three-tree parity argument below gives 24 and four compatible even edge sets. The parallel-edge theorem allows arbitrary forbidden pairs, not just the canonical pairs of a doubled graph or the previously proposed 3H+2J family.",
+  "id": "decomposing_eulerian_graphs",
+  "model": "gpt-6.2-astra",
+  "usd": 2.202026,
+  "eur": 2.280847,
+  "elapsed_s": 9048.4,
+  "status": "completed",
+  "response_id": "resp_0ccc767fbee59c20006b0d3c8a3f2487d2bf8fc32c3daf30e6",
+  "when": "2026-11-30T11:37:06Z"
+}

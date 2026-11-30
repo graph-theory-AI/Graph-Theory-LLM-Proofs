@@ -1,0 +1,23 @@
+{
+  "verdict": "partial",
+  "confidence": "high",
+  "one_line": "Every simple Eulerian graph of girth at least 7 decomposes into fewer than 12n/25 cycles, and as the girth g grows the upper bound has sharp leading term n/g.",
+  "would_publish": true,
+  "caveats": "The general conjecture remains open; the coefficient 12/25 is not claimed to be optimal at girth 7.",
+  "status_check": "partially_advanced",
+  "status_sources": [
+    "OpenAI, A linear cycle-and-edge decomposition of every graph, openai/math preprint 181, September 24, 2026, Theorem 1.1 and Corollary 1.2.",
+    "Jaehoon Kim, A proof of the Erd\u0151s\u2013Gallai cycle decomposition conjecture, arXiv:2610.07840v2, Theorem 1.1 and Section 7.",
+    "Matija Buci\u0107 and Richard Montgomery, Towards the Erd\u0151s-Gallai Cycle Decomposition Conjecture, arXiv:2211.07689.",
+    "Saieed Akbari, Jonny Aloni, Arash Beikmohammadi and Alexander Clow, Tight Bounds for Cycle-Edge Decompositions and Covers, arXiv:2509.01901v2, Proposition 2.1."
+  ],
+  "new_relative_to": "OpenAI and Kim give Cn cycles in general. The girth estimate in the proof of Akbari et al., Proposition 2.1, gives kn/g cycles for 2k-regular graphs. The bound here is below n/2 for every graph of girth at least 7, without a degree restriction, and is (1+o(1))n/g uniformly as g tends to infinity.",
+  "id": "decomposing_an_eulerian_graph_into_cycles",
+  "model": "gpt-6.2-astra",
+  "usd": 1.994638,
+  "eur": 2.066036,
+  "elapsed_s": 8928.0,
+  "status": "completed",
+  "response_id": "resp_0a75c3d3dda6f8d7006b0d5e47cabc87d28677b3d4c5a4b70a",
+  "when": "2026-11-30T13:59:03Z"
+}

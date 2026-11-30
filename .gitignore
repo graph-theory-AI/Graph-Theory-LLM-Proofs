@@ -51,3 +51,5 @@ attacks_more_open/**/claimed.json
 attacks_more_open/spend.lock
 attacks_landmark/**/claimed.json
 attacks_landmark/spend.lock
+attacks_landmark/**/raw.json
+attacks_landmark/**/encrypted_reasoning.json

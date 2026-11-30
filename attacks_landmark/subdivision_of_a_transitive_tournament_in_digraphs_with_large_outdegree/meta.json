@@ -1,0 +1,32 @@
+{
+  "record": {
+    "id": "subdivision_of_a_transitive_tournament_in_digraphs_with_large_outdegree",
+    "tier": 1,
+    "score": 4,
+    "lean": "prove",
+    "status": "partial",
+    "title_md": "Subdivision of a transitive tournament in digraphs with large outdegree.",
+    "paper": "Medium",
+    "source": "landmark",
+    "url": "http://www.openproblemgarden.org/op/subdivision_of_a_transitive_tournament_in_digraphs_with_large_outdegree"
+  },
+  "dossier_meta": {
+    "id": "subdivision_of_a_transitive_tournament_in_digraphs_with_large_outdegree",
+    "url": "http://www.openproblemgarden.org/op/subdivision_of_a_transitive_tournament_in_digraphs_with_large_outdegree",
+    "source": "landmark",
+    "arxiv_id": null,
+    "status": "partial"
+  },
+  "started": "2026-11-30T16:11:26Z",
+  "model": "gpt-6.2-astra",
+  "service_tier": "default",
+  "completion_window": "2h",
+  "tools": [
+    "web_search"
+  ],
+  "corpus": "landmark",
+  "reasoning": {
+    "effort": "max",
+    "mode": "pro"
+  }
+}

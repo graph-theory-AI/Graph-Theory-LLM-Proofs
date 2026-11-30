@@ -1,0 +1,26 @@
+{
+  "verdict": "partial",
+  "confidence": "high",
+  "one_line": "The conjecture remains open; I obtain an exact formula for a longest dominating cycle in arbitrary Petersen four-pole substitutions and construct dominating cycles in a recent infinite family of snarks without Petersen colorings.",
+  "would_publish": true,
+  "caveats": "The exact formula requires a decomposition into Petersen four-poles. The snark application concerns specified constructions, not all snarks without Petersen colorings.",
+  "status_check": "partially_advanced",
+  "status_sources": [
+    "Tom\u00e1\u0161 Kaiser and Petr Vr\u00e1na, Hamilton cycles in 5-connected line graphs, arXiv:1009.3754",
+    "Adam Kabela, Zden\u011bk Ryj\u00e1\u010dek and Petr Vr\u00e1na, Equivalent Formulation of Thomassen's Conjecture Using Tutte Paths in Claw-Free Graphs, DOI:10.1002/jgt.70113",
+    "Lu Wang and Liming Xiong, Hamiltonicity of Claw-free Graphs Involving Domination Number and Clique Covering, DOI:10.11845/sxjz.2024156b",
+    "Kenta Ozeki and Leilei Zhang, Hamiltonian Properties of 3-Connected Claw-Free Graphs and Line Graphs of 3-Hypergraphs, arXiv:2603.03361",
+    "Kenta Ozeki and Leilei Zhang, A sharp minimum degree condition for Hamiltonicity in line graphs of 3-hypergraphs, arXiv:2611.22507",
+    "J\u00e1n Maz\u00e1k, Cubic graphs with circumference ratio 21/22 and cyclic connectivity 5, arXiv:2611.22037",
+    "Jan Goedgebeur, Jorik Jooken, Edita M\u00e1\u010dajov\u00e1, Davide Mattiolo, Giuseppe Mazzuoccolo and Nikolay Ulyanov, Disproving the Petersen Coloring Conjecture: Theoretical Analysis and an Infinite Family of Counterexamples, arXiv:2608.10028v4"
+  ],
+  "new_relative_to": "M\u00e1\u010dajov\u00e1\u2013Maz\u00e1k, arXiv:1310.1042, Theorem 2, determine the circumference for a ring of Petersen four-poles; Markstr\u00f6m, arXiv:1309.3870, Lemma 2.3, lifts Eulerian subgraphs for general substitutions. I give an exact circumference formula for arbitrary wirings of the Petersen four-pole, with the optimum attained by a dominating cycle. I also add a dominating-cycle bound to the coloring constructions of arXiv:2608.10028v4, Sections 3\u20134.",
+  "id": "bm-079",
+  "model": "gpt-6.2-astra",
+  "usd": 4.82735,
+  "eur": 5.000144,
+  "elapsed_s": 9531.8,
+  "status": "completed",
+  "response_id": "resp_0dc402fa2e9eebb8006b0d3b58227c87d2abb385c45d5830d5",
+  "when": "2026-11-30T11:40:03Z"
+}

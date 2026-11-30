@@ -1,0 +1,26 @@
+{
+  "verdict": "partial",
+  "confidence": "high",
+  "one_line": "Every prescribed proper vertex four-coloring extends to a total eight-coloring on every maximal planar graph of maximum degree at most six, and also on every four-connected plane graph of maximum degree at most six with at most one nontriangular face.",
+  "would_publish": true,
+  "caveats": "The unrestricted conjecture remains open. The coloring step uses the subcubic extension theorem in Zhu's October 2026 preprint; the new matching argument does not require its host graph to be maximal planar.",
+  "status_check": "partially_advanced",
+  "status_sources": [
+    "Enqiang Zhu, Total eight-colorings of maximal planar graphs of maximum degree six, arXiv:2610.32717v2",
+    "Enqiang Zhu, Yangyang Zhou and Jin Xu, Total-coloring of planar graphs with maximum degree 6 and without prescribed 4-cycles, arXiv:2609.19503",
+    "Owen Henderschedt, Jessica McDonald and Songling Shan, Total coloring graphs with large minimum degree, arXiv:2507.05548",
+    "Aseem Dalal, Jessica McDonald and Songling Shan, Total coloring graphs with large maximum degree, arXiv:2405.07382",
+    "Le Chen and Songling Shan, Total Coloring Lean, v0.2.0, DOI:10.5281/zenodo.23452514",
+    "Jonathan A. Noel, The List Total Colouring Conjecture is False, arXiv:2609.38417v2",
+    "T. Srinivasa Murthy, A proof of the Total Coloring Conjecture, arXiv:2003.09658"
+  ],
+  "new_relative_to": "Zhu's arXiv:2610.32717v2 proves ordinary eight-colorability for maximal planar graphs, but Theorem 6.1 preserves an arbitrary vertex four-coloring only for four-connected triangulations with degrees five and six. The argument below answers Question 12.2 for all maximal planar graphs and gives a nonmaximal case of the three-matchings decomposition in Question 12.6.",
+  "id": "behzads_conjecture",
+  "model": "gpt-6.2-astra",
+  "usd": 2.413752,
+  "eur": 2.500152,
+  "elapsed_s": 10555.7,
+  "status": "completed",
+  "response_id": "resp_05d615055dcb8540006b0d3b58a8a887d296aa8968bd0c5d8f",
+  "when": "2026-11-30T11:57:08Z"
+}

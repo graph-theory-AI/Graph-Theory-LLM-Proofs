@@ -1,0 +1,24 @@
+{
+  "verdict": "partial",
+  "confidence": "high",
+  "one_line": "For every fixed finite loopless multigraph G, its uniform parallel-edge dilations attain the fractional chromatic lower bound at a set of multiplicities with bounded gaps, and the additive error at every multiplicity is bounded by a constant depending only on G.",
+  "would_publish": true,
+  "caveats": "The result does not force equality at multiplicity one. Neither the gap bound nor the additive constant is uniform in G.",
+  "status_check": "partially_advanced",
+  "status_sources": [
+    "Amir Jafari, The List Edge-Coloring Conjecture for New Infinite Families, arXiv:2608.22895v2",
+    "Jeff Kahn, Asymptotics of the list-chromatic index for multigraphs, DOI:10.1002/1098-2418(200009)17:2<117::AID-RSA3>3.0.CO;2-9",
+    "Guantao Chen and Songling Shan, An Asymptotically Sharp Form of the Overfull Conjecture, arXiv:2611.32763",
+    "Jonathan A. Noel, The List Total Colouring Conjecture is False, arXiv:2609.38417v2",
+    "Wouter Cames van Batenburg, Jan Goedgebeur, Giuseppe Mazzuoccolo and Pietro Negrini, Counterexamples to the List Total Colouring Conjecture from any regular graph, arXiv:2611.37707"
+  ],
+  "new_relative_to": "On the dilations tG of a fixed G, Kahn's Theorem 1.1 gives an o(t) additive error. The result below gives O_G(1) and exact attainment on a bounded-gap set. For Jafari's complete-graph families, the multiplicity-one signed certificate yields exact attainment for a density-one set of multiplicities.",
+  "id": "edge_list_coloring_conjecture",
+  "model": "gpt-6.2-astra",
+  "usd": 4.24998,
+  "eur": 4.402107,
+  "elapsed_s": 9230.0,
+  "status": "completed",
+  "response_id": "resp_0d59830f2905719e006b0d3b58d29887d280649be5a9c22f13",
+  "when": "2026-11-30T11:35:02Z"
+}

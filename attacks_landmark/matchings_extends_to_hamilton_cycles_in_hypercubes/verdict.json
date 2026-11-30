@@ -1,0 +1,24 @@
+{
+  "verdict": "partial",
+  "confidence": "high",
+  "one_line": "For every \u03b5 > 0 and all sufficiently large d, every matching of at most (1/8 \u2212 \u03b5)d\u00b2 edges in Q_d extends to a Hamiltonian cycle; I also obtain extension in every dimension for matchings leaving at most four vertices uncovered.",
+  "would_publish": true,
+  "caveats": "The unrestricted conjecture remains open. Neither stated result relies on the provisional MathRSI computations; a further improvement discussed at the end does.",
+  "status_check": "partially_advanced",
+  "status_sources": [
+    "MathRSI / LIS Research Group, Ruskey\u2013Savage Q7: every matching extends, working proof R7 dated 2026-11-19, lisresearchgroup/math-rsi, case-studies/ruskey-savage-q7; no arXiv id or DOI located",
+    "Huazhong L\u00fc and Tingzeng Wu, On the Complexity of Extending Prescribed Linear Forests to Hamiltonian Cycles in Hypercubes, arXiv:2611.11476",
+    "Ji\u0159\u00ed Fink and Vojt\u011bch Hotmar, Matchings with Five Directions in Hypercubes Extend to Hamilton Cycles and Paths with Prescribed Ends, arXiv:2501.19029",
+    "Ji\u0159\u00ed Fink and Torsten M\u00fctze, Matchings in Hypercubes Extend to Long Cycles, arXiv:2401.01769, DOI 10.1137/24M1670093",
+    "Tom\u00e1\u0161 Dvo\u0159\u00e1k and Ji\u0159\u00ed Fink, Gray codes extending quadratic matchings, DOI 10.1002/jgt.22371"
+  ],
+  "new_relative_to": "The unrestricted-direction cardinality guarantee of Dvo\u0159\u00e1k\u2013Fink is d\u00b2/16 + d/4. The bound here doubles its asymptotic leading coefficient, from 1/16 to 1/8.",
+  "id": "matchings_extends_to_hamilton_cycles_in_hypercubes",
+  "model": "gpt-6.2-astra",
+  "usd": 6.620048,
+  "eur": 6.857011,
+  "elapsed_s": 11411.9,
+  "status": "completed",
+  "response_id": "resp_07d21744cc2d9a25006b0d82c4d7f887d2b69609b895da70dc",
+  "when": "2026-11-30T17:16:08Z"
+}

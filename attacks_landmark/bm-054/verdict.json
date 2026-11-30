@@ -1,0 +1,24 @@
+{
+  "verdict": "partial",
+  "confidence": "high",
+  "one_line": "The plane still requires either six or seven colours, but every finite unit-distance graph in it with at most 245,590 edges is six-colourable, improving the previous threshold by 80 edges.",
+  "would_publish": false,
+  "caveats": "This bounds the size of a possible seven-chromatic witness, not the chromatic number of the whole plane. The proof uses existing numerical estimates whose certificates I did not independently rerun.",
+  "status_check": "partially_advanced",
+  "status_sources": [
+    "OpenAI, The Euclidean plane is not five-colorable, openai/math manuscript dated September 23, 2026, Theorem 1.1",
+    "Charles O'Neill, Max Kirkby, Astra and Fable, Six colours suffice for every unit-distance graph with at most 10,689 vertices or 245,510 edges, preprint dated November 24, 2026, Theorems 1\u20133 and Proposition 25",
+    "Istv\u00e1n Tomon, Geometric triangle-free graphs of large chromatic number, arXiv:2610.03517, Theorem 1.3",
+    "Marijn J. H. Heule and Benjamin Przybocki, From two heptagrams to a 449-vertex 5-chromatic unit-distance graph, arXiv:2611.28518",
+    "Eric W. Weisstein, Pegg-Filho Graphs, recording personal communications from Ed Pegg Jr. and Haroldo Filho, November 2026"
+  ],
+  "new_relative_to": "O'Neill, Kirkby, Astra and Fable, Theorem 2: their 245,510-edge guarantee becomes 245,590 for all finite unit-distance graphs in the plane and 245,631 for triangle-free ones, using the same periodic colouring and numerical estimates.",
+  "id": "bm-054",
+  "model": "gpt-6.2-astra",
+  "usd": 2.037504,
+  "eur": 2.110436,
+  "elapsed_s": 8206.2,
+  "status": "completed",
+  "response_id": "resp_08104f4b86a9b0b9006b0d3b57ddf887d2ac50caef484b1577",
+  "when": "2026-11-30T11:17:57Z"
+}

@@ -1,0 +1,32 @@
+{
+  "record": {
+    "id": "complexity_of_the_h_factor_problem",
+    "tier": 1,
+    "score": 5,
+    "lean": "disprove",
+    "status": "partial",
+    "title_md": "Complexity of the H-factor problem.",
+    "paper": "Medium",
+    "source": "landmark",
+    "url": "http://www.openproblemgarden.org/op/complexity_of_the_h_factor_problem"
+  },
+  "dossier_meta": {
+    "id": "complexity_of_the_h_factor_problem",
+    "url": "http://www.openproblemgarden.org/op/complexity_of_the_h_factor_problem",
+    "source": "landmark",
+    "arxiv_id": null,
+    "status": "partial"
+  },
+  "started": "2026-11-30T11:04:00Z",
+  "model": "gpt-6.2-astra",
+  "service_tier": "default",
+  "completion_window": "8h",
+  "tools": [
+    "web_search"
+  ],
+  "corpus": "landmark",
+  "reasoning": {
+    "effort": "max",
+    "mode": "pro"
+  }
+}

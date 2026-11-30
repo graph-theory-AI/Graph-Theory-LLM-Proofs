@@ -1,0 +1,25 @@
+{
+  "verdict": "partial",
+  "confidence": "high",
+  "one_line": "Bondy's conjecture remains open, but among all graphs obtained by wiring m Petersen four-poles over a 4-edge-connected quartic skeleton, the minimum circumference is exactly 7m+2 for every m\u22653.",
+  "would_publish": true,
+  "caveats": "The exact formula requires Petersen four-poles. A second linear bound allows pieces of unbounded order but requires a planar embedding of each piece with its four terminals on one face.",
+  "status_check": "partially_advanced",
+  "status_sources": [
+    "J\u00e1n Maz\u00e1k, Cubic graphs with circumference ratio 21/22 and cyclic connectivity 5, arXiv:2611.22037",
+    "Jie Ma and Ziyuan Zhao, Linear circumference in vertex-transitive graphs, arXiv:2610.02053",
+    "OpenAI, Paired states and Hamiltonian cycles in cubic bipartite planar graphs, OpenAI Math Release, September 24, 2026; exposition by Zhentao Li, A note on the proof of Barnette's conjecture, arXiv:2610.30490",
+    "Edita M\u00e1\u010dajov\u00e1 and J\u00e1n Maz\u00e1k, Cubic graphs with large circumference deficit, arXiv:1310.1042, DOI:10.1002/jgt.21911",
+    "Klas Markstr\u00f6m, Improved bounds for the shortness coefficient of cyclically 4-edge connected cubic graphs and snarks, arXiv:1309.3870",
+    "Qinghai Liu, Xingxing Yu and Zhao Zhang, Circumference of 3-connected cubic graphs, arXiv:1708.08865, DOI:10.1016/j.jctb.2017.08.008"
+  ],
+  "new_relative_to": "M\u00e1\u010dajov\u00e1\u2013Maz\u00e1k, Theorem 2, determine the circumference for a ring of Petersen four-poles; Markstr\u00f6m, Corollary 2.4, gives positivity for fixed-block substitutions. The formula below determines the circumference for every wiring of the Petersen four-pole, proving that the ring is extremal over all such wirings.",
+  "id": "bm-065",
+  "model": "gpt-6.2-astra",
+  "usd": 4.298909,
+  "eur": 4.452787,
+  "elapsed_s": 9531.1,
+  "status": "completed",
+  "response_id": "resp_0e06beefc80f9f9d006b0d3b57ff2487d28b65b808b1ddb392",
+  "when": "2026-11-30T11:40:02Z"
+}

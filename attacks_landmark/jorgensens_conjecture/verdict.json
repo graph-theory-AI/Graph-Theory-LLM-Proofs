@@ -1,0 +1,25 @@
+{
+  "verdict": "partial",
+  "confidence": "high",
+  "one_line": "I prove that every 6-connected simple graph on n vertices with at least 4n\u221211 edges is apex or has a K6 minor, and that no counterexample can reach the extremal edge count by a single edge contraction.",
+  "would_publish": true,
+  "caveats": "The unrestricted conjecture remains open. The density result is new relative to the literature I found; it does not settle all graphs of order 14.",
+  "status_check": "partially_advanced",
+  "status_sources": [
+    "Ken-ichi Kawarabayashi, Serguei Norine, Robin Thomas, Paul Wollan, K6 minors in large 6-connected graphs, arXiv:1203.2192",
+    "Ken-ichi Kawarabayashi, Serguei Norine, Robin Thomas, Paul Wollan, K6 minors in 6-connected graphs of bounded tree-width, arXiv:1203.2171",
+    "Ryan Odeneal, Andrei Pavelescu, Simple graphs of order 12 and minimum degree 6 contain K6 minors, DOI:10.2140/involve.2020.13.829",
+    "Andrei Pavelescu, Elena Pavelescu, Madeline Potter, New minor minimal non-apex graphs, arXiv:2604.03433",
+    "On-Hei Solomon Lo, A characterization of graphs with no K3,4 minor, arXiv:2603.27973",
+    "Ken-ichi Kawarabayashi, Alexandre Simon, A Rooted Structure Theorem for 5-Connected Graphs and K6-minus-Minors, arXiv:2611.12172"
+  ],
+  "new_relative_to": "J\u00f8rgensen's extremal classification settles the 6-connected case at 4n\u221210 edges. The argument below settles 4n\u221211 at every order and, combined with Pavelescu\u2013Pavelescu\u2013Potter's order-13 classification, gives an additional local restriction at order 14.",
+  "id": "jorgensens_conjecture",
+  "model": "gpt-6.2-astra",
+  "usd": 2.403106,
+  "eur": 2.489124,
+  "elapsed_s": 13031.5,
+  "status": "completed",
+  "response_id": "resp_0775ea488971a50e006b0d3b56e0f487d298391796205df5bc",
+  "when": "2026-11-30T12:38:22Z"
+}

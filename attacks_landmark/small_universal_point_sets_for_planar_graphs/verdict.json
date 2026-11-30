@@ -1,0 +1,22 @@
+{
+  "verdict": "partial",
+  "confidence": "high",
+  "one_line": "A weighted count of stacked triangulations gives f(n) >= [log(10/3)/log(7/3)] n - O(log n), raising the lower-bound coefficient from 1.293... to 1.42095... without settling linearity.",
+  "would_publish": true,
+  "caveats": "The new lower bound is still linear, and it does not improve Gordon's near-linear upper bound.",
+  "status_check": "partially_advanced",
+  "status_sources": [
+    "Taylor Gordon, Almost Linear Universal Point Sets for Planar Graphs, arXiv:2609.10916, Theorems 1.1 and 5.1",
+    "Manfred Scheucher, Hendrik Schrezenmaier, Raphael Steiner, A Note On Universal Point Sets for Planar Graphs, arXiv:1811.06482, Theorem 1 and Lemma 4",
+    "Michael J. Bannister, Zhanpeng Cheng, William E. Devanny, David Eppstein, Superpatterns and Universal Point Sets, arXiv:1308.0403, DOI:10.7155/jgaa.00318"
+  ],
+  "new_relative_to": "Scheucher, Schrezenmaier and Steiner's (1.293... - o(1))n lower bound, already valid for stacked triangulations. The improved coefficient also holds for stacked triangulations with no prescribed outer face.",
+  "id": "small_universal_point_sets_for_planar_graphs",
+  "model": "gpt-6.2-astra",
+  "usd": 2.04672,
+  "eur": 2.119982,
+  "elapsed_s": 9953.5,
+  "status": "completed",
+  "response_id": "resp_0a606ad51de5be25006b0d3b5700d487d2bbf8e05169851913",
+  "when": "2026-11-30T11:47:04Z"
+}

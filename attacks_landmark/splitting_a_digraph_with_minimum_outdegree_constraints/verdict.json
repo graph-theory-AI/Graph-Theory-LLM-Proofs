@@ -1,0 +1,25 @@
+{
+  "verdict": "partial",
+  "confidence": "high",
+  "one_line": "For every d \u2265 2 there is a digraph of constant outdegree 3(d\u22121) with no (d,d)-split; moreover, if f(2) is finite, then f(d) is eventually exactly affine with integer slope at least 3.",
+  "would_publish": true,
+  "caveats": "The lower bound is unconditional, but the eventual affine formula is conditional; neither settles whether f(2) is finite.",
+  "status_check": "partially_advanced",
+  "status_sources": [
+    "Noga Alon, Splitting digraphs, DOI 10.1017/S0963548306008042",
+    "Micha Christoph, Kalina Petrova, Raphael Steiner, A note on digraph splitting, arXiv:2310.08449, DOI 10.1017/S0963548325000045",
+    "Raphael Steiner, Subdigraphs of prescribed size and out-degree, arXiv:2210.12699, DOI 10.1002/jgt.23016",
+    "Noga Alon, J\u00f8rgen Bang-Jensen, St\u00e9phane Bessy, Out-colourings of digraphs, arXiv:1706.06441",
+    "Bin Chen, Lanchao Wang, Prescribed-order subdigraphs with large minimum out-degree, arXiv:2608.09728",
+    "Sandra Albrechtsen, Raphael Steiner, Proof of Lichiardopol's conjecture on disjoint directed cycles of distinct lengths, arXiv:2608.20012"
+  ],
+  "new_relative_to": "A degree-transfer inequality strengthens Christoph\u2013Petrova\u2013Steiner's conditional linear-order bound to eventual exact affine growth on the diagonal. It also amplifies the excess over 2d from the tournament obstructions of Steiner and Chen\u2013Wang into the unconditional bound f(d) \u2265 3d\u22122 for unrestricted digraphs.",
+  "id": "splitting_a_digraph_with_minimum_outdegree_constraints",
+  "model": "gpt-6.2-astra",
+  "usd": 1.919197,
+  "eur": 1.987894,
+  "elapsed_s": 8691.6,
+  "status": "completed",
+  "response_id": "resp_037cbe1210e9ab02006b0d3b57100087d288c2c27fc93ff183",
+  "when": "2026-11-30T11:26:02Z"
+}
