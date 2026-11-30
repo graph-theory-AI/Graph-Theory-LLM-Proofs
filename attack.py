@@ -107,7 +107,16 @@ DEADLINE: float | None = None
 # conservative_max_usd_per_call (lets a wallet block an older process that
 # still reads that field, while this one keeps working).
 RESERVE_FLOOR_USD: float | None = None
+# Hard cutoff (epoch seconds, --cutoff; with --deadline it defaults to deadline + 50 min): a call still
+# queued or running then is cancelled, so nothing can be billed after it (OpenAI's billing month ends at
+# 00:00 UTC). A completion window is a target, not a guarantee.
+CUTOFF: float | None = None
+CANCEL_WAIT_S = 900
 _UNSET = object()
+
+
+class UnsettledCall(RuntimeError):
+    """A response we gave up on and could not see end: its reserve must stay held."""
 
 
 def choose_window():
@@ -1315,7 +1324,32 @@ def usage_from_response(resp) -> dict:
     }
 
 
-def call_sol(prompt: str, max_output_tokens: int, timeout_s: int, window=_UNSET):
+def _cancel_and_settle(client, rid: str, why: str):
+    """Cancel a background response we stop waiting for and return it once it is terminal.
+
+    Releasing the reserve without cancelling would leave a request that can still finish and be billed
+    outside the wallet. A cancelled response still reports the tokens it used, so the caller records
+    its real cost like any other call.
+    """
+    log(f"  ✗ {rid}: {why}; cancelling")
+    try:
+        client.responses.cancel(rid)
+    except Exception as exc:  # noqa: BLE001 -- it may have just finished; the retrieve below tells
+        log(f"  … cancel {rid} failed ({exc})")
+    t0 = time.time()
+    while time.time() - t0 < CANCEL_WAIT_S:
+        try:
+            resp = client.responses.retrieve(rid)
+            if resp.status not in {"queued", "in_progress", "cancelling"}:
+                log(f"  ✗ {rid}: now {resp.status}")
+                return resp
+        except Exception as exc:  # noqa: BLE001
+            log(f"  … retrieve {rid} failed ({exc})")
+        time.sleep(15)
+    raise UnsettledCall(f"{rid}: {why}, and still not cancelled after {CANCEL_WAIT_S}s")
+
+
+def call_sol(prompt: str, max_output_tokens: int, timeout_s: int, window=_UNSET, on_created=None):
     from openai import OpenAI
 
     client = OpenAI(timeout=timeout_s)
@@ -1354,12 +1388,16 @@ def call_sol(prompt: str, max_output_tokens: int, timeout_s: int, window=_UNSET)
                 background = False
             if background:
                 rid = resp.id
+                if on_created:
+                    on_created(rid)
                 t0 = time.time()
                 while resp.status in {"queued", "in_progress"}:
                     if time.time() - t0 > timeout_s:
-                        raise TimeoutError(
-                            f"Sol call {rid} exceeded {timeout_s}s (status={resp.status})"
-                        )
+                        return _cancel_and_settle(
+                            client, rid, f"exceeded {timeout_s}s (status={resp.status})")
+                    if CUTOFF is not None and time.time() >= CUTOFF:
+                        return _cancel_and_settle(
+                            client, rid, f"hard cutoff reached (status={resp.status})")
                     time.sleep(poll_s)
                     try:
                         resp = client.responses.retrieve(rid)
@@ -1516,7 +1554,8 @@ def attack_one(rec: dict, max_out: int, timeout_s: int, force: bool = False) -> 
             + "\n"
         )
         t0 = time.time()
-        resp = call_sol(prompt, max_output_tokens=max_out, timeout_s=timeout_s, window=win)
+        resp = call_sol(prompt, max_output_tokens=max_out, timeout_s=timeout_s, window=win,
+                        on_created=lambda rid: (out_dir / "response_id.txt").write_text(rid + "\n"))
         elapsed = time.time() - t0
         usage = usage_from_response(resp)
         usage["web_search_calls"] = web_search_calls(resp)
@@ -1570,6 +1609,11 @@ def attack_one(rec: dict, max_out: int, timeout_s: int, force: bool = False) -> 
             f"in_flight={rem['in_flight']}"
         )
         return verdict.get("verdict") or "unknown"
+    except UnsettledCall as exc:
+        # do NOT release: the request may still be billed; settle it by hand (response_id.txt)
+        (out_dir / "error.txt").write_text(f"{utc_now()} {type(exc).__name__}: {exc} (reserve kept)\n")
+        log(f"ERROR {rec['id']}: {exc}; reserve ${reserved:.2f} kept")
+        return "error"
     except Exception as exc:  # noqa: BLE001
         release_reserve(reserved)
         (out_dir / "error.txt").write_text(f"{utc_now()} {type(exc).__name__}: {exc}\n")
@@ -1851,7 +1895,7 @@ def configure(args: argparse.Namespace) -> None:
     The OPG campaign keeps its own output directory, budget and ledger so it
     cannot disturb the arXiv/Sol artifacts already in `attacks/`.
     """
-    global CORPUS, MODEL, PRICE, SERVICE_TIER, DONE_DIRS, WINDOW, DEADLINE, RESERVE_FLOOR_USD
+    global CORPUS, MODEL, PRICE, SERVICE_TIER, DONE_DIRS, WINDOW, DEADLINE, RESERVE_FLOOR_USD, CUTOFF
     global ATTACKS, SPEND_PATH, LEDGER_PATH, LOCK_PATH, RESULTS_PATH
     CORPUS = getattr(args, "corpus", None) or "arxiv"
     MODEL = getattr(args, "model", None) or {
@@ -1875,6 +1919,9 @@ def configure(args: argparse.Namespace) -> None:
         raise SystemExit(f"{MODEL} has no discounted background window")
     if getattr(args, "deadline", None):
         DEADLINE = datetime.fromisoformat(args.deadline).timestamp()
+        CUTOFF = DEADLINE + 50 * 60
+    if getattr(args, "cutoff", None):
+        CUTOFF = datetime.fromisoformat(args.cutoff).timestamp()
     RESERVE_FLOOR_USD = getattr(args, "reserve_usd", None)
     if WINDOW and hasattr(args, "timeout"):
         args.timeout = max(args.timeout, (int(WINDOW[:-1]) + 1) * 3600)
@@ -1925,6 +1972,8 @@ def main() -> None:
     common.add_argument("--deadline", help="ISO time with offset, e.g. 2026-11-30T23:45+01:00: every call must "
                         "finish before it; the window (8h, 2h, standard) is picked per call from the time left, "
                         "and no call starts when not even standard fits")
+    common.add_argument("--cutoff", help="ISO time with offset: cancel every call still queued or running "
+                        "then, so nothing is billed later (default with --deadline: deadline + 50 min)")
     common.add_argument("--reserve-usd", type=float,
                         help="per-call reserve floor, overriding the wallet's conservative_max_usd_per_call")
     common.add_argument("--service-tier", choices=sorted(TIER_MULTIPLIER), default="flex",
