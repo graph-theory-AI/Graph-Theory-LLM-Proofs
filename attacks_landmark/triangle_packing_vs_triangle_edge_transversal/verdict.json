@@ -1,0 +1,26 @@
+{
+  "verdict": "partial",
+  "confidence": "high",
+  "one_line": "Tuza's inequality holds whenever the subgraph formed by edges lying in at least three triangles is 4-degenerate, with no bound on how many triangles can share an edge.",
+  "would_publish": true,
+  "caveats": "The reduction does not settle graphs with an arbitrary nonempty overlap core or improve the worst-case universal coefficient.",
+  "status_check": "partially_advanced",
+  "status_sources": [
+    "Lixing Yi, An improved upper bound for Tuza's conjecture via 2-colorable triangle families, arXiv:2608.23010",
+    "Sichen Wang, A Bound Below 2.8 for Tuza's Conjecture, arXiv:2609.13831",
+    "Tyler B. Hughes, An 81/29 Upper Bound for Tuza's Conjecture via Helper Arborescences and Opposite-Edge Elimination, draft 5, project archive DOI:10.5281/zenodo.24490771",
+    "Yasuhito Tsujimura, Triangle-overlap cores and density bounds for Tuza's conjecture, arXiv:2611.11128v2",
+    "Amrit Kandasamy, Tuza's Conjecture for Graphs of Maximum Degree at Most 10, arXiv:2610.15269",
+    "Zhen Liu and Qinghou Zeng, Tuza's Conjecture under an Edge-Count Condition, arXiv:2610.15539",
+    "Patrick Bennett, Ryan Cushman, Andrzej Dudek and Xavier P\u00e9rez-Gim\u00e9nez, Almost-perfect packings and Tuza's conjecture in the random geometric graph, arXiv:2606.09736"
+  ],
+  "new_relative_to": "Tsujimura's Theorem 1.2 and Corollary 1.3(2) localize to the 4-core under two overlap restrictions. I localize to the smaller 5-core with neither restriction, and to the 6-core when every edge is in at most three triangles.",
+  "id": "triangle_packing_vs_triangle_edge_transversal",
+  "model": "gpt-6.2-astra",
+  "usd": 2.115284,
+  "eur": 2.191,
+  "elapsed_s": 2539.7,
+  "status": "completed",
+  "response_id": "resp_0ff553ea6d8138bb006b0db6d219ac87d28da5091c18f46538",
+  "when": "2026-11-30T18:30:21Z"
+}
