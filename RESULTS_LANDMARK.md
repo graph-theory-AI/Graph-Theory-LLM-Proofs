@@ -3,7 +3,9 @@
 Auto-generated from `attacks_landmark/*/verdict.json` by `python attack.py summary`.
 **These are unrefereed model self-reports.** A `proved` / `disproved` label is
 not a theorem. `would_publish` is the model's own claim that it would submit
-the writeup to a journal.
+the writeup to a journal. When a writeup says that another author's work
+contains an error or a gap, that is the model's statement: we have not checked
+it and do not endorse it.
 
 Catalog: [mlelarge/graph-conjectures](https://graph-theory-ai.github.io/graph-conjectures).
 Model: `gpt-6.2-astra`, reasoning effort `max`, `mode=pro`. Ultra / 64-subagent
@@ -252,4 +254,4 @@ Queue records not yet attacked: **178** (plus 0 skipped without a model call).
 | [`4_flow_conjecture__b`](http://www.openproblemgarden.org/op/4_flow_conjecture) | 0 | 1 | High |
 | [`cycle_double_covers_containing_predefined_2_regular_subgraphs__b`](http://www.openproblemgarden.org/op/cycle_double_covers_containing_predefined_2_regular_subgraphs) | 0 | 1 | High |
 
-Generated 2026-12-01T09:17:57Z.
+Generated 2026-12-01T19:39:26Z.

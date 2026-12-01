@@ -1810,7 +1810,9 @@ def write_results_md(rows: list[dict] | None = None) -> Path:
 Auto-generated from `{attacks_dir}/*/verdict.json` by `python attack.py summary`.
 **These are unrefereed model self-reports.** A `proved` / `disproved` label is
 not a theorem. `would_publish` is the model's own claim that it would submit
-the writeup to a journal.
+the writeup to a journal. When a writeup says that another author's work
+contains an error or a gap, that is the model's statement: we have not checked
+it and do not endorse it.
 
 Catalog: [mlelarge/graph-conjectures](https://graph-theory-ai.github.io/graph-conjectures).
 Model: `{MODEL}`, reasoning effort `max`, `mode=pro`. Ultra / 64-subagent
