@@ -1,0 +1,22 @@
+{
+  "verdict": "already_resolved",
+  "confidence": "high",
+  "one_line": "Oporowski disproved the conjecture as stated in 1990, and Krill later gave a counterexample at every uncountable cardinality.",
+  "would_publish": false,
+  "caveats": "These counterexamples do not settle the conjecture for countably infinite graphs.",
+  "status_check": "disproved",
+  "status_sources": [
+    "Bogdan Oporowski, A counterexample to Seymour's self-minor conjecture, Journal of Graph Theory 14 (1990), 521\u2013524, DOI: 10.1002/jgt.3190140502.",
+    "Thilo Krill, The Erd\u0151s-P\u00f3sa property for infinite graphs, arXiv:2411.02561, Theorem 1.12.",
+    "Agelos Georgakopoulos, On better-quasi-ordering under graph minors, arXiv:2510.19285, Corollary 4.7."
+  ],
+  "new_relative_to": "",
+  "id": "seymours_self_minor_conjecture",
+  "model": "gpt-6.2-astra",
+  "usd": 0.531864,
+  "eur": 0.550902,
+  "elapsed_s": 7482.0,
+  "status": "completed",
+  "response_id": "resp_0b6188d2de72b4ac006b0d3c89fb2087d2b79fad689f1b0aef",
+  "when": "2026-11-30T11:10:59Z"
+}

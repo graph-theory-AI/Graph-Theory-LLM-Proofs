@@ -1,0 +1,25 @@
+{
+  "verdict": "partial",
+  "confidence": "high",
+  "one_line": "I obtain the unrestricted sufficient condition \u03c7(G) \u2265 ((19 + \u221a3)/6)t + 2 for a weak K_t immersion, lowering the coefficient from 3.54 to 3.455342.",
+  "would_publish": true,
+  "caveats": "This is a forcing bound, not a proof at the conjectured threshold \u03c7(G) = t; the argument is for weak immersions.",
+  "status_check": "partially_advanced",
+  "status_sources": [
+    "Jonathan C. Dahlke, The Abu-Khzam\u2013Langston Conjecture for Graphs with \u03b1(G) = 2, arXiv:2605.28159, Theorem 1.4",
+    "Zijian Deng and Chuanshu Wu, Strong complete immersions in graphs with independence number two, arXiv:2611.00956, Theorem 1.2",
+    "Sebasti\u00e1n Bustamante, Totally odd clique immersions in graphs with bounded independence number, arXiv:2611.28470, Theorems 1.3\u20131.4",
+    "Gregory Gauthier, Tien-Nam Le and Paul Wollan, Forcing clique immersions through chromatic number, DOI 10.1016/j.ejc.2019.04.003, Theorems 1.4 and 1.6",
+    "Jacob Fox, J\u00e1nos Pach and Andrew Suk, Immersions and Albertson's conjecture, arXiv:2510.05893, Theorem 1.2",
+    "Matt DeVos, Ken-ichi Kawarabayashi, Bojan Mohar and Haruko Okamura, Immersing small complete graphs, DOI 10.26493/1855-3974.112.b74"
+  ],
+  "new_relative_to": "Gauthier\u2013Le\u2013Wollan, published Theorem 1.6: \u03c7(G) \u2265 3.54t + 4 suffices. I use their Kempe-chain and signed-triangle setup, but route to selected doubletons using edge-disjoint paths between the two vertices of each selected doubleton.",
+  "id": "coloring_and_immersion",
+  "model": "gpt-6.2-astra",
+  "usd": 2.646656,
+  "eur": 2.741393,
+  "elapsed_s": 8927.6,
+  "status": "completed",
+  "response_id": "resp_006e13aec02dd768006b0d3b58cb5087d281c40586f4b50aaa",
+  "when": "2026-11-30T11:30:00Z"
+}

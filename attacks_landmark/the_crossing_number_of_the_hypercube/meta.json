@@ -1,0 +1,32 @@
+{
+  "record": {
+    "id": "the_crossing_number_of_the_hypercube",
+    "tier": 1,
+    "score": 4,
+    "lean": "disprove",
+    "status": "partial",
+    "title_md": "The Crossing Number of the Hypercube",
+    "paper": "Medium",
+    "source": "landmark",
+    "url": "http://www.openproblemgarden.org/op/the_crossing_number_of_the_hypercube"
+  },
+  "dossier_meta": {
+    "id": "the_crossing_number_of_the_hypercube",
+    "url": "http://www.openproblemgarden.org/op/the_crossing_number_of_the_hypercube",
+    "source": "landmark",
+    "arxiv_id": null,
+    "status": "partial"
+  },
+  "started": "2026-11-30T17:13:50Z",
+  "model": "gpt-6.2-astra",
+  "service_tier": "default",
+  "completion_window": "2h",
+  "tools": [
+    "web_search"
+  ],
+  "corpus": "landmark",
+  "reasoning": {
+    "effort": "max",
+    "mode": "pro"
+  }
+}

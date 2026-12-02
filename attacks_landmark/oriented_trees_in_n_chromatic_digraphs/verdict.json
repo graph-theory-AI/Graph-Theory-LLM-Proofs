@@ -1,0 +1,24 @@
+{
+  "verdict": "partial",
+  "confidence": "high",
+  "one_line": "I obtain f(k) \u2264 12e ln(k!) + O(k) in general, O(k\u221alog k) for arborescences, and the conjectured 2k\u22122 bound when the host's undirected girth exceeds the target tree's diameter.",
+  "would_publish": true,
+  "caveats": "The unrestricted bound still loses a logarithmic factor. The girth result uses a locally injective homomorphism, which need not be globally injective in a host with short cycles.",
+  "status_check": "partially_advanced",
+  "status_sources": [
+    "Liangdong Fan, Junying Lu, Yaojun Chen, A near-linear upper bound for Burr's conjecture, arXiv:2609.18175",
+    "St\u00e9phane Bessy, Daniel Gon\u00e7alves, Amadeus Reinald, Oriented trees in O(k\u221ak)-chromatic digraphs, a subquadratic bound for Burr's conjecture, arXiv:2402.19351v2, DOI:10.1016/j.jctb.2026.09.007",
+    "Giovanne Santos, Maya Stein, Ella Williams, Are trees really just butterflies in disguise?, arXiv:2609.09142",
+    "Oliver Riordan, Alex Scott, A short proof of the Erd\u0151s\u2013S\u00f3s Conjecture, arXiv:2609.15893v3",
+    "Dhruv Mubayi, Jacques Verstra\u00ebte, Erd\u0151s-S\u00f3s for digraphs, arXiv:2609.10987"
+  ],
+  "new_relative_to": "Fan\u2013Lu\u2013Chen's Theorem 1.2 gives 31 log\u2082(k!), with 36 ln(k!) + O(k) obtainable before their final rounding. I improve the latter coefficient to 12e, and improve the order of the bound for arborescences by combining a multiple-neighbour absorbing set with Bessy\u2013Gon\u00e7alves\u2013Reinald's directed-path gluing lemma. The 2k\u22122 result for hosts of girth greater than the target diameter is independent of these estimates.",
+  "id": "oriented_trees_in_n_chromatic_digraphs",
+  "model": "gpt-6.2-astra",
+  "usd": 2.536243,
+  "eur": 2.627028,
+  "elapsed_s": 10315.8,
+  "status": "completed",
+  "response_id": "resp_0b0d96fb3e725787006b0d3c89b00c87d2896145ed7244fe7b",
+  "when": "2026-11-30T11:58:13Z"
+}

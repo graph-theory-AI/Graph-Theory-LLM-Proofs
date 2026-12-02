@@ -1,0 +1,22 @@
+{
+  "verdict": "already_resolved",
+  "confidence": "high",
+  "one_line": "Rishi Rajasekaran\u2019s Lean-verified proof rules out every even n \u2265 6 with d \u2265 3, allowing arbitrary complex weights, parallel edges, and different colors at the two endpoints of an edge.",
+  "would_publish": false,
+  "caveats": "The full proof is a repository manuscript rather than a peer-reviewed paper; an independent Lean replay is documented, but I did not rerun it.",
+  "status_check": "solved",
+  "status_sources": [
+    "Rishi Rajasekaran, A two-replica proof of the Krenn\u2013Gu conjecture, September 26, 2026, Theorem 1.2; Lean proof registered as PALOMAR-2026-11-27-000065.",
+    "Mario Krenn, Moritz Firsching, George Tsoukalas, Rishikesh Gajjala, Xuemei Gu, and Swarat Chaudhuri, A Tensor-Algebraic No-Go Theorem for High-Dimensional Photonic Greenberger\u2013Horne\u2013Zeilinger States Discovered with AlphaProof Nexus, arXiv:2611.26300v1, Table 1 and Conclusion and Outlook.",
+    "Mario Krenn, Xuemei Gu, and Daniel Solt\u00e9sz, Questions on the Structure of Perfect Matchings inspired by Quantum Physics, arXiv:1902.06023, Question 1."
+  ],
+  "new_relative_to": "",
+  "id": "monochromatic_vertex_colorings_inherited_from_perfect_matchings",
+  "model": "gpt-6.2-astra",
+  "usd": 0.838862,
+  "eur": 0.868889,
+  "elapsed_s": 7543.0,
+  "status": "completed",
+  "response_id": "resp_0421ab48d80f58ea006b0d3c88be7c87d293c103ca29b44a5a",
+  "when": "2026-11-30T11:11:57Z"
+}

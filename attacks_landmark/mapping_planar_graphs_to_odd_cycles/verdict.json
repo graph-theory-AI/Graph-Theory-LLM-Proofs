@@ -1,0 +1,23 @@
+{
+  "verdict": "partial",
+  "confidence": "high",
+  "one_line": "At the missing odd girth 4k+1, any planar counterexample must contain k+3 pairwise edge-disjoint cycles of length 4k+1, and not all cycles of that length can be pairwise at distance at least 4k+2.",
+  "would_publish": true,
+  "caveats": "The unrestricted conjecture remains open. The partial results use a boundary-correction theorem from a November 2026 preprint; no optimality is claimed for the packing or distance thresholds.",
+  "status_check": "partially_advanced",
+  "status_sources": [
+    "Reza Naserasr, Jaeger conjecture and Jaeger-Zhang conjecture, arXiv:2611.08862v1, Corollary 5 and Section 7.2",
+    "Amir Jafari, The Modular Nash\u2013Williams Theorem, arXiv:2610.07034v4, Theorem 20",
+    "Eun-Kyung Cho, Ilkyoo Choi, Boram Park, Mark Siggers, Obstructions for Homomorphisms to Odd Cycles in Series-Parallel Graphs, DOI:10.1002/jgt.70114",
+    "Daniel W. Cranston, Jiaao Li, Zhouningxin Wang, Chunyan Wei, Planar Graphs with Homomorphisms to the 9-cycle, arXiv:2402.02689"
+  ],
+  "new_relative_to": "Naserasr's Corollary 5 handles odd girth at least 4k+3. The results below allow odd girth 4k+1 under a packing, separation, or transversal condition on just the cycles of length 4k+1, with no restriction on the number of longer odd cycles.",
+  "id": "mapping_planar_graphs_to_odd_cycles",
+  "model": "gpt-6.2-astra",
+  "usd": 2.255715,
+  "eur": 2.336458,
+  "elapsed_s": 8686.3,
+  "status": "completed",
+  "response_id": "resp_0c01b30820c69236006b0d3b56e81887d2a3ba25c28c00d4e2",
+  "when": "2026-11-30T11:25:57Z"
+}

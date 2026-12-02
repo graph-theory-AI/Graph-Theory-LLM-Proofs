@@ -1,0 +1,25 @@
+{
+  "verdict": "partial",
+  "confidence": "high",
+  "one_line": "I obtain three disjoint dijoins whenever the minimum dicut size is at least 12, and remove the prime-power restriction from M\u00e9sz\u00e1ros\u2019s partition-connectivity case of Woodall\u2019s conjecture.",
+  "would_publish": false,
+  "caveats": "The general conjecture, including minimum dicut size 3, remains open. The improvements are deductions from Jafari\u2019s November 2026 preprint, not independent proofs of its orientation theorems.",
+  "status_check": "partially_advanced",
+  "status_sources": [
+    "G\u00e9rard Cornu\u00e9jols, Siyue Liu, R. Ravi, Approximately Packing Dijoins via Nowhere-Zero Flows, arXiv:2311.04337, DOI 10.1007/s00493-025-00159-x",
+    "G\u00e9rard Cornu\u00e9jols, Siyue Liu, R. Ravi, A Min\u2013Max Relation on Dicuts and Dijoins in Weighted Chordal Digraphs, DOI 10.1002/jgt.70076",
+    "Michael Floros, Packing Dijoins in 5-Chordal Digraphs: A Weighted Min\u2013Max Theorem and a Strongly Polynomial Algorithm, version 3, DOI 10.5281/zenodo.24573359",
+    "Ahmad Abdi, G\u00e9rard Cornu\u00e9jols, Daniel Dadush, Mahsa Dalirrooyfard, Lower bounds for cube-ideal set-systems, arXiv:2505.14497, DOI 10.1112/plms.70199",
+    "Andr\u00e1s M\u00e9sz\u00e1ros, A note on disjoint dijoins, DOI 10.1007/s00493-018-3862-6",
+    "Amir Jafari, The Modular Nash\u2013Williams Theorem, arXiv:2610.07034v4, Theorems 9 and 20"
+  ],
+  "new_relative_to": "Cornu\u00e9jols\u2013Liu\u2013Ravi\u2019s general floor(k/6) bound improves to floor(k/6)+1 for k at least 2; M\u00e9sz\u00e1ros\u2019s exact result under (k\u22121,1)-partition-connectivity extends from prime powers to every k, with a weaker connectivity condition when the vertex imbalances have a common divisor with k.",
+  "id": "woodalls_conjecture",
+  "model": "gpt-6.2-astra",
+  "usd": 2.626512,
+  "eur": 2.720527,
+  "elapsed_s": 9169.7,
+  "status": "completed",
+  "response_id": "resp_02cb7d66057e6d3f006b0d3b57295c87d2aac2a91102ff80a9",
+  "when": "2026-11-30T11:34:00Z"
+}

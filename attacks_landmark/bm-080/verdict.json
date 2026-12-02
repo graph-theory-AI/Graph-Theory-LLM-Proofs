@@ -1,0 +1,23 @@
+{
+  "verdict": "partial",
+  "confidence": "high",
+  "one_line": "The general conjecture remains open; I extend a 2026 family with a quantitative Hamilton-cycle bound and prove the conjecture whenever two facets cover all vertices.",
+  "would_publish": false,
+  "caveats": "Neither result covers arbitrary simple 4-polytopes; the novelty comparison is limited to the literature located.",
+  "status_check": "partially_advanced",
+  "status_sources": [
+    "Guillermo Pineda-Villavicencio, Connectivity, toughness, and hamiltonicity of simplicial polytopes, arXiv:2610.12836, Theorem 1.5 and Proposition A.1",
+    "Julian Pfeifle, Kalai's squeezed 3-spheres are polytopal, arXiv:math/0110240, Theorem 3",
+    "Moshe Rosenfeld and David Barnette, Hamiltonian circuits in certain prisms, DOI:10.1016/0012-365X(73)90132-5, Theorem 3",
+    "Moshe Rosenfeld, Are all simple 4-polytopes Hamiltonian?, DOI:10.1007/BF02761949"
+  ],
+  "new_relative_to": "Theorem 1 extends the dimension-four case of Pineda-Villavicencio's Proposition A.1 from a direct sum of polygons to an arbitrary simplicial starting 4-polytope, allows independent subdivision lengths, and gives at least 2^s Hamilton cycles for s marked edges. Theorem 2 extends the Rosenfeld\u2013Barnette simple-prism case to two covering facets that may intersect.",
+  "id": "bm-080",
+  "model": "gpt-6.2-astra",
+  "usd": 2.167851,
+  "eur": 2.245449,
+  "elapsed_s": 9112.6,
+  "status": "completed",
+  "response_id": "resp_06bd25ad917480b5006b0d3b5825dc87d2854dc15f246a60f7",
+  "when": "2026-11-30T11:33:04Z"
+}

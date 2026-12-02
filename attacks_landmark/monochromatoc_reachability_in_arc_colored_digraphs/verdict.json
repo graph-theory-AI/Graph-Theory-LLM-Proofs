@@ -1,0 +1,23 @@
+{
+  "verdict": "partial",
+  "confidence": "high",
+  "one_line": "For every finite k-arc-colored digraph with claw-free underlying graph, there is a union of O(2^k k^2) stable sets that every vertex reaches by a monochromatic path of length at most two.",
+  "would_publish": true,
+  "caveats": "Stability is in the underlying graph of the given digraph. The proof also covers a broader bounded-overlap class, but not arbitrary finite digraphs.",
+  "status_check": "partially_advanced",
+  "status_sources": [
+    "Nicolas Bousquet, William Lochet and St\u00e9phan Thomass\u00e9, A proof of the Erd\u0151s-Sands-Sauer-Woodrow conjecture, arXiv:1703.08123, Conjecture 3 and Theorem 6",
+    "G\u00e1bor Dam\u00e1sdi and D\u00f6m\u00f6t\u00f6r P\u00e1lv\u00f6lgyi, Three-chromatic geometric hypergraphs, DOI:10.4171/JEMS/1516, Theorem 10",
+    "Pierre Aboulker et al., Decomposing tournaments into comparability graphs, arXiv:2606.07748, Theorem 21",
+    "Paul Colinot and Alantha Newman, Elections, Fractional Dichromatic Number and Domination in Tournaments and Digraphs, arXiv:2609.35186v2, Appendix B, Theorem 18"
+  ],
+  "new_relative_to": "The O(2^k k^2) tournament bound of Colinot\u2013Newman is obtained here for the number of stable sets on all claw-free underlying graphs, without a bound on the global stability number. More generally, bounded stability is needed only within the members of a bounded-overlap edge cover.",
+  "id": "monochromatoc_reachability_in_arc_colored_digraphs",
+  "model": "gpt-6.2-astra",
+  "usd": 2.307226,
+  "eur": 2.389812,
+  "elapsed_s": 9048.5,
+  "status": "completed",
+  "response_id": "resp_074b308eda4bb6db006b0d3c8995fc87d2aa233e5584976817",
+  "when": "2026-11-30T11:37:05Z"
+}

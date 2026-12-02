@@ -1,0 +1,25 @@
+{
+  "verdict": "partial",
+  "confidence": "high",
+  "one_line": "I prove a universal lower bound of order \u03c7(G)/log(2+\u0394(G)), and show that the k-chromatic iterated Mycielski graph retains at least k\u22123 log\u2082 k\u22128 colors with high probability.",
+  "would_publish": true,
+  "caveats": "The maximum-degree bound gives the conjectured order when \u0394(G) is polynomial in \u03c7(G), not for every graph; the near-preservation theorem is specific to the Mycielski family.",
+  "status_check": "open",
+  "status_sources": [
+    "Boris Bukh, Michael Krivelevich and Bhargav Narayanan, Colouring random subgraphs, arXiv:2312.08340, DOI:10.1017/S0963548325000069",
+    "Igor Shinkar, On Coloring Random Subgraphs of a Fixed Graph, arXiv:1612.04319",
+    "Bojan Mohar and Hehui Wu, Fractional chromatic number of a random subgraph, arXiv:1807.06285",
+    "Ross Berkowitz, Pat Devlin, Catherine Lee, Henry Reichard and David Townley, Expected Chromatic Number of Random Subgraphs, arXiv:1811.02018",
+    "Eric Li, The Erd\u0151s-Hajnal High-Girth Subgraph Conjecture Holds in the Polynomial Chromatic-Sparsity Regime, arXiv:2606.17901",
+    "Tung Nguyen and Bartosz Walczak, On the solution to the Erd\u0151s-Hajnal problem on high-girth high-chromatic subgraphs, arXiv:2609.40192"
+  ],
+  "new_relative_to": "Theorem 1 replaces the log |V(G)| denominator in Bukh\u2013Krivelevich\u2013Narayanan, Proposition 3.1, by log(2+\u0394(G)), with an exponential lower-tail bound in \u03c7(G). Theorem 2 gives an asymptotic theorem for the Mycielski family tested numerically by Berkowitz et al. in Section 4.",
+  "id": "coloring_random_subgraphs",
+  "model": "gpt-6.2-astra",
+  "usd": 2.660213,
+  "eur": 2.755435,
+  "elapsed_s": 9109.9,
+  "status": "completed",
+  "response_id": "resp_0ef9d624e114d67b006b0d5dc428f887d28f232a6f656435fe",
+  "when": "2026-11-30T13:59:53Z"
+}

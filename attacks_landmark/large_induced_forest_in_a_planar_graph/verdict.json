@@ -1,0 +1,22 @@
+{
+  "verdict": "already_resolved",
+  "confidence": "high",
+  "one_line": "The Albertson\u2013Berman conjecture is false: a simple planar triangulation on 31 vertices has no induced forest on more than 15 vertices.",
+  "would_publish": false,
+  "caveats": "These counterexamples do not refute the separate 5n/8 conjecture for bipartite planar graphs.",
+  "status_check": "disproved",
+  "status_sources": [
+    "Heejae Jung, A 15/31 Counterexample Family to the Albertson-Berman Conjecture, arXiv:2608.17350, Proposition 5.1 and Theorem 1.1.",
+    "Mikhail Makarov, A counterexample to the Albertson-Berman conjecture about induced forests in planar graphs, arXiv:2608.13964, Section 5, Theorem 1.",
+    "Wouter Cames van Batenburg, Jan Goedgebeur and Jorik Jooken, Counterexamples to the Albertson-Berman conjecture: minimum order, connectivity and an improved ratio bound, arXiv:2608.23260, Section 2, Figure 3 and Theorem 2.5."
+  ],
+  "new_relative_to": "",
+  "id": "large_induced_forest_in_a_planar_graph",
+  "model": "gpt-6.2-astra",
+  "usd": 0.41019,
+  "eur": 0.424873,
+  "elapsed_s": 7359.5,
+  "status": "completed",
+  "response_id": "resp_0b8b89c9c9c80cbf006b0d5f6a867487d2a3515360b23ce35b",
+  "when": "2026-11-30T13:37:45Z"
+}

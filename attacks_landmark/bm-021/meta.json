@@ -1,0 +1,32 @@
+{
+  "record": {
+    "id": "bm-021",
+    "tier": 0,
+    "score": null,
+    "lean": null,
+    "status": "open",
+    "title_md": "Finding a second Hamilton cycle in a cubic graph",
+    "paper": "Bondy\u2013Murty Appendix A",
+    "source": "landmark",
+    "url": ""
+  },
+  "dossier_meta": {
+    "id": "bm-021",
+    "url": "",
+    "source": "landmark",
+    "arxiv_id": null,
+    "status": "open"
+  },
+  "started": "2026-11-30T09:01:11Z",
+  "model": "gpt-6.2-astra",
+  "service_tier": "default",
+  "completion_window": "8h",
+  "tools": [
+    "web_search"
+  ],
+  "corpus": "landmark",
+  "reasoning": {
+    "effort": "max",
+    "mode": "pro"
+  }
+}

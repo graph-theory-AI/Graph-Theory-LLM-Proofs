@@ -1,0 +1,22 @@
+{
+  "verdict": "partial",
+  "confidence": "high",
+  "one_line": "A single removable edge exists if deleting at most six edges of one perfect matching makes the graph bipartite; in general, a nonempty 4-removable matching of size O(sqrt(log n / log log n)) exists.",
+  "would_publish": true,
+  "caveats": "The general bound does not give a singleton, and the six edges in the exact result must belong to one perfect matching.",
+  "status_check": "partially_advanced",
+  "status_sources": [
+    "Yilun Luo, Rong-Xia Hao and Cun-Quan Zhang, Removable edges and stability of 4-flow, Discrete Mathematics 349(10) (2026), 115233, DOI: 10.1016/j.disc.2026.115233",
+    "Davide Mattiolo, On removable edge subsets in graphs with a nowhere-zero 4-flow, arXiv:2511.01556",
+    "Ajit Diwan, Chords of 2-factors in planar cubic bridgeless graphs, arXiv:2110.12584"
+  ],
+  "new_relative_to": "The general bound improves the |E(G)|/6 bound for a nonempty 4-removable set in Mattiolo's Corollary 1.7, not his stronger conclusion about 3-flows. The single-edge result extends the bipartite case in a direction not requiring a Petersen-minor exclusion or bounded girth.",
+  "id": "3_edge_coloring_conjecture",
+  "model": "gpt-6.2-astra",
+  "usd": 2.706845,
+  "eur": 2.803736,
+  "elapsed_s": 9052.2,
+  "status": "completed",
+  "response_id": "resp_09ff58cb8a67c2b9006b0d38a95a5c87d2bc12f29700cd6d93",
+  "when": "2026-11-30T11:20:36Z"
+}

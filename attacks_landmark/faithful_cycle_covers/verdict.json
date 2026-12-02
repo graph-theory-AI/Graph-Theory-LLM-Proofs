@@ -1,0 +1,22 @@
+{
+  "verdict": "partial",
+  "confidence": "high",
+  "one_line": "For every k \u2265 2, every (2k+1)-edge-connected finite graph has a faithful cover for every edge weighting with values in {2,4,\u2026,2k}.",
+  "would_publish": true,
+  "caveats": "The connectivity hypothesis is sufficient, not necessary; the full finite conjecture remains unresolved in the literature I found.",
+  "status_check": "partially_advanced",
+  "status_sources": [
+    "Leandro Aurichi, Paulo Magalh\u00e3es J\u00fanior and Luisa Seixas, Limits of cycles and cover conjectures, DOI:10.1016/j.disc.2025.114724",
+    "Sang-il Oum, A proof of the cycle double cover conjecture by OpenAI: An exposition, arXiv:2607.16356",
+    "Nikolay Ulyanov, Graph Puzzles III.2-preview: Strong five-cycle double covers, DOI:10.5281/zenodo.23189149"
+  ],
+  "new_relative_to": "For positive even weights at most 2k, the sufficient edge-connectivity in DeVos\u2013Johnson\u2013Seymour, Cut Coloring and Circuit Covering, Theorem 3.1, drops from 4k to 2k+1, at the cost of allowing 2k+2 rather than 2k+1 even subgraphs. A second result handles unbounded weights when the maximum-weight edges contain a suitable connected spanning subgraph.",
+  "id": "faithful_cycle_covers",
+  "model": "gpt-6.2-astra",
+  "usd": 5.317877,
+  "eur": 5.508229,
+  "elapsed_s": 11460.9,
+  "status": "completed",
+  "response_id": "resp_0e6793e3f783bf3f006b0d3b58f39c87d29c38f6461822f7fe",
+  "when": "2026-11-30T12:12:13Z"
+}

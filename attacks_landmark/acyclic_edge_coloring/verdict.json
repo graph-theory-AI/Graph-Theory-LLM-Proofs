@@ -1,0 +1,24 @@
+{
+  "verdict": "partial",
+  "confidence": "high",
+  "one_line": "The general conjecture remains open, but I prove that a\u2032(G) = \u0394 whenever \u0394 \u2265 100d and the vertices of degree greater than d induce a graph of maximum degree at most d.",
+  "would_publish": true,
+  "caveats": "This is a sufficient condition, not a bound for arbitrary graphs. The numerical constants are not claimed to be sharp.",
+  "status_check": "partially_advanced",
+  "status_sources": [
+    "Shuyi Chen, Danjun Huang, Qiaojun Shu, Acyclic (\u0394 + 2)-Edge Coloring of Toroidal Graphs Without Short Cycles, DOI: 10.3390/axioms15100717, Theorems 1 and 2",
+    "Lefteris Kirousis, John Livieratos, Alexandros Singh, An improvement on the bound for the acyclic chromatic index, arXiv:2602.14859, Main Theorem",
+    "Michelle Delcourt, Lina Li, Luke Postle, The Acyclic Edge Coloring Conjecture holds asymptotically, 2023 seminar announcement; manuscript listed as in preparation, no arXiv ID or DOI located",
+    "Lefteris Kirousis, John Livieratos, Improved bounds for acyclic coloring parameters, arXiv:2202.13846v7, withdrawn",
+    "Nevil Anto, Manu Basavaraju, Shashanka Kulamarva, Acyclic edge coloring of 3-sparse graphs, arXiv:2501.11281, DOI: 10.1016/j.disc.2026.115135, Theorem 1 and Corollary 1"
+  ],
+  "new_relative_to": "Anto\u2013Basavaraju\u2013Kulamarva give \u0394+2 for all 3-sparse graphs and \u0394+1 under an additional hypothesis. I obtain the exact value \u0394 for every 3-sparse graph with \u0394 \u2265 80, including the (3,\u0394)-biregular case excluded by their \u0394+1 theorem. A more general precolouring-extension result allows adjacent high-degree vertices.",
+  "id": "acyclic_edge_coloring",
+  "model": "gpt-6.2-astra",
+  "usd": 2.468261,
+  "eur": 2.556612,
+  "elapsed_s": 9293.2,
+  "status": "completed",
+  "response_id": "resp_075e22dfaa14def5006b0d590cfde487d2baee11128b90a691",
+  "when": "2026-11-30T13:42:50Z"
+}

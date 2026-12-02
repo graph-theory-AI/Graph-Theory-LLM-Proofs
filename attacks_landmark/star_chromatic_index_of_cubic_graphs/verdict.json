@@ -1,0 +1,24 @@
+{
+  "verdict": "partial",
+  "confidence": "high",
+  "one_line": "Almost every labelled simple cubic graph has star chromatic index at most six, but a published proof claiming the bound for every such graph misses cases.",
+  "would_publish": true,
+  "caveats": "The density-one result is not a worst-case bound; the example exposing the gap in the published proof is not a counterexample to the conjecture.",
+  "status_check": "partially_advanced",
+  "status_sources": [
+    "Zden\u011bk Dvo\u0159\u00e1k, Bojan Mohar, Robert \u0160\u00e1mal, Star chromatic index, arXiv:1011.3376, DOI:10.1002/jgt.21644",
+    "Kavita Pradeep, V. Vijayalakshmi, Star Edge Coloring of Subcubic Graphs, DOI:10.18576/amis/130216",
+    "Carl Johan Casselgren, Jonas B. Granholm, Andr\u00e9 Raspaud, On star edge colorings of bipartite and subcubic graphs, arXiv:1912.02467, DOI:10.1016/j.dam.2021.03.007",
+    "C. L. R. Fernando, A. M. C. U. M. Athapattu, An upper bound for star chromatic index of simple connected sub-cubic graphs and applications, DOI:10.4038/jnsfsr.v53i4.12645",
+    "Lily Chen, Chenghao Nan, Xiangqian Zhou, On the packing edge-colorings of subcubic K4-minor free graphs, DOI:10.1016/j.dam.2026.06.012"
+  ],
+  "new_relative_to": "Dvo\u0159\u00e1k\u2013Mohar\u2013\u0160\u00e1mal give seven colors in general. Using their matching-contraction approach, I obtain six colors with probability tending to one in the uniform labelled cubic graph, without imposing a girth, planarity, or cycle-factor hypothesis.",
+  "id": "star_chromatic_index_of_cubic_graphs",
+  "model": "gpt-6.2-astra",
+  "usd": 6.161586,
+  "eur": 6.382138,
+  "elapsed_s": 5856.6,
+  "status": "completed",
+  "response_id": "resp_010beafbe3020710006b0da02e56f487d2879431e107ecd6fa",
+  "when": "2026-11-30T17:49:02Z"
+}

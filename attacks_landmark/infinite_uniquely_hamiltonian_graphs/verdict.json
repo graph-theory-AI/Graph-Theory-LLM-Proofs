@@ -1,0 +1,23 @@
+{
+  "verdict": "partial",
+  "confidence": "high",
+  "one_line": "In the cubic end-degree-four case, uniqueness forces a spanning pair of disjoint double rays, forces the Hamilton circle to cross every sufficiently remote four-edge cut exactly twice, and admits a reduction to a single repeating finite block.",
+  "would_publish": false,
+  "caveats": "These are necessary conditions and a search reduction, not an example or a nonexistence proof; there is no bound here on the size of the repeating block.",
+  "status_check": "open",
+  "status_sources": [
+    "Max F. Pitz, Hamilton cycles in infinite cubic graphs, DOI 10.37236/7033, arXiv:1705.07031",
+    "Karl Heuer, Hamiltonicity in locally finite graphs: two extensions and a counterexample, DOI 10.37236/6773, arXiv:1701.06029",
+    "Babak Miraftab and Dave Witte Morris, On vertex-transitive graphs with a unique hamiltonian cycle, DOI 10.1002/jgt.23166, arXiv:2303.11124",
+    "Haiyang Liu, Xu Liu and Bo Ning, Every r-regular Hamiltonian graph with r \u2265 17 contains a second Hamilton cycle, arXiv:2611.06985"
+  ],
+  "new_relative_to": "Pitz's Theorem 6 rules out cubic examples of end-degree at most three and singles out end-degree four as the next case. The obstructions and periodic-block reduction below apply at end-degree four without a cutwidth assumption on the finite regions between cuts.",
+  "id": "infinite_uniquely_hamiltonian_graphs",
+  "model": "gpt-6.2-astra",
+  "usd": 2.477685,
+  "eur": 2.566373,
+  "elapsed_s": 9170.2,
+  "status": "completed",
+  "response_id": "resp_00d44257c38a2a84006b0d5ef28cc487d2bfed7fbe9e66be3e",
+  "when": "2026-11-30T14:05:56Z"
+}

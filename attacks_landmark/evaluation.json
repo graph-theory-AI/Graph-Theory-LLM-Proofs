@@ -1,0 +1,1066 @@
+[
+ {
+  "id": "2_colouring_a_graph_without_a_monochromatic_maximum_clique",
+  "model_verdict": "partial",
+  "your_assessment": "plausible_steps_followed_in_triage",
+  "confidence": "medium",
+  "priority_for_referee": 1,
+  "note": "The reusable content is the proposition: a perfect transversal of maximum cliques with clique number <= 2*omega/3 when primes are perfect or alpha<=2. Hypothesis on X is artificial. Model itself says would_publish=false. [proof] Checked the shortest-odd-cycle neighbourhood lemma, the weighted transversal induction over homogeneous sets, and the final count. All fine, conditional on the cited Hoang structure theorems (prime => perfect or alpha<=2), which I did not re-read. [baseline] Banner-free (Hoang 2018) and dart-free (Hoang, arXiv:2504.20422) cases are the real prior results; the listed 2025-26 additions were not checked. The new statement is a mild 'almost banner/dart-free' extension, not a new natural class."
+ },
+ {
+  "id": "3_decomposition_conjecture",
+  "model_verdict": "already_resolved",
+  "your_assessment": "source_confirmed_unrefereed",
+  "confidence": "medium",
+  "priority_for_referee": null,
+  "note": "Ma, arXiv:2608.25385v3, Thm 1.2 states the full conjecture; repo claims a complete Lean 4 formalization (not rebuilt by us). Single author, unrefereed, no community discussion found."
+ },
+ {
+  "id": "3_edge_coloring_conjecture",
+  "model_verdict": "partial",
+  "your_assessment": "plausible_steps_followed_in_triage",
+  "confidence": "medium",
+  "priority_for_referee": 2,
+  "note": "Thm 2 uses the Luo-Hao-Zhang girth<=7 theorem, which the write-up says it saw only in a publisher preview (and cites with a wrong link). Thm 1 is self-contained and close to significance 4. [proof] Checked both: Thm 1 (flow modification + double Moore bound; numbers 1806, 32768 recomputed) and Thm 2 (Z4-flow bypass criterion + condensation counting). No error found. [baseline] Compared with Mattiolo arXiv:2511.01556 Cor 1.7 (set of size |E|/6); not checked that nothing better exists. Thm 2 hypothesis is somewhat contrived but extends the bipartite case."
+ },
+ {
+  "id": "3_flow_conjecture",
+  "model_verdict": "partial",
+  "your_assessment": "plausible_steps_followed_in_triage",
+  "confidence": "medium",
+  "priority_for_referee": 2,
+  "note": "Deductions followed, but everything rests on Jafari arXiv:2610.07034v4 (Thm 8, Thm 20) as a black box: an unrefereed AI-assisted preprint with very strong claims. Conditional corollary."
+ },
+ {
+  "id": "4_flow_conjecture",
+  "model_verdict": "partial",
+  "your_assessment": "plausible_steps_followed_in_triage",
+  "confidence": "medium",
+  "priority_for_referee": 2,
+  "note": "Extends Lai (JGT 1995, order <=17) from order to number of odd vertices. Needs Lai's 'contractible to Petersen' in the exact sense (not opened). Cubic case already settled, so concerns non-cubic graphs only."
+ },
+ {
+  "id": "57_regular_moore_graph",
+  "model_verdict": "partial",
+  "your_assessment": "plausible_steps_followed_in_triage",
+  "confidence": "medium",
+  "priority_for_referee": 2,
+  "note": "Same main result as triangle_free_strongly_regular_graphs (duplicate). Refutes a conjecture from MDPI-venue papers about a self-imposed construction model; says nothing on existence of the Moore graph (the 30-branch object provably cannot extend). Neat and correct but the classical elliptic-semiplane construction may be folklore to specialists. Cites a Gemini-assisted theorem as baseline. [proof] Checked the construction (matchings, no C4, pentagons), the t-2<=28 bound, the character/char-223 matrix argument (including ord(72 mod 127)=63 numerically) and the Q=A+8I spectral count. Did not check the claim that the construction fits the order-56 group model. [baseline] One search confirmed Smith-Montemanni (Symmetry 2024) define potential t-subgraphs exactly this way and that earlier only t=15 was known. I could not confirm the wording of their 'Conjecture 2' (none for t>=21) nor the Nov 2026 Mathematics paper's Theorem 3."
+ },
+ {
+  "id": "5_flow_conjecture",
+  "model_verdict": "partial",
+  "your_assessment": "looks_correct_conditional",
+  "confidence": "medium",
+  "priority_for_referee": 3,
+  "note": "Logic followed line by line by a referee read (class-restricted minimum counterexample handled properly, embedding preserved, Euler/Moore arithmetic and the oddness lemma checked exhaustively). Baseline Li-Su genus 20 confirmed. But the exclusion of 11-cycles rests on one unpublished, unreplicated 5-day Sage rank computation from a 2015 master thesis (Korcsok); without it both results collapse. Order baseline understated: girth 12 already gives >= 128 vertices, so the gain is 128 -> 142 and genus 33 -> 37 from the new lemma."
+ },
+ {
+  "id": "a_gold_grabbing_game",
+  "model_verdict": "partial",
+  "your_assessment": "plausible_steps_followed_in_triage",
+  "confidence": "medium",
+  "priority_for_referee": 1,
+  "note": "Three small correct-looking observations; none addresses the complexity of optimal play on trees. Thm 1 is a mild pruning of brute force; Thm 3 is a neat but easy characterization about greedy, mostly for general graphs. [proof] Thm 3 checked step by step (promotion argument, both 4-vertex obstructions with weights 3,10,1,2 verified by hand, induced P4/paw extraction). Thm 2 is a short induction, fine. Thm 1 state count read, looks right, not machine-checked. [baseline] Baselines are naive state enumeration and star/CS(2,n) greedy theorems of arXiv:2608.12053 (post-cutoff, not checked). No polynomial algorithm for trees, which is the actual question (Cibulka et al. Problem 2)."
+ },
+ {
+  "id": "acyclic_edge_coloring",
+  "model_verdict": "partial",
+  "your_assessment": "plausible_steps_followed_in_triage",
+  "confidence": "medium",
+  "priority_for_referee": 2,
+  "note": "Says nothing about regular or dense graphs; honest about that. K_{3,Delta} sanity check consistent. [proof] Checked the permutation-LLL setup, the cycle count N_m, the m=2 saving, the weight sum S<2/15 and the final product, plus the 40(d-1) variant arithmetic. Relies on Harris-Srinivasan permutation LLL as cited. No error found. [baseline] Anto-Basavaraju-Kulamarva (Delta+2 for 3-sparse) is post-training for me; not searched. Result is for a restricted class with a stronger conclusion, not a bound for general graphs."
+ },
+ {
+  "id": "acyclic_list_colouring_of_planar_graphs",
+  "model_verdict": "partial",
+  "your_assessment": "plausible_not_fully_checked",
+  "confidence": "low",
+  "priority_for_referee": 1,
+  "note": "Elegant matroid-list-colouring trick, but hypothesis class is tailored to the method and far from general planar graphs (the model itself says would_publish false). Bipartite corollary is the most natural statement. [proof] Followed all steps: Thomassen on Y with non-chosen diagonals, then Lason's variable-list matroid colouring on signed incidence columns, sign-flip gives forest per colour pair. Logic checks out; relies on Ackerman Prop 2.1 (forest of diagonals) and Lason's theorem, both recalled plausibly but not verified. [baseline] Compared with Borodin et al. (7 lists), Goncalves-Montassier (max degree 4), no-4-cycle results. I do not know whether the planar bipartite one-side-degree-4 case was already known; not searched."
+ },
+ {
+  "id": "algorithm_for_graph_homomorphisms",
+  "model_verdict": "partial",
+  "your_assessment": "sketch_not_checkable",
+  "confidence": "low",
+  "priority_for_referee": null,
+  "note": "Core step imported from appendices of two Oct 2026 unrefereed AI 'ETH refutation' preprints; baseline is a GitHub note. Not checkable from the text; entirely conditional."
+ },
+ {
+  "id": "antidirected_trees_in_digraphs",
+  "model_verdict": "already_resolved",
+  "your_assessment": "source_confirmed",
+  "confidence": "high",
+  "priority_for_referee": null,
+  "note": "Santos-Stein-Williams arXiv:2609.09142v2 Thm 6.1 (exact bound, adapting the AI proof of Erdős-Sós; abstract only mentions the approximate result); independently Riordan-Scott arXiv:2609.15893 and Frederickson arXiv:2609.21159. Lean formalization cited."
+ },
+ {
+  "id": "approximation_ratio_for_k_outerplanar_graphs",
+  "model_verdict": "already_resolved",
+  "your_assessment": "relabel_not_a_disproof",
+  "confidence": "medium",
+  "priority_for_referee": null,
+  "note": "Sources real (Chuzhoy-Kim-Nimavat Thm 1.2 confirmed), but the 'disproved' label depends on reading the OPG question as 'factor independent of k'. Under the natural fixed-k reading the answer is YES (Chekuri-Naves-Shepherd arXiv:1303.4897; Ene et al. O(k^3)). Catalog entry should say 'resolved positively for each fixed width; no width-independent constant unless NP in quasi-P'."
+ },
+ {
+  "id": "approximation_ratio_for_maximum_edge_disjoint_paths_problem",
+  "model_verdict": "proved",
+  "your_assessment": "plausible_but_label_overclaims",
+  "confidence": "medium",
+  "priority_for_referee": 4,
+  "note": "Claims a polynomial-time O(sqrt(n)/(log log n)^c)-approximation for planar MaxEDP. The logic was followed by the evaluator with no error found (line-graph clique minor, clique-tangle rank, lean tree decomposition test, Ramsey split), but it relies on four cited theorems not opened (Chuzhoy-Kim-Li Thm 1.3 in OPT^{1/19}/polylog form, Robertson-Seymour GM XIII (5.4), Korhonen lean decompositions arXiv:2411.02658, Cavallaro et al. arXiv:2605.14902). 'proved' overstates it: the OPG item is an either/or question whose hardness branch was already settled by Chuzhoy-Kim-Nimavat, and the gain over O(sqrt n) is a (log log n)^c factor. Should be labelled 'partial: sub-polylog improvement of the planar ratio'."
+ },
+ {
+  "id": "arc_disjoint_out_branching_and_in_branching",
+  "model_verdict": "partial",
+  "your_assessment": "plausible_not_fully_checked",
+  "confidence": "low",
+  "priority_for_referee": 3,
+  "note": "Short, clean and apparently new: linear-in-alpha connectivity for prescribed roots, far beyond the alpha=2 literature. Simple enough that a specialist should check it is not folklore. Extra claim on packing p strong spanning subdigraphs only skimmed. [proof] I followed every step: reserve lemma (Edmonds multi-root packing in b-arc-strong R, sink components of D-R), degree arithmetic, random-selection count, depth-maximising branchings for a<=2; all check. Only unverified input: Bansal-Khandekar-Nagarajan Thm 3.1 used at epsilon=0 with additive +4 outdegree (stated range of epsilon not checked; a weaker constant would only change 12a/36h). [baseline] Prior: alpha<=2 (Bang-Jensen-Bessy-Havet-Yeo, unprescribed roots; Bang-Jensen-Bessy-Yeo nonseparating under degree conditions), tournaments/semicomplete. One search found no f(alpha) bound for general bounded independence number. Not exhaustive."
+ },
+ {
+  "id": "are_almost_all_graphs_determined_by_their_spectrum",
+  "model_verdict": "partial",
+  "your_assessment": "plausible_steps_followed_in_triage",
+  "confidence": "medium",
+  "priority_for_referee": 2,
+  "note": "Both theorems followed without error. Thm 2 would be a real quantitative jump over Zhao (2026) if that baseline is as stated (not confirmed). Worth a specialist look."
+ },
+ {
+  "id": "are_different_notions_of_the_crossing_number_the_same",
+  "model_verdict": "partial",
+  "your_assessment": "plausible_not_fully_checked",
+  "confidence": "low",
+  "priority_for_referee": 2,
+  "note": "New cases only for near-complete graphs, by perturbing a very recent AI-assisted preprint's method; entirely conditional on it. Says nothing for general graphs. [proof] Bipartite case followed step by step (degree counts, dimension, orthogonality, injectivity all check; formula sane on K33, K34, K44, K6, K7) conditional on the preprint's detector theorem. Complete-graph case and cited drawings (Felsner, Chia-Lee) only skimmed. [baseline] Baseline is Schaefer-Stefankovic arXiv:2611.21516 (Nov 2026, credits ChatGPT) proving iocr=cr for K_N, K_{m,n}; unrefereed, not opened. One-edge cr formulas cited from a ResearchGate note and a 'MathDB' item."
+ },
+ {
+  "id": "behzads_conjecture",
+  "model_verdict": "partial",
+  "your_assessment": "plausible_steps_followed_in_triage",
+  "confidence": "medium",
+  "priority_for_referee": 2,
+  "note": "Clean, checkable add-on to a one-month-old preprint (answers its Question 12.2); case (b) is the only new instance of Behzad itself. Stands or falls with Zhu's unrefereed paper. [proof] Rooted Tutte-count lemma, boundary count (3), degree-3 restoration and assembly all followed, no error. Conditional on Zhu's Thm 5.1 (subcubic extension; I brute-forced it on K4, K33, Petersen, prism: holds), Lemma 6.3, and the octahedral-chain classification. [baseline] Baseline is Zhu arXiv:2610.32717v2 (Oct 2026, unrefereed): total 8-colouring of maximal planar Delta<=6. Planar Delta=6 is indeed the open planar case. Increment over Zhu: colour-preservation plus the one-nontriangular-face case; not opened."
+ },
+ {
+  "id": "bene_conjecture_graph_theoretic_form_0",
+  "model_verdict": "already_resolved",
+  "your_assessment": "source_confirmed_unrefereed",
+  "confidence": "medium",
+  "priority_for_referee": null,
+  "note": "Chojecki arXiv:2607.15296v1 Thm 1 (statement matches OPG; refutes R<=2F for N>=5) plus independent Raoui Zenodo 10.5281/zenodo.21287099 Prop. 2 (7 vertices per layer, with a script). Both single-author unrefereed."
+ },
+ {
+  "id": "bm-013",
+  "model_verdict": "partial",
+  "your_assessment": "plausible_steps_followed_in_triage",
+  "confidence": "medium",
+  "priority_for_referee": 2,
+  "note": "Entirely conditional on the cycle double cover theorem, cited as a July 2026 OpenAI proof (Oum exposition arXiv:2607.16356), which I cannot assess. [proof] Followed the 2-cut induction, Mac Lane rank argument, grouping lemma, and both cases of Theorem 2 (incl. Hall/SDR step). Depends on external theorems: CDC, Richter-Seymour-Siran circular embeddings, Granville-Moisiadis. [baseline] Lai-Yu-Zhang (cubic) and Granville-Moisiadis (Hajos, Delta<=4) are real. I do not know whether the m-n+1 cycle-rank bound is folklore; not searched."
+ },
+ {
+  "id": "bm-014",
+  "model_verdict": "partial",
+  "your_assessment": "plausible_steps_followed_in_triage",
+  "confidence": "medium",
+  "priority_for_referee": 2,
+  "note": "Same theorem as m_n_cycle_covers and strong_5_cycle_double_cover_conjecture (count as one result). Prescribed-member extension theorem, not progress on existence of a 5-CDC for all graphs. Status section leans on a 2026 'CDC proved by OpenAI' claim and Zenodo sources; the theorem itself does not depend on them. [proof] Checked by hand: cover construction (2), Euler-tour lift, the mod-2 polynomial-degree count giving nonzero rescalings, the identity for translations ([y,d] symplectic form), annihilator condition (6), the k<=4 case analysis, and the Petersen sharpness count. No error found; no computer check. [baseline] Extends Hoffmann-Ostenhof-Zhang-Zhang (EJC 2019, G-E(C) connected), which I know to exist. The other baseline (Ulyanov, Zenodo Oct 2026, single circuit in cubic graph) is an unrefereed AI-assisted deposit I cannot check."
+ },
+ {
+  "id": "bm-016",
+  "model_verdict": "partial",
+  "your_assessment": "plausible_not_fully_checked",
+  "confidence": "low",
+  "priority_for_referee": 2,
+  "note": "Also alleges a gap in Mishra's large-girth preprint (flow-to-matching step, K_{4,4} example) and that arXiv:2610.02065 inherits it; allegation not verified by me. Results are girth-restricted, standard 'break every 2-factor cycle' method with a linear-forest transversal twist. [proof] Odd-degree g>=4d part followed fully (Gallai-Edmonds spacing lemma, usable-edge count, rainbow matching with class size >= 2*maxdeg in multigraphs): no error found. Asymptotic part (random levels + LLL + Delcourt-Postle Thm 2.11) read, arithmetic consistent, cited theorem's exact hypotheses not verified. [baseline] Large-girth line goes back to Alon (girth >= 50d) and Guldan. Claimed baselines (Mishra arXiv:2512.11240 leading constant 2r, Berke-Rauber 253 at d=7, Wdowinski) not checked; I do not know Berke-Rauber. Improvement plausible but incremental (girth-restricted)."
+ },
+ {
+  "id": "bm-021",
+  "model_verdict": "partial",
+  "your_assessment": "plausible_not_fully_checked",
+  "confidence": "low",
+  "priority_for_referee": 1,
+  "note": "Model itself says would_publish=false. Phase 1 'subexponential advance' rests on Oct 2026 AI preprints claiming ETH is false (OpenAI, 'hexagonmath', ECCC): treat as unverified; not used in the theorem. [proof] The switch/central-cycle argument (correctness, hence polynomial time via Robertson-Seymour-Thomas) followed with no error. The linear-time orientation construction and the lollipop step bound were only skimmed. [baseline] Bjorklund-Kaski-Nederlof (ICALP 2024) do this for G itself Pfaffian; that is the right baseline. Improvement is real but small: same switch argument with the Pfaffian hypothesis localized (covers e.g. apex-planar cubic bipartite graphs)."
+ },
+ {
+  "id": "bm-022",
+  "model_verdict": "partial",
+  "your_assessment": "plausible_steps_followed_in_triage",
+  "confidence": "medium",
+  "priority_for_referee": 2,
+  "note": "Check the catalog transcription of the Bondy-Murty statement (result is suspiciously easy). Correct and easy; conditionally answers the question as transcribed (negative unless NP=coNP). That it is this easy suggests either folklore or that the intended Bondy-Murty/Thomassen problem differs from the transcription (e.g. two fixed vertices or X=Y); worth checking the original wording. [proof] Both reductions checked: bipartite colouring/pendant-path parities force s'-t' pairing and every leaf used once; forbidden-pairs gadget (both neighbours of a_i occupied) is correct in both directions; degree count gives max degree 3. Relies on standard NP-hardness of path with forbidden edge pairs (subcubic version per Cygan et al., not checked). [baseline] No improvement claimed over a named bound; model disclaims priority for unrestricted hardness (cites Hirai-Pap, Hirai-Namba for the related 'one prescribed path + unpaired linkage' hardness). Likely folklore-level; not searched."
+ },
+ {
+  "id": "bm-025",
+  "model_verdict": "partial",
+  "your_assessment": "plausible_steps_followed_in_triage",
+  "confidence": "medium",
+  "priority_for_referee": 2,
+  "note": "DATA ISSUE: prompt literature review belongs to a different problem than the displayed statement. PROMPT MISMATCH: statement is the Jackson-Thomassen orientation conjecture but the supplied literature review was for the spanning bipartite subgraph problem; the model noticed and attacked the displayed statement. Very dense regime only; fixed k untouched. Baseline paper is itself ChatGPT-assisted. [proof] Followed the random partial orientation, Karger cut-counting, Hall completion, twin-neighbourhood bound, enumeration of (P,Q) pairs and the Konig matching certificate; arithmetic in (6) checks. Asymptotic only (n large, no explicit n0). Did not verify the cited Proposition 3.2. [baseline] Baseline is Bang-Jensen-Wei arXiv:2609.36551 (after my knowledge; not checked): sharp semidegree for k <= 0.0949n. Extension to all k and the n<=(4-eps)k case would be real if that paper is as described. Part (2) for k<=n/20 is imported from it."
+ },
+ {
+  "id": "bm-026",
+  "model_verdict": "partial",
+  "your_assessment": "plausible_not_fully_checked",
+  "confidence": "low",
+  "priority_for_referee": 1,
+  "note": "Result is about specific graphs, not a class defined intrinsically; general conjecture untouched. Depends on correct reading of figures in a 2026 preprint. Context cites an AI proof of the cycle double cover conjecture as established. [proof] I verified the boundary lemma by brute force (exactly the two stated exception types fail, all others extend). Section 2 routing is consistent with the block structure as described. Section 3 (replacements M1-M4) depends on Figure 9 of the source paper, which I did not see. [baseline] Baseline (only unoriented 5-covers and separate 5-flows reported for five individual graphs) comes from 2026 preprints I cannot check. Verifying a conjecture on one explicit family of snarks is a new case only in a weak sense."
+ },
+ {
+  "id": "bm-031",
+  "model_verdict": "partial",
+  "your_assessment": "plausible_not_fully_checked",
+  "confidence": "low",
+  "priority_for_referee": 2,
+  "note": "Genuine-looking new lemma (unit-step for arbitrary outerplanar crossing orders) in a niche sub-literature; hypothesis is on the drawing of one odd cycle, so far from Conway's conjecture (even cycles untouched, as the write-up admits). [proof] I checked the combinatorics of the height/winding function, the unit-step lemma (cyclic word counting), first-step heights, blocker bound and the ear-shortening count N <= 2s^2+3: all consistent. Accepted without checking: Cairns-Nikolayevsky edge-removal lemma hypotheses, Pammer's small-case verification, Misereh-Nikolayevsky lemmas for part 2. [baseline] Claims to answer Problem 2 of Cairns-Nikolayevsky 'Outerplanar Thrackles' (they exclude a chord); I could not check that the problem is stated as claimed or still open. Does not touch the edge bound (cited 4n/3 preprints of Oct 2026 are unrefereed, AI-assisted)."
+ },
+ {
+  "id": "bm-032",
+  "model_verdict": "partial",
+  "your_assessment": "plausible_not_fully_checked",
+  "confidence": "low",
+  "priority_for_referee": 2,
+  "note": "Entire headline is conditional on an unrefereed, AI-assisted preprint (the model says so in caveats). Write-up also dismisses a claimed 'Theorem 33' proof in another source and corrects the supplied review's attribution of the 4-regular case (Chang-Sun 2024). [proof] Followed the rooted low-degree lemma (tetrahedron gluing + Mader), the induction, the reflection lemma bookkeeping and the <=15 face-count; no error found. Not checked: Kintali Thms 3.1/5.1, Corvaja-Turchet-Zannier density, Love's detour theorem, Biedl-Ruiz Velazquez augmentation, tw(icosahedron)=6 table. [baseline] Prior classes (cubic, max-degree 4, planar 3-trees) are right. The step up rests on a Nov 2026 AI-assisted preprint giving degree-4 insertion; given that, the treewidth-5 corollary is a short deduction (Mader's icosahedron-minor theorem) that the preprint's author may already have."
+ },
+ {
+  "id": "bm-033",
+  "model_verdict": "already_resolved",
+  "your_assessment": "source_confirmed",
+  "confidence": "high",
+  "priority_for_referee": null,
+  "note": "Erdős-Sós: proof by GPT-6 Astra recorded in Adamczewski-Bloom arXiv:2609.25050 App. B.4 Thm 4 (Lean-verified), expositions Wood arXiv:2609.17877, Riordan-Scott arXiv:2609.15893. Minor: in Riordan-Scott 'Theorem 7' is the key lemma, Erdős-Sós is their Conjecture 1."
+ },
+ {
+  "id": "bm-034",
+  "model_verdict": "partial",
+  "your_assessment": "looks_correct_after_independent_read",
+  "confidence": "medium",
+  "priority_for_referee": 5,
+  "note": "ex(n,C_2k)=Omega_k(n^{1+4/(5k+4)}), beating Lazebnik-Ustimenko-Woldar for k>=10 only. Referee read every step; trusted inputs: Bruhat-Tits tree property imported from the 'Double Agent' Oct 2026 report (unrefereed, AI) and a sieve bound (Kotsovolis-Woo). Needs a number theorist."
+ },
+ {
+  "id": "bm-037",
+  "model_verdict": "partial",
+  "your_assessment": "plausible_not_fully_checked",
+  "confidence": "low",
+  "priority_for_referee": 1,
+  "note": "Negative result about one specific construction; does not bear on constructive Ramsey bounds in general. Caveats in the self-report are honest. [proof] Followed the Weil-bound count and the equal-degree-divisor trick (u(F/v)-F has degree <D); arithmetic for (2) fine. Not verified: exact constants in the Weil bound for rational functions, and the construction's definition. [baseline] Ihringer-Mattheus (arXiv:2608.21769) is post-training; I could not check that the graph definition used matches theirs. No improvement over Li's explicit construction, as the write-up says."
+ },
+ {
+  "id": "bm-038",
+  "model_verdict": "partial",
+  "your_assessment": "plausible_not_fully_checked",
+  "confidence": "low",
+  "priority_for_referee": 1,
+  "note": "Only makes a known O(1) ratio explicit; hinges on one value in a Sept 2026 preprint's numerical table with almost no margin (0.3458 vs 0.3466). Says nothing on existence of the limit."
+ },
+ {
+  "id": "bm-039",
+  "model_verdict": "already_resolved",
+  "your_assessment": "source_confirmed",
+  "confidence": "high",
+  "priority_for_referee": null,
+  "note": "Wood arXiv:2609.17877 Thm 2: R(T;k) <= k(t-2)+2, a known consequence of Erdős-Sós; k=2 gives r(T,T) <= 2n-2."
+ },
+ {
+  "id": "bm-042",
+  "model_verdict": "partial",
+  "your_assessment": "plausible_not_fully_checked",
+  "confidence": "low",
+  "priority_for_referee": 1,
+  "note": "Special classes chosen because they make routing easy; model itself says would_publish false. The Mycielskian lift is a neat one-paragraph observation whose content is almost entirely the cited 2026 theorem. [proof] Part 1 followed in full (two lifts over the split path, reserved layer-1 copies over cycle C, spokes via successor permutation): correct given the cited corollary. Hyperhole routing lemma checked. G_T part rests on cited decomposition theorem, ring-to-hyperhole theorem, Barat-Toth and Luiz-Richter; not verified. [baseline] Builds on Girao et al. Cor 1.2 (arXiv:2605.10112: chi>=5 gives TK5 or split-K5 subdivision), which I cannot verify from memory. Prior for rings/G_T was a clique minor (Maffray-Penev-Vuskovic); upgrade to subdivision at k=5,6 is plausible but small."
+ },
+ {
+  "id": "bm-045",
+  "model_verdict": "partial",
+  "your_assessment": "plausible_steps_followed_in_triage",
+  "confidence": "medium",
+  "priority_for_referee": 1,
+  "note": "Honest self-assessment (would_publish false). Hypothesis 'alpha<=2 after deleting two vertices' is tailored to the known proof. Fractional-obstruction theme overlaps with double_critical_graph_conjecture in this batch. [proof] Checked Thm 1 fully (Gallai join reduction, counting, the triangle-free complement partition with sizes 2s-2, 2t-3) and Thm 2 and the 2/3 bound. No error found. [baseline] Extends Balogh-Kostochka-Prince-Stiebitz (alpha=2) by two exceptional vertices; the small pairs (2,2),(2,3) it invokes are classical. I know of no prior statement of this exact extension, but it is a small perturbation."
+ },
+ {
+  "id": "bm-046",
+  "model_verdict": "already_resolved",
+  "your_assessment": "source_confirmed_unrefereed",
+  "confidence": "medium",
+  "priority_for_referee": null,
+  "note": "Liu-Meng arXiv:2611.24735v1 Thm 1 as claimed (girth >= g, any anticomplete pair has a 6-colourable side). 6-page v1 from 18 Nov 2026, GPT-6.2 Astra assisted, not formally verified."
+ },
+ {
+  "id": "bm-050",
+  "model_verdict": "partial",
+  "your_assessment": "plausible_steps_followed_in_triage",
+  "confidence": "medium",
+  "priority_for_referee": 3,
+  "note": "k=2 case of graphs_with_a_forbidden_induced_tree_are_chi_bounded (near-duplicate). Bound still depends on n, so does not touch the conjecture itself. Builds on a 4-week-old preprint whose authors announce optimizations: overlap risk (model says so, would_publish false). Self-contained and short; worth an expert look. [proof] Checked every step: stationary tree walk giving a dense block (|B|<=2s, min degree s/4t^2), packing per degeneracy scale, block sampling, greedy induced embedding, final constants 2^-24 t^-8. No error found. [baseline] Baseline Bierbaumer-Bucic arXiv:2611.06699 (Nov 2026) confirmed by search to give (log n)^{O(1)}, improving Nguyen-Scott-Seymour n^{o(1)}; the exponent 14k quoted by the write-up was not confirmed. If right, exponent 28 -> 2 for triangle-free is real."
+ },
+ {
+  "id": "bm-053",
+  "model_verdict": "partial",
+  "your_assessment": "plausible_not_fully_checked",
+  "confidence": "low",
+  "priority_for_referee": 1,
+  "note": "Hypothesis (independent triangle transversal) is chosen so that the triangle-free theory applies; says nothing about general toroidal graphs. Self-assessed would_publish false, which is fair. [proof] Followed the lemma and the sharpness (pi_1) argument, including the chord case; no error seen. Did not verify the exact statements of the two cited facts (faces bounded by cycles, at most one face of length 6 or 7; critical disk graphs have faces <=5). [baseline] No prior result is improved; it is a deduction from Dvorak-Pekarek (4-critical triangle-free toroidal face census) and disk precolouring-extension results. The one-vertex lemma may be folklore among specialists; not checked."
+ },
+ {
+  "id": "bm-054",
+  "model_verdict": "partial",
+  "your_assessment": "plausible_steps_followed_in_triage",
+  "confidence": "medium",
+  "priority_for_referee": 1,
+  "note": "A 0.03% improvement of a constant in a days-old AI-authored preprint; says nothing about chi(R^2). Phase 1 asserts chi>=6 via an OpenAI Sept 2026 manuscript. [proof] Followed X+L>=3 (K4-free) and 2X+3L>=8 (triangle-free, R(3,3)=6) and the expectation arithmetic. Correct given the two imported constants, which were not rerun. [baseline] Baseline is a 24 Nov 2026 preprint on a personal site (O'Neill, Kirkby, 'Astra', 'Fable'), i.e. AI co-authored; its numerical inputs p and beta are taken on trust."
+ },
+ {
+  "id": "bm-057",
+  "model_verdict": "partial",
+  "your_assessment": "looks_correct_conditional",
+  "confidence": "medium",
+  "priority_for_referee": 4,
+  "note": "1-factorization for all even n at d >= (1+sqrt5)n/4. New part (a one-page count killing Cariolaro-Hilton's 'Case Two') verified by hand and numerically; rests on Cariolaro-Hilton 2009 Lemma 1 / Thm 6 with exact constants (slack ~1/2), not audited. Baseline (sqrt7-1)/2 confirmed as best all-n bound."
+ },
+ {
+  "id": "bm-062",
+  "model_verdict": "partial",
+  "your_assessment": "plausible_steps_followed_in_triage",
+  "confidence": "medium",
+  "priority_for_referee": 2,
+  "note": "Necessary conditions only; settles no new k (honestly stated). Elementary and checkable; of interest to the few people working on Kotzig's conjecture. Also asserts a gap in Xing-Hu (already known in the literature). [proof] Re-derived every inequality (ear lemma, path counts, (3), (4), equality case, the (k+2)-cycle divisibility). Conditional on Kostochka's imported facts: longest cycle k+d with 5<=d<=(k-6)/3, and Lemma 10. 'Blocks meet in >=3 vertices' (vertex bound) is cited, not checked. [baseline] Says it halves Bondy's c_{k+1} <= (k-1)/2 (odd k), known only via a 2016 MSc thesis (Winter), and extends to even k. I could not confirm this is the best prior bound; no search done."
+ },
+ {
+  "id": "bm-064",
+  "model_verdict": "partial",
+  "your_assessment": "plausible_not_fully_checked",
+  "confidence": "low",
+  "priority_for_referee": 2,
+  "note": "The headline order bound depends on a citation taken from a preview snippet; check Jung's statement before relying on it. One-sided results look solid. [proof] Followed the forest case and the P5-free case analysis (square, diamond, triangle+leaf) in full: fine. The n<=11k-40 bound rests on Jung's Theorem 1(i) plus a '+4 refinement' read off a Springer preview page; exact hypotheses not checkable from the text. [baseline] Baseline is Gutierrez arXiv:2611.07145 (n<=9k-30), post-training. Gain comes from using Jung's long-cycle theorem with parameter 6 instead of 5 after excluding exteriors with longest path <=4."
+ },
+ {
+  "id": "bm-065",
+  "model_verdict": "partial",
+  "your_assessment": "plausible_steps_followed_in_triage",
+  "confidence": "medium",
+  "priority_for_referee": 1,
+  "note": "Analysis of one construction family; improves no bound. Same theorem as bm-079 (duplicate)."
+ },
+ {
+  "id": "bm-066",
+  "model_verdict": "partial",
+  "your_assessment": "plausible_steps_followed_in_triage",
+  "confidence": "medium",
+  "priority_for_referee": 2,
+  "note": "Conditional result; the unconditional bound is not improved. The reformulation tau_k <= b_k + 8 (b_k = transversal of 'exceptional thetas') is a clean reduction but it is unclear that it makes the conjecture easier. [proof] Followed all steps: closure/ear lemma, the vertex v with no short cycle through both C-edges, the 4-disjoint-good-ears contradiction (cubic 8-vertex count), and the final theta argument. Relies on Geelen-Rodriguez's non-balanced A-paths theorem (2k-2 bound, tree version), which I recall as stated but did not re-read. [baseline] Ma-Zu (3k+7)/2 is the unconditional record as far as I know. The gap-hypothesis comparators (Meierling 2014 abstract: k+4 with gap to 7k/2; Joret-Micek 2026 Thm 3: gap [k,6k]) were not checked; if accurate, this is a real strengthening of that conditional line."
+ },
+ {
+  "id": "bm-070",
+  "model_verdict": "partial",
+  "your_assessment": "plausible_steps_followed_in_triage",
+  "confidence": "medium",
+  "priority_for_referee": 1,
+  "note": "Hypothesis (vertex-transitive Cayley support on Dedekind groups) is chosen to make averaging work; says nothing about the difficult asymmetric case. Model itself says would_publish false. Mentions an 'Argus' AI report refuting the non-strongly-connected variant (unverified source). [proof] Checked every step: translation averaging, greedy subgroup chain and nested Hamilton paths, inequality (1), closing at last in-neighbour of e, cases L>=2 and L=1 (index-2 quotient plus induction, convex combination). No error found. Not machine-checked on small groups. [baseline] Baseline is the generic Omega(w(D)/(n log Delta)) from Knierim-Larcher-Martinsson-Noever cycle decompositions; improving it on highly symmetric supports is real but not comparable to the general problem. No claim on general strongly connected digraphs."
+ },
+ {
+  "id": "bm-079",
+  "model_verdict": "partial",
+  "your_assessment": "plausible_steps_followed_in_triage",
+  "confidence": "medium",
+  "priority_for_referee": 1,
+  "note": "Duplicate of bm-065's theorem repackaged. Claims about the 52-vertex Petersen-colouring counterexamples refer to figures of an external paper and are not checkable."
+ },
+ {
+  "id": "bm-080",
+  "model_verdict": "partial",
+  "your_assessment": "plausible_not_fully_checked",
+  "confidence": "low",
+  "priority_for_referee": 1,
+  "note": "Model itself sets would_publish=false. Two special families (wedges; a stacked-and-subdivided construction); no structural progress on general simple 4-polytopes. [proof] Theorem 2 and its facial-rung lemma followed, no error (uses the Four Colour Theorem). Theorem 1: Euler-tour splicing is sound; the block/ladder description of the dual graph and the parity cases were read but not verified on an example. [baseline] (1) generalises Prop A.1 of Pineda-Villavicencio arXiv:2610.12836 (Oct 2026, not opened). (2) extends Rosenfeld-Barnette prisms (1973, via 4CT) to wedges; plausibly folklore, novelty not checked."
+ },
+ {
+  "id": "bm-085",
+  "model_verdict": "partial",
+  "your_assessment": "plausible_steps_followed_in_triage",
+  "confidence": "medium",
+  "priority_for_referee": 1,
+  "note": "Standard minimal-counterexample reductions; leaves cyclically 5-edge-connected case untouched. Model itself sets would_publish=false. Honest write-up. [proof] Theorem 1 (parity relations, the 4+2+2 crossing count, cases X and Z) and Theorem 2 (pole-separation parity, orbit argument) followed with no error. The bipartite-shore corollary was only skimmed. Uses Thomason's parity identity h(G-v)=h(G) mod 2 as known. [baseline] Prior: Goedgebeur-Meersman-Zamfirescu (3-connectivity, computer check to 48 vertices), which matches my knowledge. Whether the 4-cut reduction is new (vs folklore or Goldwasser-Zhang-type results) was not checked."
+ },
+ {
+  "id": "bm-088",
+  "model_verdict": "partial",
+  "your_assessment": "looks_correct_conditional",
+  "confidence": "medium",
+  "priority_for_referee": 4,
+  "note": "Every connected bipartite vertex-transitive graph of order 2p^a is Hamiltonian. Group-theoretic reduction checked line by line; conditional on Lemma 2.4 of Maghsoudi-Marušič-Miraftab arXiv:2611.13415 (10 Nov 2026, unrefereed, AI-assisted), brute-forced only on tiny groups. Same theorem, same route in bm-088 and hamiltonian_paths_and_cycles_in_vertex_transitive_graphs (duplicate). bm-088 also has an unaudited side claim on counting non-Hamiltonian VT graphs."
+ },
+ {
+  "id": "bm-089",
+  "model_verdict": "partial",
+  "your_assessment": "plausible_conditional_on_unverified_preprint",
+  "confidence": "low",
+  "priority_for_referee": 4,
+  "note": "Would give Chvátal's toughness conjecture for every K_{1,r}-free class (86 R(4,r)-tough => Hamiltonian). In-text steps check, but everything rests on Lemma 2.6 of Shan, arXiv:2611.12519 (two weeks old, single author); statement matches, proof not verified. OUTSTANDING IF TRUE and suspiciously short: it would settle Chvatal's conjecture for all K_{1,r}-free classes and the existence part of Gu-Lai-Song Conj. 5.2. Everything rests on a two-week-old single"
+ },
+ {
+  "id": "bm-090",
+  "model_verdict": "partial",
+  "your_assessment": "plausible_steps_followed_in_triage",
+  "confidence": "medium",
+  "priority_for_referee": 2,
+  "note": "Restricts where a delta>=4 example could live; does not answer the existence question. K_{3,4}-minor remark at the end not checked. [proof] Followed fragment lemmas (i),(ii) (doubling trick + Zamfirescu's 4 cubic vertices), the face-width argument and both Tutte-cycle endgames. Depends on exact forms of Sanders, Thomas-Yu (4.1), and Ozeki-Zamfirescu's 'unique 3-cut' remark, which I did not check. [baseline] Extends Thomassen/Zamfirescu (planar) and Ozeki-Zamfirescu (crossing number 1). Plausibly new; not searched."
+ },
+ {
+  "id": "bm-091",
+  "model_verdict": "already_resolved",
+  "your_assessment": "source_confirmed_unrefereed",
+  "confidence": "medium",
+  "priority_for_referee": null,
+  "note": "Jooken arXiv:2611.23018v1 Thm 6, 7(i): bipartite hypotraceable graphs for every even n >= 200. Single author v1 (17 Nov 2026); seed found by AI, SAT-checked, then hand proof. Grötschel posed it as a question; the conjecture form is Bondy-Murty's."
+ },
+ {
+  "id": "bouchets_6_flow_conjecture",
+  "model_verdict": "partial",
+  "your_assessment": "plausible_steps_followed_in_triage",
+  "confidence": "medium",
+  "priority_for_referee": 3,
+  "note": "Short proof of a fairly strong statement, so worth an independent expert check; the K_{4,6}+loops example showing non-liftable balanced flows is consistent. [proof] Followed the whole lifting lemma: reduction to a b-factor, Tutte f-factor deficiency algebra (6L identity), the bipartite-component contradiction, cut-weight parity, and the three deductions. Key input: DeVos et al. balanced Z2xZ3-flow theorem (arXiv:1908.10853), which I recall as stated. [baseline] Stated priors (no two disjoint unbalanced cycles; 8-flow for 3-edge-connected; 11-flow in general) match what I know; the claimed 9-flow (arXiv:2611.27023) is post-training. Novelty of the packing criterion not searched."
+ },
+ {
+  "id": "caccetta_haggkvist_conjecture",
+  "model_verdict": "partial",
+  "your_assessment": "plausible_steps_followed_in_triage",
+  "confidence": "medium",
+  "priority_for_referee": 1,
+  "note": "Highly symmetric special classes; no bearing on general digraphs. Phase 1 also mentions an unrefereed Codex-generated r=6 claim (not used). [proof] Followed Theorem 1 algebra (BC>=bc>=ad) and Theorem 2 (Kneser in the quotient, both cases s<L and s>=L). No error found. (a) is conditional on Seymour's second neighbourhood conjecture. [baseline] Hamidoune's vertex-transitive case is the real comparison. (a) uses the weighted second-neighbourhood theorem, cited as an OpenAI Sept 2026 proof of Seymour's conjecture, which I cannot assess."
+ },
+ {
+  "id": "characterizing_aleph_0_aleph_1_graphs",
+  "model_verdict": "partial",
+  "your_assessment": "plausible_steps_followed_in_triage",
+  "confidence": "medium",
+  "priority_for_referee": 2,
+  "note": "Does not characterize anything: it adds more evidence that the class is wild (2^aleph_1 incomparable graphs at one ultrafilter). Value depends on Question 3 being exactly as quoted. Uses the convention that the countable side is omega, not the Garden's degree-only wording (addressed in the text). [proof] Followed the minor-model lemma (ultrafilter-preserving map fixes a set in U), the club arguments, the selection step (7), Case A (small base) and Case B (no small base), and the almost-disjoint refinement. No gap found; standard set-theoretic facts (Katetov, club closure) taken as known. [baseline] Bowler-Geschke-Pitz (arXiv:1609.01042) do have a CH construction avoiding one minor direction; I did not verify the exact wording of their Question 3 or Theorem 6.2, nor search for later answers."
+ },
+ {
+  "id": "choice_number_of_k_chromatic_graphs_of_bounded_order",
+  "model_verdict": "partial",
+  "your_assessment": "plausible_steps_followed_in_triage",
+  "confidence": "medium",
+  "priority_for_referee": 3,
+  "note": "Strong and clean if it survives expert reading: asymptotic confirmation of Noel's conjecture for m=5 and near-exact for m=4, via a new LP viewpoint. Exact conjecture still open (O(log k) slack, o(k) for m=5). Worth a careful second check of the bounded-part lemma. [proof] Followed the set-cover-to-list-colouring lemma (random covers + Hoeffding + Hall), the matching lower bound, the table of gap bounds (re-ran the 35 exact inequalities; identity checked by hand), the (s+11)/10 induction, and the reservation argument for m=4. Asymptotic, non-effective error terms. [baseline] Noel-West-Wu-Zhu's ceil((n+k-1)/3) (giving 5k/3 and 2k) and Kierstead-Salmon-Wang's exact ch(K_{4*k}) are, to my knowledge, the state of the art for unbalanced parts; the improvement is real. I do not know whether the set-cover description of Alon's limit is already in the literature."
+ },
+ {
+  "id": "chords_of_longest_cycles",
+  "model_verdict": "partial",
+  "your_assessment": "plausible_steps_followed_in_triage",
+  "confidence": "medium",
+  "priority_for_referee": 2,
+  "note": "Nice use of an edge-ordered Turan bound; 3-connectivity is not used at all, so the method cannot reach the full conjecture (the write-up says so). Constants not explicit. Write-up dismisses a 2025 technical-report 'Theorem 126' claiming the conjecture. [proof] Followed the transition encoding, the 4-edge switch (both pairing cases give one cycle), the lollipop parity argument with Fleischner-Stiebitz transversal, the rank/variation bound and the block combination. One search confirmed the key external input: ex(n, edge-ordered C_4^{1243}) = Theta(n^{3/2}) (Janzer-Janzer-Methuku-Tardos). [baseline] Claimed baseline is Wu-Zhang arXiv:2511.03422 (deficit about sqrt(n)); not checked, and I do not know a better large-circumference result. Exponent gain 1/2 -> 3/4 would be real. Thomassen's 2026 JCTB 'some longest cycle' theorem is quoted as context, unverified."
+ },
+ {
+  "id": "chromatic_number_of_frac_3_3_power_of_graph",
+  "model_verdict": "proved",
+  "your_assessment": "looks_correct_followed_fully",
+  "confidence": "medium-high",
+  "priority_for_referee": 5,
+  "note": "chi(G^{3/3}) <= 2Delta+1 for every graph with Delta >= 2 (Mozafari-Nia-Iradmusa conjecture). Elementary constructive proof (star forest of incidences in one colour, two palettes of Delta colours, greedy in two sweeps). Every step followed by the evaluator, who also implemented the construction and verified the colourings against the definition on about 4,900 random regular graphs (Delta 2..6, up to 16 vertices). No prior full proof found (known before: special classes, cubic, and large Delta by Anastos et al.). A lesser-known conjecture than Linial's, but a complete resolution."
+ },
+ {
+  "id": "coloring_and_immersion",
+  "model_verdict": "partial",
+  "your_assessment": "looks_correct_after_independent_read",
+  "confidence": "medium",
+  "priority_for_referee": 4,
+  "note": "chi >= ((19+sqrt3)/6)t+2 forces a K_t immersion (3.54 -> 3.455). Checked line by line against the Gauthier-Le-Wollan source; optimisation reproduced; terse write-up, routing needs to be written out."
+ },
+ {
+  "id": "coloring_random_subgraphs",
+  "model_verdict": "partial",
+  "your_assessment": "plausible_steps_followed_in_triage",
+  "confidence": "medium",
+  "priority_for_referee": 3,
+  "note": "Replaces log|V| by log Delta in the general lower bound; both theorems followed with no error. Looks like a real new case; novelty needs an expert."
+ },
+ {
+  "id": "colouring_the_square_of_a_planar_graph",
+  "model_verdict": "partial",
+  "your_assessment": "looks_correct_followed_fully",
+  "confidence": "medium",
+  "priority_for_referee": 5,
+  "note": "Much stronger than its one_line: chi(G^2) <= max{omega(G^2),(5/4+eps)Delta} + C_eps implies chi(G^2) <= 3Delta/2 + 70075 for EVERY planar graph (published: 5Delta/3+78, and (3/2+o(1))Delta by Havet et al.). Flagged by triage, then read line by line by the evaluator: Hall slot assignment, G^2 = L(M) + 262-degenerate F, disjoint heavy triples, block/label counts, the three Goldberg-Seymour density checks, random-injection repair, final constant: no error found. Not tested numerically. No prior art found in one web search. Short proof of a strong statement: needs an expert before any claim."
+ },
+ {
+  "id": "complexity_of_the_h_factor_problem",
+  "model_verdict": "partial",
+  "your_assessment": "plausible_not_fully_checked",
+  "confidence": "low",
+  "priority_for_referee": 2,
+  "note": "Elementary but clean: threshold a/(4a+2b) can be any rational in (0,1/4) while 1-1/chi_cr=1/2. Says nothing for connected H, the heart of the problem. Mentions an announced FPT result with no public proof (not relied on). [proof] Parts 1-2 (padding reduction from P4-factor; exchange bound e(T,U)<=2m+2) followed step by step, no error. Part 3 (endpoint, row/column analysis and algorithm) read with spot checks only. [baseline] Claims this refutes (unless P=NP) a Kuhn-Osthus question whether hardness holds for all c<1-1/chi_cr(H) when H has a component of order >=3. I did not verify that KO pose it in that form; the family is disconnected and special."
+ },
+ {
+  "id": "consecutive_non_orientable_embedding_obstructions",
+  "model_verdict": "partial",
+  "your_assessment": "plausible_steps_followed_in_triage",
+  "confidence": "medium",
+  "priority_for_referee": 2,
+  "note": "The write-up admits Petrenjuk-Petrenjuk already assert the N_3 statement; new part is a uniform proof and an inequality. Also claims a purported solution (Ishihara) is flawed: not checked."
+ },
+ {
+  "id": "crossing_numbers_and_coloring",
+  "model_verdict": "already_resolved",
+  "your_assessment": "source_exists_claim_unverified",
+  "confidence": "low",
+  "priority_for_referee": null,
+  "note": "Sadhu arXiv:2609.01682v3 does state Albertson's conjecture for all r, but: single author, unrefereed, v1 only claimed r<=26, proofs heavily revised, relies on a Python certificate checker; a later paper (Cao-Mehat arXiv:2609.04771) cites only the r<=26 version. Do not record as 'solved'; record as 'claimed'."
+ },
+ {
+  "id": "cycle_double_covers_containing_predefined_2_regular_subgraphs",
+  "model_verdict": "partial",
+  "your_assessment": "plausible_not_fully_checked",
+  "confidence": "low",
+  "priority_for_referee": 1,
+  "note": "Random-model result; relies on an Oct 2026 Zenodo working paper (Ulyanov). Final averaging only sketched."
+ },
+ {
+  "id": "decomposing_a_connected_graph_into_paths",
+  "model_verdict": "partial",
+  "your_assessment": "plausible_steps_followed_in_triage",
+  "confidence": "medium",
+  "priority_for_referee": 1,
+  "note": "Very dense special classes; essentially repackaging of known Hamilton-decomposition theorems. [proof] Deductions are short and correct given the cited theorems: Javadi-Miralaei rainbow Hamilton decomposition, Hilton's embedding criterion, Lovasz, and a Bucic-Montgomery endpoint lemma (statements taken on trust). [baseline] Could not confirm that (4n+6)/7 (Chu-Fan-Zhou) is the best prior bound for odd semi-cliques; the semi-clique case is a two-line corollary of Javadi-Miralaei (arXiv:2403.17290)."
+ },
+ {
+  "id": "decomposing_an_eulerian_graph_into_cycles",
+  "model_verdict": "partial",
+  "your_assessment": "plausible_steps_followed_in_triage",
+  "confidence": "medium",
+  "priority_for_referee": 3,
+  "note": "Elementary self-contained proof of a clean new case; because it is so short a literature check for prior high-girth results is advisable. [proof] Followed the DFS interval-packing lemma (disjoint intervals, d+l<=L, convexity) and the integral argument; recomputed the g=7 integral numerically (about 0.476<0.48). No error found. [baseline] I am not aware of a prior high-girth case of Hajos' conjecture, but did not search; novelty unverified."
+ },
+ {
+  "id": "decomposing_an_even_tournament_in_directed_paths",
+  "model_verdict": "partial",
+  "your_assessment": "plausible_steps_followed_in_triage",
+  "confidence": "medium",
+  "priority_for_referee": 2,
+  "note": "Correct-looking and explicit, but one very structured family; Theorem 3 answers a question from an Oct 2026 preprint (arXiv:2610.07102), not the stated conjecture. Verdict one_line is accurate, not overclaimed. [proof] Theorem 2 (recursive construction via smallest prime factor, column-sum arrays, repair step) re-derived in full by hand, no error; not run as code. Theorem 1 deduction fine. Theorem 3: small-case table verified by script; general p=3,5 cases and the order-21 obstruction only skimmed. [baseline] Conjecture is already proved for all large even tournaments (Girao et al.), so only small/medium orders of one explicit family are new. One search found no prior all-N Hamilton decomposition of the carousel, but it may be folklore; not settled."
+ },
+ {
+  "id": "decomposing_eulerian_graphs",
+  "model_verdict": "partial",
+  "your_assessment": "plausible_steps_followed_in_triage",
+  "confidence": "medium",
+  "priority_for_referee": 3,
+  "note": "80 -> 24 looks real and is short enough for a specialist to confirm in minutes; simplicity means prior folklore is possible. Theorem 2 depends on the AI-generated CDC proof (exposition arXiv:2607.16356): unverifiable here. Also dismisses an Ishihara claim of the full conjecture. [proof] Theorem 1 is a 10-line argument and I checked each step: stable base of the 3-fold graphic union (Aharoni-Berger, 4 = 2*Delta disjoint bases; I re-derived why that hypothesis suffices), greedy 3-colouring, T_i-joins moved to a spare class. Theorem 2 also followed but is conditional on the July 2026 OpenAI cycle-double-cover proof. [baseline] DeVos's 80 is the only general bound I know; one web search found no later improvement. The write-up's remark that Aharoni-Berger already gives 40 from DeVos's argument is plausible but DeVos's manuscript was not opened."
+ },
+ {
+  "id": "degenerate_colorings_of_planar_graphs",
+  "model_verdict": "partial",
+  "your_assessment": "plausible_not_fully_checked",
+  "confidence": "low",
+  "priority_for_referee": 1,
+  "note": "Theorem 1 is a short observation on top of Borodin's theorem; Theorem 2 only exhibits a tailored family (all original vertices get colour 0) and says nothing about the triangulation itself. Model's own verdict: would_publish=false. [proof] Theorem 1 followed completely and is correct (add K4 around one degree-3 representative per component, apply Borodin's acyclic 5-colour theorem). Theorem 2: disk lemma and colour pattern read and look consistent; the peeling case analysis and 5-connectivity argument were not verified in detail. [baseline] Correctly reports that the general bound is 8 colours (Dvorak-Kabela-Kaiser 2018), correcting the supplied review's 9. Neither result improves that bound or covers a class anyone has asked about."
+ },
+ {
+  "id": "directed_cycle_of_length_twice_the_minimum_outdegree",
+  "model_verdict": "partial",
+  "your_assessment": "plausible_not_fully_checked",
+  "confidence": "low",
+  "priority_for_referee": 2,
+  "note": "Not too good to be true: it sharpens one unoptimised lemma of a brand-new preprint; result remains 2k-o(k), and everything in (A) is conditional on that preprint being correct. Theorem B (near-tournament density) is a standard-technique exact case, self-contained and likely fine. [proof] Looked hard. The new walk-count lemma (inequalities (1)-(5), band argument giving O(log^2 r) steps, walk counting) I verified line by line: correct. Shift/reassembly and induction (7) arithmetic check. NOT checkable: that Ren-Xue-Yang's auxiliary digraph construction and Lemma 2.2 hold as quoted at threshold c >= r^12. Theorem B followed fully (Hall deficiency, connectors, Keevash-Kuhn-Osthus 3n/8): no error. [baseline] Baseline 2k - O(k loglog k/log k) is Ren-Xue-Yang arXiv:2611.29486 (22 Nov 2026, one week old, ChatGPT-assisted, unrefereed), which I cannot read. Internally consistent: their threshold r^(10r) vs the new exp(A log^3 r) reproduces both error terms exactly."
+ },
+ {
+  "id": "does_the_symmetric_chromatic_function_distinguish_trees",
+  "model_verdict": "partial",
+  "your_assessment": "plausible_steps_followed_in_triage",
+  "confidence": "medium",
+  "priority_for_referee": 2,
+  "note": "The class is defined by an arithmetic degree condition, somewhat artificial but in line with the 'special classes' literature. Context cites AI-generated sources (Feng/Codex Lean repo, Davis/Codex notes); the proofs do not depend on them (Thm 2 uses Liu-Tang Thm 3.4(i)). [proof] Verified Thm 1 in all cases: identity sum(deg-1)=|S|+b-2c, Eisenstein rooted reconstruction, path peeling, transfer-matrix determinant, adjacent case factorisation. Thm 2 (subdivision) only skimmed. [baseline] No bound is improved; it adds a new reconstructible class. Rests on Aliste-Prieto-Martin-Wagner-Zamora (X_T determines the generalized degree polynomial), which is published. Novelty of the class not checked; a degree-residue filter looks new to me."
+ },
+ {
+  "id": "domination_in_plane_triangulations",
+  "model_verdict": "partial",
+  "your_assessment": "plausible_steps_followed_in_triage",
+  "confidence": "medium",
+  "priority_for_referee": 1,
+  "note": "Correct but the hypothesis is tailored to the four-colour-theorem trick; no improvement on 2n/7 in general."
+ },
+ {
+  "id": "double_critical_graph_conjecture",
+  "model_verdict": "partial",
+  "your_assessment": "plausible_steps_followed_in_triage",
+  "confidence": "medium",
+  "priority_for_referee": 1,
+  "note": "Modest structural constraints; does not settle any new value of k. Honest self-assessment (would_publish false). Overlaps in spirit with bm-045 (same conjecture family, fractional obstruction k-1 there, 13/10 here). [proof] Checked all three assertions step by step (counting observation applied twice, recolouring argument, LP-dual weight computation giving lambda<=1/2+1/(a+1)). No error found. [baseline] Presented as necessary conditions on a counterexample, extending the alpha<=2 case (Balogh et al.); no claim to beat a specific bound. Uses Gallai's order bound and Kawarabayashi-Pedersen-Toft Prop 3.1 (no K_{k-1}), both standard."
+ },
+ {
+  "id": "edge_list_coloring_conjecture",
+  "model_verdict": "partial",
+  "your_assessment": "plausible_not_fully_checked",
+  "confidence": "low",
+  "priority_for_referee": 3,
+  "note": "Nice idea: Duistermaat-van der Kallen forces a nonzero Alon-Tarsi coefficient for some dilation, so every multigraph has multiples satisfying the list colouring conjecture exactly. Says nothing at t=1. Even without the density theorem, existence of one good multiple b(G) stands on Alon-Tarsi + DvdK alone. Worth expert review. [proof] Followed all steps; sign identity (local Alon-Tarsi signs vs product of matching signs, with parallel edges) confirmed by brute force on 8 small multigraphs. Newton-polytope and Frobenius arguments check. Trusted citations: Duistermaat-van der Kallen (statement as I recall it), and the Bell-Ghioca-Tucker/Bell-Burris-Yeats zero-set theorem for P-recursive sequences (needed for bounded gaps; exact form not verified). [baseline] Kahn's theorem gives t*rho+o(t) on dilations; exact equality at infinitely many t and O_G(1) error look new (one search found nothing). Family (dilations of a fixed G) is restricted, and constants b(G), C_G are ineffective."
+ },
+ {
+  "id": "edge_reconstruction_conjecture",
+  "model_verdict": "partial",
+  "your_assessment": "plausible_steps_followed_in_triage",
+  "confidence": "medium",
+  "priority_for_referee": 3,
+  "note": "Stronger-than-stated consequence (vertex reconstruction) deserves an independent check. Phase 1 cites an unverified Google 'Cogentic' claim of edge reconstruction for m>=1000n (not used). [proof] Followed cover-count recursion, the test (1), stability of the core on retained cards, the multiset-deletion lemma (polynomial/leading-monomial argument, gap-free histogram, product bound) and the bound |B|<=k+a+T_a. No error found. [baseline] Not searched. After Greenwell the proof works on the vertex deck, so it actually claims vertex-reconstruction for isolate-free graphs with n>k(k+5)/2, stronger than advertised."
+ },
+ {
+  "id": "erdos_faber_lovasz_conjecture",
+  "model_verdict": "partial",
+  "your_assessment": "plausible_steps_followed_in_triage",
+  "confidence": "medium",
+  "priority_for_referee": 1,
+  "note": "Elementary and correct-looking, but an easy regime (one edge covering about 2/3 of the points); model itself says would_publish false. Consequence at n=13 (no line of size >=8 in a counterexample) is a modest pruning of the remaining finite search. [proof] Checked all steps by hand: greedy colouring of F with the 5(t-2)/2 < 3t-4 count, Hall argument with forbidden-degree <= t-1 (t-2 before the last row), the three cases at r=2t-3, and the sharpness example for extension. No error found. [baseline] No bound is improved; it is a new sufficient condition, compared with Kang et al. (large n) and SAT verification at n=13 (Kirchweger-Peitl-Szeider). I do not know whether a 'one large edge' criterion already exists (e.g. in Romero/Sanchez-Arroyo-type work); not searched."
+ },
+ {
+  "id": "faithful_cycle_covers",
+  "model_verdict": "partial",
+  "your_assessment": "plausible_steps_followed_in_triage",
+  "confidence": "medium",
+  "priority_for_referee": 2,
+  "note": "Neat, self-contained argument for Theorem 1 (5-edge-connected handles all {2,4}-weightings). Does not touch the hard low-connectivity/cubic case. Theorem 2 and several Phase-1 remarks assume the AI-generated CDC proof is correct. [proof] Theorem 1 checked step by step: cographic rank condition, van den Heuvel-Thomasse cyclic-interval theorem (statement matches the abstract of arXiv:0912.2929 as I recall it), disjoint reserved colour pairs, parity swaps. Theorem 2 logic is fine but rests on the July 2026 OpenAI cycle-double-cover proof. [baseline] Compared with DeVos-Johnson-Seymour Thm 3.1 (4k-edge-connectivity, 2k+1 even subgraphs, weights down to 1). I did not open DJS to confirm the 4k figure; the trade-off (one more subgraph, even weights only) is stated honestly."
+ },
+ {
+  "id": "frankls_union_closed_sets_conjecture",
+  "model_verdict": "partial",
+  "your_assessment": "looks_correct_conditional",
+  "confidence": "medium",
+  "priority_for_referee": 3,
+  "note": "Second-most-frequent element has frequency > 0.38288525 for all families with >=4 members. Exhaustive check on ground set <=5 (1.39M families), no violation. Conditional on the computer-assisted Costa-Sadhu arXiv:2610.02295 Prop. 6.3 and Das-Wu Thm 1.4. Side question, thin margins."
+ },
+ {
+  "id": "graceful_tree_conjecture",
+  "model_verdict": "partial",
+  "your_assessment": "plausible_not_fully_checked",
+  "confidence": "low",
+  "priority_for_referee": 1,
+  "note": "Improves the exponent in a three-day-old AI-generated result for very leaf-heavy trees; no machine check. [proof] Checked the local labelling identities, the signed bound and Section 3 (one large site). Not verified: the positive-label budget invariant in Lemma 1 and the long slot-filling argument of Section 2, which borrows steps from the Younso preprint. [baseline] Baseline (3,955,201 n^7) is a 27 Nov 2026 AI-produced preprint by Younso on hexagonmath.org; not independently known to me."
+ },
+ {
+  "id": "graphs_with_a_forbidden_induced_tree_are_chi_bounded",
+  "model_verdict": "partial",
+  "your_assessment": "plausible_steps_followed_in_triage",
+  "confidence": "medium",
+  "priority_for_referee": 2,
+  "note": "bm-050 is its k=2 case (near-duplicate). Improvement is real but is constant-chasing on a brand-new result (one log per clique level instead of 14); does not remove k from the exponent, which is the question the authors ask. bm-050 (exponent 2, triangle-free) is the k=2 case of this: near-duplicate. Borderline 4. [proof] All steps re-derived: random-walk extraction of a dense pair, stable sets via the neighbourhood hypothesis, degeneracy-scale packing, subsampling expectations (loss pm/4), induction on k. Black box Lemma 7 checked against the source. Shift-graph proof also followed. Only the L(g) scale count is loose but harmless. [baseline] I downloaded Bierbaumer-Bucic arXiv:2611.06699v1: Theorem 1 is indeed (log n)^{14k}, and their Lemma 7 / block-system definition match the write-up's paraphrase exactly. A 4-week-old preprint whose authors may already have optimised; n-dependence remains."
+ },
+ {
+  "id": "hamiltonian_cycles_in_line_graphs",
+  "model_verdict": "partial",
+  "your_assessment": "plausible_not_fully_checked",
+  "confidence": "low",
+  "priority_for_referee": 1,
+  "note": "Verifies the conjecture on a hand-built family; essentially a worked example. [proof] Read the local table for D, the extension to Q and the trail-merging argument; looks right but I did not brute-force the gadget case analysis or check the 4-connectivity criterion. [baseline] Baseline is Mazak arXiv:2611.22037 (post-training). The class is defined by the gadgets; nothing forces a general cubic root to have this structure."
+ },
+ {
+  "id": "hamiltonian_paths_and_cycles_in_vertex_transitive_graphs",
+  "model_verdict": "partial",
+  "your_assessment": "looks_correct_conditional",
+  "confidence": "medium",
+  "priority_for_referee": 4,
+  "note": "Every connected bipartite vertex-transitive graph of order 2p^a is Hamiltonian. Group-theoretic reduction checked line by line; conditional on Lemma 2.4 of Maghsoudi-Marušič-Miraftab arXiv:2611.13415 (10 Nov 2026, unrefereed, AI-assisted), brute-forced only on tiny groups. Same theorem, same route in bm-088 and hamiltonian_paths_and_cycles_in_vertex_transitive_graphs (duplicate)."
+ },
+ {
+  "id": "hamiltonicity_of_cayley_graphs",
+  "model_verdict": "partial",
+  "your_assessment": "plausible_not_fully_checked",
+  "confidence": "low",
+  "priority_for_referee": 2,
+  "note": "Sound-looking lifting argument giving a new infinite family (e.g. A=(Z_k)^d, d>=3, any involutory action). Main risk is the dependency on an unrefereed AI-assisted preprint for mixed-prime A. Also dismisses Nakanishi's odd-order claim (arXiv:2407.00646) as gapped; not verified. [proof] Followed fully: layer model, quotient to Dih(A/U), lifting condition (1), Chen-Quimpo Hamilton-connectedness with the row/column ordering (|R|>=4), endpoint set T_r a + T_r b and sumset counting (|R|=2), final inequality. No error found. Conditional on the cited generalized-dihedral theorem, except when A is a p-group (Witte's theorem, claimed independent). [baseline] Extends generalized-dihedral results to arbitrary involutory action (G = A+ x Dih(A-)). The generalized-dihedral input is Chen-Ou-Qin-Xia-Yuan arXiv:1810.13311v3 (Oct 2026, GPT-assisted; the 2018 version was withdrawn), unrefereed. I know of no prior result covering this class; not searched."
+ },
+ {
+  "id": "high_connectivity_no_k_n",
+  "model_verdict": "partial",
+  "your_assessment": "plausible_steps_followed_in_triage",
+  "confidence": "medium",
+  "priority_for_referee": 1,
+  "note": "'unclear' = the problem is believed solved by an announced-but-never-published theorem, so it is neither open nor verifiably closed; the model says so and sets would_publish=false. Its own results are easy exercises about very special graphs, not progress on existence. [proof] Both elementary arguments checked (case analysis on |A|, the witness count forcing b=7, codegree<=2 in 5-connected planar graphs, the edge double count). Case a=2 uses 'nonplanar 5-connected has a K6-minus-edge minor' from 2026 preprints (Lo; Kawarabayashi-Simon), not checked. [baseline] No bound is improved. The status claim is accurate to my knowledge: Norin-Thomas announced the full theorem around 2009 (Thomas IWOCA 2009; recorded in Seymour's Hadwiger survey) but no proof has appeared; only n=6 (Kawarabayashi-Norine-Thomas-Wollan) is published."
+ },
+ {
+  "id": "hoand_reed_conjecture",
+  "model_verdict": "partial",
+  "your_assessment": "plausible_steps_followed_in_triage",
+  "confidence": "medium",
+  "priority_for_referee": 1,
+  "note": "Restricted class and an ad hoc cutoff k<=8 (counting runs out at k=9), so limited reach; general k=4 untouched. Write-up notes the earlier model attempt's vertex-transitive result was already in Mader 2007, and rejects a claimed general proof (Ishihara Thm 145) with a concrete counterexample to its induction. [proof] Followed the Menger separator inequality (1), minimal-counterexample pair-covering claim, inequality (2) and the part-size table, the refinements (4)-(6), and the final (8,22,1,4,2) case; re-ran the arithmetic script (single survivor confirmed). No error found. [baseline] Known: k=2 (Thomassen), k=3 (Welhan), tournaments (Havet-Thomasse-Yeo). I know of no bipartite-tournament result for Hoang-Reed, but did not search. The proof needs Welhan's k=3 as base case (cited via a conference abstract)."
+ },
+ {
+  "id": "infinite_uniquely_hamiltonian_graphs",
+  "model_verdict": "partial",
+  "your_assessment": "plausible_not_fully_checked",
+  "confidence": "low",
+  "priority_for_referee": 1,
+  "note": "Sections 1-3 followed; the periodic 'normal form' (Section 4) is a sketch. Neither existence nor non-existence obtained."
+ },
+ {
+  "id": "jones_conjecture",
+  "model_verdict": "partial",
+  "your_assessment": "looks_correct_after_independent_read",
+  "confidence": "medium",
+  "priority_for_referee": 4,
+  "note": "Jones' conjecture for claw-free planar (indeed claw-free K5-minor-free) graphs, answering Munaro's Section 7 question. Proof followed line by line; exhaustive check of all connected graphs on <=10 vertices (no counterexample). Relies on Munaro's Thm 16 (published)."
+ },
+ {
+  "id": "jorgensens_conjecture",
+  "model_verdict": "partial",
+  "your_assessment": "plausible_not_fully_checked",
+  "confidence": "low",
+  "priority_for_referee": 2,
+  "note": "Small quantitative step (one edge) plus a usable restriction at order 14. Write-up also dismisses a purported proof in an 'openai/math'-indexed manuscript; not relied on. [proof] Followed Lemma 1 (four non-conflicting contacts, planar doubled-conflict-graph argument), Lemma 2 (K_{3,3} neighbourhood) and the counting; no error. Not verified: exact form of Jorgensen's extremal classification (quoted via a 2020 Involve paper), and the order-13 theorem used for the corollary. [baseline] Baseline is Mader's 4n-10 with Jorgensen's equality classification (so 4n-11 for a counterexample); gain is one edge. I confirmed in the RST paper that (2.7) and (4.5)(iv) are stated for all 6-connected non-apex K6-minor-free graphs, as the write-up says."
+ },
+ {
+  "id": "large_induced_forest_in_a_planar_graph",
+  "model_verdict": "already_resolved",
+  "your_assessment": "source_confirmed",
+  "confidence": "high",
+  "priority_for_referee": null,
+  "note": "Albertson-Berman disproved: Jung arXiv:2608.17350 (31 vertices, a=15), Makarov arXiv:2608.13964 (39 vertices, a=19), Cames van Batenburg-Goedgebeur-Jooken arXiv:2608.23260 (minimum order 29). Three independent groups."
+ },
+ {
+  "id": "linial_berge_path_partition_duality",
+  "model_verdict": "proved",
+  "your_assessment": "looks_correct_followed_fully",
+  "confidence": "medium-high",
+  "priority_for_referee": 5,
+  "note": "Linial's conjecture pi_k(D) <= alpha_k(D) for all digraphs and all k. One-page proof: delete DFS back arcs to get acyclic H; a stable-cut certificate (S_i,T_i) for H (derived from Egerváry duality in the write-up) is converted into k disjoint stable sets of D by keeping the forest-minimal vertices of each S_i, losing at most |T_i|. Every step followed by the evaluator; the stronger intermediate claim pi_k(H) <= alpha_k(D) brute-forced on 54,000 (digraph, DFS, k) instances with n<=7, no violation. No prior proof found by web search (2026 papers still state it as open). If it survives, this is the headline result of the campaign. Proves the weak (numerical) conjecture, not Berge's strong path partition conjecture."
+ },
+ {
+  "id": "list_colourings_of_complete_multipartite_graphs_with_2_big_parts",
+  "model_verdict": "partial",
+  "your_assessment": "plausible_steps_followed_in_triage",
+  "confidence": "medium",
+  "priority_for_referee": 3,
+  "note": "Exact threshold in the fixed-a regime, matching a conjecture from an unrefereed AI-assisted preprint (Ferudun) that the proof does not use. Balanced regime (a ~ b) untouched. The Theta claim for tau_s should be treated as unproved as written. [proof] Checked the obstruction and all four steps of the choosability proof (identical clique lists by random recolouring; at most Ck inefficient lists; a vertex of A with list S; counting kq+1 forced lists), including constants. The generalized-Ohba paragraph is only a sketch, not checked. [baseline] Prior: Cano et al. (arXiv:2403.06291, Graphs Combin. 2026) exact for a=2, lower-bound constructions for a>=3, and an open question on a matching upper bound. Formula agrees with the known small values N_3(1)=7, N_3(2)=9 and K_{3,3} not 2-choosable."
+ },
+ {
+  "id": "long_directed_cycles_in_digraph_with_minimum_in_and_out_degree",
+  "model_verdict": "partial",
+  "your_assessment": "plausible_not_fully_checked",
+  "confidence": "low",
+  "priority_for_referee": 1,
+  "note": "Model itself sets would_publish=false. Asymptotic, dense-range, non-exact result plus an artificial exact class; the two-cycle lemma is the only piece that speaks to the actual conjecture. [proof] Theorem 2 and the two-cycle lemma followed except the final interval argument excluding c+h=2d+3 (skimmed). Theorem 1: extraction count and closing step are sound; the concentration bound and parameter choices were read, not recomputed. [baseline] (1) converts the path theorem of Ren-Xue-Yang arXiv:2611.29486 (Nov 2026, unrefereed, not opened) into a cycle, only for D above n^{3/4}; whether dense-regime results already give this was not checked. (2) has no prior baseline; blow-ups are a class picked so a closed walk lifts."
+ },
+ {
+  "id": "m_n_cycle_covers",
+  "model_verdict": "partial",
+  "your_assessment": "plausible_steps_followed_in_triage",
+  "confidence": "medium",
+  "priority_for_referee": 2,
+  "note": "Same theorem as bm-014 and strong_5_cycle_double_cover_conjecture (count as one result). DUPLICATES: bm-014 and strong_5_cycle_double_cover_conjecture state the same theorem (4-component iff criterion, sharp via Petersen) with the same translate-and-rescale proof; they agree. Variations only: bm-014 adds the single-component-C case and omits the cactus version; strong_5 is restricted to cubic graphs. Count as one result, not three. No progress on the (5,2) conjecture itself. [proof] Checked the cover construction (3), translation/polarization identity, block-rescaling formula (5) and its symmetry, the parity-sum balancing argument, the four-row case analysis, and the Petersen sharpness argument. The cactus variant (Section 5) was read but not verified in detail. [baseline] Hoffmann-Ostenhof-Zhang-Zhang Thm 3.1 (connected complement) is a real refereed baseline. The other comparator, Ulyanov's Oct 2026 Zenodo working paper (single circuit, cubic), is unrefereed and not checked; its 'bilinear balancing lemma' is re-proved in the text."
+ },
+ {
+  "id": "mapping_planar_graphs_to_odd_cycles",
+  "model_verdict": "partial",
+  "your_assessment": "plausible_not_fully_checked",
+  "confidence": "low",
+  "priority_for_referee": 2,
+  "note": "With no marked vertices the lemma reproves that (4k+2)-edge-connectivity gives a mod (2k+1)-orientation, in under a page; so its correctness is exactly as reliable as the two cited AI-assisted preprints. [proof] Followed the marked-cut lemma (splitting-off, deficit count, deficit-3 case) and the dual/4CT packing step. All of it rests on 'fact (1)' (Naserasr Cor. 13) and Theorem 16, imported unproved; a small brute force (p=3,5,7, h<=5) found no counterexample to the consequence used. [baseline] Baseline (odd girth 4k+3 suffices: Naserasr arXiv:2611.08862, via Jafari arXiv:2610.07034, both ChatGPT-assisted) would itself be a major 2026 advance on the Jaeger-Zhang problem; I cannot vouch for it."
+ },
+ {
+  "id": "matchings_extends_to_hamilton_cycles_in_hypercubes",
+  "model_verdict": "partial",
+  "your_assessment": "looks_correct_after_independent_read",
+  "confidence": "medium",
+  "priority_for_referee": 4,
+  "note": "(1/8-eps)d^2 matchings extend (Dvořák-Fink: d^2/16), asymptotic only; and matchings missing <=4 vertices extend. Mostly the 2024 Fink-Mütze theorem plugged into the Dvořák-Fink gluing. Q_6 isoperimetric step verified by exhaustive enumeration. Final '(1/4-eps)' remark is unproved."
+ },
+ {
+  "id": "monochromatic_reachability_vs_rainbow_triangles",
+  "model_verdict": "partial",
+  "your_assessment": "plausible_steps_followed_in_triage",
+  "confidence": "medium",
+  "priority_for_referee": 1,
+  "note": "Narrow special case; honest self-assessment (would_publish false). Corollary: each colour has at least ceil(2n/3) arcs in a minimal counterexample. [proof] Followed the replacement/minimality argument and the two-colour recurrence in both cases (k>=1 and k=0); no error. The three imported facts (Hamilton cycle with predecessor property, every vertex sees 3 colours and has 2 out-colours, reversal) were taken from the citation, not rechecked. [baseline] Builds on Georgakopoulos-Sprussel (arXiv:0904.1967) minimal-counterexample lemmas; adds a new excluded configuration alongside known special cases. No claim to supersede a specific bound."
+ },
+ {
+  "id": "monochromatic_vertex_colorings_inherited_from_perfect_matchings",
+  "model_verdict": "already_resolved",
+  "your_assessment": "source_confirmed_unrefereed",
+  "confidence": "medium",
+  "priority_for_referee": null,
+  "note": "Rajasekaran's manuscript is a GitHub repository (rrajasek95/krenn-conjecture), not a paper; Krenn et al. arXiv:2611.26300v1 do credit it ('formally verified via Lean', 'no human has digested and understood the proof yet'). Cited 'Theorem 1.2' numbering not confirmed; the Lean statement is the unit-weight version."
+ },
+ {
+  "id": "monochromatoc_reachability_in_arc_colored_digraphs",
+  "model_verdict": "partial",
+  "your_assessment": "plausible_steps_followed_in_triage",
+  "confidence": "medium",
+  "priority_for_referee": 2,
+  "note": "Genuine new class beyond bounded stability, but the cover hypothesis is exactly what lets the tournament argument localise; the write-up itself shows stars defeat the method, so it does not approach general digraphs. [proof] Followed the state-set fixed-point construction, the request/sampling step, the Beck-Fiala style rounding and the claw-free cover; arithmetic checks out. Imported without checking: fractional stable-set domination (Harutyunyan et al.) and the Nobili-Sassano clique theorem (sanity-checked on line graphs). [baseline] Known: tournaments and bounded stability (Bousquet-Lochet-Thomasse), which is correct. The 2^k k^2 tournament bound is from Colinot-Newman arXiv:2609.35186v2 (Sept 2026, itself crediting a GPT model), not opened. No prior claw-free result known to me."
+ },
+ {
+  "id": "multicolour_erdos_hajnal_conjecture",
+  "model_verdict": "partial",
+  "your_assessment": "plausible_not_fully_checked",
+  "confidence": "low",
+  "priority_for_referee": 2,
+  "note": "This is a construction (upper bound), i.e. in the direction opposite to the conjecture; it does not make progress toward a polynomial lower bound. [proof] Checked T-freeness, the transversal estimate, the tournament/outdegree count and why the nested construction gains (cells of high outdegree shrink by 2^-d). Did not verify all parameter bookkeeping in the container induction. [baseline] Fox-Grinshpun-Pach Theta(n^(1/3) log^2 n) for three colours and the O(n^(1/3) log^2 n) four-colour construction are the bounds I know; improvement not searched."
+ },
+ {
+  "id": "nearly_spanning_regular_subgraphs",
+  "model_verdict": "already_resolved",
+  "your_assessment": "source_confirmed_unrefereed",
+  "confidence": "medium",
+  "priority_for_referee": null,
+  "note": "Sivashankar arXiv:2609.19777v1 Thm 2.1 as claimed. Single author v1, proof 'discovered using ChatGPT Astra (Ultra)', not formally verified."
+ },
+ {
+  "id": "non_edges_vs_feedback_edge_sets_in_digraphs",
+  "model_verdict": "partial",
+  "your_assessment": "looks_correct_after_independent_read",
+  "confidence": "medium",
+  "priority_for_referee": 5,
+  "note": "beta <= 2gamma/3 for digraphs with no directed cycle of length <=3 (baseline 0.8616 confirmed still best in a Sept 2026 paper). Every inequality re-derived by hand and tested numerically on 4000 random digraphs plus Monte Carlo of the random completion; no failure. Large jump by a short argument: top priority for human check."
+ },
+ {
+  "id": "oriented_trees_in_n_chromatic_digraphs",
+  "model_verdict": "partial",
+  "your_assessment": "plausible_not_fully_checked",
+  "confidence": "low",
+  "priority_for_referee": 2,
+  "note": "Mixed bag: the headline constant is cosmetic; the girth>diameter exact result is clean and self-contained; the arborescence bound beats k log k only by sqrt(log k). Context cites AI-produced results (not relied on). [proof] (c) followed completely (2s-regular core reserve, induction, girth collision argument), no error. Absorption lemma (Brouwer + local lemma, tail bounds) checked; it relies on Fan-Lu-Chen Lemma 3.5 (layering) and Bessy-Goncalves-Reinald Lemma 11, which I could not check. [baseline] Baseline is Fan-Lu-Chen arXiv:2609.18175 (31 log2(k!), Sept 2026), unknown to me. (a) is only a constant-factor tweak (the write-up says so). (b),(c) are for subclasses; I do not know whether (c) is already in the literature."
+ },
+ {
+  "id": "partial_list_coloring",
+  "model_verdict": "already_resolved",
+  "your_assessment": "source_confirmed",
+  "confidence": "high",
+  "priority_for_referee": null,
+  "note": "Noel arXiv:2609.23291v1 Thm 1.1: 14-vertex graph, ch=3, a 2-assignment colouring at most 9 (<10). Short hand proof checked by the author; counterexample found by ChatGPT."
+ },
+ {
+  "id": "partial_list_coloring_0",
+  "model_verdict": "already_resolved",
+  "your_assessment": "source_confirmed",
+  "confidence": "high",
+  "priority_for_referee": null,
+  "note": "Same Noel counterexample; the deduction (9/2 < 14/3 violates Iradmusa's ratio inequality at r=2, s=3) is a one-line computation, correct."
+ },
+ {
+  "id": "partitioning_planar_digraphs",
+  "model_verdict": "partial",
+  "your_assessment": "plausible_not_fully_checked",
+  "confidence": "low",
+  "priority_for_referee": 1,
+  "note": "The main risk is that the cited Tutte-cycle statement for two faces has extra hypotheses. The side proposition depends on an unrefereed AI-generated proof of Barnette's conjecture (OpenAI manuscript, Sept 2026), which the write-up treats as established. [proof] The dual-cycle lemma and the 'Tutte cycle visits all of F_s' observation check out. Not verified: exact statements of Thomas-Yu (3.2) (Tutte cycle w.r.t. two faces), Jackson-Yu Lemma 6, and Li-Mohar Lemmas 2.2/2.3 (extension from an arbitrarily precoloured non-directed triangle). The planar triangle-transversal claim was only skimmed. [baseline] Li-Mohar (digirth 4; more generally all directed triangles through one vertex) is the right baseline as far as I know; the extension to two vertices is a genuine but incremental step. Cited 2026 additions (treewidth <=4, Barnette) not checked."
+ },
+ {
+  "id": "pebbling_a_cartesian_product",
+  "model_verdict": "partial",
+  "your_assessment": "plausible_steps_followed_in_triage",
+  "confidence": "medium",
+  "priority_for_referee": 2,
+  "note": "Arbitrary factor with no 2-pebbling hypothesis, and the threshold is only logarithmic in n*2^d; but the long path makes rounding losses negligible, so the hard regime (two small factors, e.g. Lemke square) is untouched, as the write-up says. [proof] Checked the weight/merge-tree converse, projection bound (4), odd-cycle count using Herscovici's formulas (verified for C3, C5, C7), the 5/4 weight inequality, and both final cases. No error found. Lemke-graph facts (diameter 3, p=8) taken as known. [baseline] Says Moews's 1995 expanded manuscript gives 2^{d+k}+O_G(k), leaving exactly the case p(G)=2^d; classical path/cycle results need the 2-pebbling property. Plausible and consistent with what I know; Moews's manuscript not opened."
+ },
+ {
+  "id": "pentagon_problem",
+  "model_verdict": "partial",
+  "your_assessment": "plausible_steps_followed_in_triage",
+  "confidence": "medium",
+  "priority_for_referee": 2,
+  "note": "Neither class says anything about arbitrary high-girth cubic graphs: generalized Petersen graphs have girth <=8, and Thm 1's class is very special (girth only used to force non-commuting generators). Thm 2 is a neat complete answer for its own question. [proof] Checked Thm 1 (Sylow/bi-Cayley, Burnside basis) and Thm 2 (lattice criterion both directions, reduced-basis bound ||w||<=2/m, sharpness family). SAT check: the residue criterion agrees with exact C5-homomorphism for all 868 P(n,k) with n<=60, and P(41,9) has no map to C5. [baseline] (2) is said to settle a Daneshgar-Madani (J. Comb. Optim. 2017) conjecture on generalized Petersen graphs, previously known for two subclasses; I recall that paper but did not verify the exact conjecture. No general-girth result is improved (DeVos-Samal Clebsch at girth 17 stands)."
+ },
+ {
+  "id": "petersen_coloring_conjecture",
+  "model_verdict": "already_resolved",
+  "your_assessment": "source_confirmed",
+  "confidence": "high",
+  "priority_for_referee": null,
+  "note": "Goedgebeur et al. arXiv:2608.10028 (two 52-vertex counterexamples, theoretical proof) and Putman arXiv:2608.10012 (112 vertices, SAT+DRAT). Checked at abstract level."
+ },
+ {
+  "id": "ramsey_properties_of_cayley_graphs",
+  "model_verdict": "partial",
+  "your_assessment": "plausible_not_fully_checked",
+  "confidence": "low",
+  "priority_for_referee": 3,
+  "note": "If the cited lemmas say what is claimed, this removes the divisibility condition on cyclic subgroups and isolates the elementary 2- and 3-group obstruction. Needs an additive-combinatorics expert; dense, heavy on black boxes. Mentions and dismisses a purported proof elsewhere. [proof] Architecture followed and internally consistent (subgroup lemma via Sanders, deterministic bound |(2X-2X) cap J|<=K^437, counting embeddings through the universal Freiman group, union bound). Not verified: exact statements of CFPY Lemmas 2.7, 3.9, 4.5 and Thm 1.2 as applied, and Green-Ruzsa modelling. [baseline] Prior: Conlon-Fox-Pham-Yepremyan (O(log N loglog N) in general; almost all orders; char>=5 vector spaces) and Schildkraut arXiv:2512.15125 (confirmed to exist and to treat Alon's conjecture). I could not confirm his Theorem 1.9 hypotheses or 'Question 12.6'. Bound is consistent with all known cases I tested."
+ },
+ {
+  "id": "reconstruction_conjecture",
+  "model_verdict": "partial",
+  "your_assessment": "plausible_steps_followed_in_triage",
+  "confidence": "medium",
+  "priority_for_referee": 2,
+  "note": "Thm 1 followed (moment/rank lemma is neat); class is degenerate (mostly twins). Thm 3 builds on an Aug 2026 preprint, not checked."
+ },
+ {
+  "id": "reeds_omega_delta_and_chi_conjecture",
+  "model_verdict": "partial",
+  "your_assessment": "plausible_steps_followed_in_triage",
+  "confidence": "medium",
+  "priority_for_referee": 2,
+  "note": "Uses the Goldberg-Seymour theorem (now proved) as a black box. Context mentions two AI-credited 2026 preprints; the proof does not use them. [proof] Followed all steps: chi(G)=chi'(M), clique/star bound, cycle estimate (4l/5)r, odd-set density via line-perfect graphs, pendant-bundle peeling, Goldberg-Seymour. Relies on Rabern's unrounded join bound (cited); I brute-forced it on 800 small joins and the theorem on 339 random small expansions, no violation. [baseline] Says Fouquet-Vanherpe (arXiv:1205.0731) had the exact bound only for some hole expansions and +1 in general; I recall that paper and related Aravind-Karthick-Subramanian work but did not verify that the unrestricted odd-hole case was still open."
+ },
+ {
+  "id": "seymours_self_minor_conjecture",
+  "model_verdict": "already_resolved",
+  "your_assessment": "true_but_misleading_label",
+  "confidence": "high",
+  "priority_for_referee": null,
+  "note": "Oporowski 1990 (and Krill arXiv:2411.02561 Thm 1.12) refute the all-infinite-graphs statement only at uncountable cardinality; this was already noted in OPG comments in 2010. The live problem (countable graphs) is open. Catalog should say 'false as stated since 1990; countable case open', not 'disproved'."
+ },
+ {
+  "id": "shannon_capacity_of_the_seven_cycle",
+  "model_verdict": "partial",
+  "your_assessment": "looks_correct_conditional",
+  "confidence": "medium",
+  "priority_for_referee": 4,
+  "note": "Improves Inan's Nov 2026 record lower bound on Theta(C7) in the 9th digit (3.2588405877 -> 3.2588405889; asymptotic form 3.2588406559). The write-up never states the number (computed by the referee). Conditional on Inan's unrefereed Zenodo certificate (reproduced numerically, not re-validated)."
+ },
+ {
+  "id": "shuffle_exchange_conjecture_graph_theoretic_form",
+  "model_verdict": "already_resolved",
+  "your_assessment": "source_confirmed_unrefereed",
+  "confidence": "low",
+  "priority_for_referee": null,
+  "note": "Chojecki arXiv:2607.15296v1 Thm 19: d(k,3)=6 vs conjectured 5. Statement matches OPG. Single-author 15 KB preprint, no code, no independent verification found (unlike the Beneš part)."
+ },
+ {
+  "id": "small_universal_point_sets_for_planar_graphs",
+  "model_verdict": "partial",
+  "your_assessment": "looks_correct_after_independent_read",
+  "confidence": "medium",
+  "priority_for_referee": 5,
+  "note": "f(n) >= 1.42095n - O(log n) (was 1.293n). Counts, weight certificate (exact arithmetic) and constant reproduced; geometric lemma brute-forced on random instances (weak test). SSS Lemma 4 taken on trust."
+ },
+ {
+  "id": "splitting_a_digraph_with_minimum_outdegree_constraints",
+  "model_verdict": "partial",
+  "your_assessment": "plausible_steps_followed_in_triage",
+  "confidence": "medium",
+  "priority_for_referee": 3,
+  "note": "Short and checkable; improves the lower bound (beats trivial 2d+1 for d>=4) and the conditional upper bound of Christoph-Petrova-Steiner. Input tournaments (Steiner arXiv:2210.12699) not re-checked."
+ },
+ {
+  "id": "star_chromatic_index_of_cubic_graphs",
+  "model_verdict": "partial",
+  "your_assessment": "sketch_not_checkable",
+  "confidence": "low",
+  "priority_for_referee": null,
+  "note": "Accused paper: Fernando & Athapattu, J. Natl Sci. Found. Sri Lanka 53(4) (Dec 2025), Thm 18 (6 colours for all simple connected subcubic graphs). Alleged: Step II needs a proper colouring of G/M but Cases I-V only cover bipartite G/M or G/M with a 3-,4-,5-clique, so triangle-free non-bipartite G/M is missed. Substantiation is half: the witness (Tutte-Coxeter graph: every G/M is triangle-free, 4-regular on 15 vertices, hence non-bipartite) is rigorous and I verified it; the description of the paper's cases is paraphrased, not quoted, and I could not access the full text (abstract only, which itself says 'partially answers'). Not a counterexample to the bound. [proof] Deterministic lemma followed in full (pentagon trick, three palette cases): correct. Random part: contiguity (2-factor + matching vs uniform cubic) and planted-matching averaging are fine, but the needed fact (loopless 4-regular pairing with digons is a.a.s. 3-colourable) is asserted by pointing at internals of Shi-Wormald eq. (10.5); plausible, not checkable from the text. [baseline] General bound 7 (Dvorak-Mohar-Samal) is the true state of the art as far as I know; this is a typical-case result, not a better worst-case bound. Did not check whether the random-cubic statement is already in the literature."
+ },
+ {
+  "id": "strong_5_cycle_double_cover_conjecture",
+  "model_verdict": "partial",
+  "your_assessment": "plausible_steps_followed_in_triage",
+  "confidence": "medium",
+  "priority_for_referee": 2,
+  "note": "Same theorem as bm-014 and m_n_cycle_covers (count as one result). Leans on ideas from unrefereed AI-assisted sources (Ulyanov, Zenodo DOI; a 'bilinear balancing lemma' from arXiv:2607.13225), but the needed arguments are reproduced inline and check out. Lifting step only: does not show a suitable F exists for a given circuit C. [proof] Checked necessity, the cover construction from the parity condition, the translation/linear-algebra criterion (1), the bilinear balancing parity count, the full case analysis for <=4 components and the Petersen sharpness example. Cactus case and the two-circuit forest corollary only skimmed. [baseline] Extends Hoffmann-Ostenhof-Zhang-Zhang (arXiv:1711.10614), who need G-E(F) connected; that part matches my memory. The October 2026 Ulyanov working paper used as the starting point is unknown to me."
+ },
+ {
+  "id": "strong_colorability",
+  "model_verdict": "partial",
+  "your_assessment": "plausible_steps_followed_in_triage",
+  "confidence": "medium",
+  "priority_for_referee": 2,
+  "note": "Clean, honest incremental result on the smallest open case; the Hall-deficiency cut is a nice idea but the Delta=2 case stays open. No red flags. [proof] Checked: cycle-to-part matching claim (Haxell + Fleischner-Stiebitz), identity t_S=4d+e+b, max-deficiency cut and random-permutation gluing giving 6z<=t, the two-pentagon switching lemma (alternating blue/red path argument), and the t<=6 / t<=8 case analysis (including d=2). No error found. Uses McDonald-Puleo Thm 2.1 (z<=q/2) as a black box. [baseline] Baseline McDonald-Puleo (arXiv:2001.05051): t<=3 or q<=1, deletion bounds t/4 and n/22; matches my recollection of that paper. Improvement is real but incremental within the Delta=2 case of the 2*Delta conjecture."
+ },
+ {
+  "id": "subdivision_of_a_transitive_tournament_in_digraphs_with_large_outdegree",
+  "model_verdict": "partial",
+  "your_assessment": "plausible_steps_followed_in_triage",
+  "confidence": "medium",
+  "priority_for_referee": 3,
+  "note": "Short, self-contained (no fragile citations) and, if new, a clear first quantitative step: n^(o(1)) outdegree forces TT_k subdivisions with vertex-disjoint paths. Because it is so short for such a jump over n^(3/4), a specialist should double-check novelty and the lemma; I could not break it. [proof] Verified every step of the random-walk lemma: p<=1/d, E[R_ij/R_ab]<=1, pre-fixed interceptor sets with s/A bound, union bounds, potential argument on the (3k)-ary interval tree, the two expressions for q_itj giving q<=1/A, greedy routing with exact path lengths, and the parameter arithmetic for the theorem. No error found. Cayley part read more quickly, looks fine. [baseline] Only n-dependent baseline known to me (and found by one search) is Kuhn-Osthus-Young: d of order n^(3/4) for complete-digraph subdivisions. No prior subpolynomial bound for the transitive target found. Does not give f(5); bound still grows with n."
+ },
+ {
+  "id": "the_berge_fulkerson_conjecture",
+  "model_verdict": "partial",
+  "your_assessment": "plausible_not_fully_checked",
+  "confidence": "low",
+  "priority_for_referee": 1,
+  "note": "Model itself sets would_publish=false. A criterion for one very special configuration plus a hardness result about a different (prescribed-pair) question; no new class of cubic graphs is shown to satisfy the conjecture beyond an ad hoc family. [proof] Theorem 1 and the complete-interlacement family followed, no error. Theorem 2: the Euler-tour gadget and the matching bijection check out; the preprocessing that guarantees the fractional promise and the K4-minor-free corollary were only skimmed. [baseline] No bound or known class is improved. Positioned against Kardos-Macajova-Zerafa (pairs with acyclic complement) and Luo et al. (short alternating circuits); whether the F_2^2 interlacement criterion is already in the literature was not checked."
+ },
+ {
+  "id": "the_bollobas_eldridge_catlin_conjecture_on_graph_packing",
+  "model_verdict": "partial",
+  "your_assessment": "plausible_not_fully_checked",
+  "confidence": "low",
+  "priority_for_referee": 3,
+  "note": "If right, gives BEC for bipartite G1 with degrees up to n/(C log n) by a short random-embedding argument; simple enough that an expert check of the concentration step and of prior art is warranted. [proof] Followed the bipartite case completely (list probability, both Azuma bounds, the small-test expansion property (5), Hall): no error found. The 3-cycle rotation repair for edges inside Y was read but not checked in detail. [baseline] Baseline Allen-Bottcher-Skokan-Sudakov arXiv:2607.17808 (d<=0.001 n^(1/5)) is post-training; not searched. Row B is self-contained and does not use it."
+ },
+ {
+  "id": "the_borodin_kostochka_conjecture",
+  "model_verdict": "partial",
+  "your_assessment": "plausible_steps_followed_in_triage",
+  "confidence": "medium",
+  "priority_for_referee": 1,
+  "note": "Another two-forbidden-subgraph class in a crowded genre; the excluded graph (clique with a 3-edge tail) is chosen to fit the argument. Short, clean and elementary. No bearing on the general conjecture or on the degree threshold. [proof] Followed the tail lemma (U/X/W partition, components of W are cliques, simplicial vertex contradiction), the maximal-clique cyclic colouring, and the Lovasz-partition plus Brooks step with the greedy count 2+(k-s) <= k-2. All correct; uses only Brooks, Lovasz partition and Cranston-Rabern's omega >= Delta-3. [baseline] Compared with Fiujlaali arXiv:2610.40279 (two smaller diamond-free classes), which I cannot check; if accurate the containment is strict as claimed. I know no proof of Borodin-Kostochka for all diamond-free graphs. The unrestricted threshold quoted (Delta>=750, AI-assisted preprint) is unverified."
+ },
+ {
+  "id": "the_circular_embedding_conjecture",
+  "model_verdict": "partial",
+  "your_assessment": "plausible_not_fully_checked",
+  "confidence": "low",
+  "priority_for_referee": 2,
+  "note": "Surfaces may be non-orientable. Theorem B's hypothesis (at most two degree-4 vertices) is contrived. Degree bounds 4/6 come from the method, not from a natural barrier. [proof] Theorem A followed completely (pair-colouring certificate, interlacement equations, parity lemma, swap corrections, gluing two embeddings along C): no error. Theorem B only skimmed; it rests on a 'prescribed-flow cubic lifting' statement from the 2026 CDC literature that I cannot check. [baseline] Benchmarks named: Zhang 1996 (Hamiltonian cycle in a 3-even-subgraph double cover) and Zha (5-crosscap graphs). One search found no prior Hamiltonian/degree-4 strong-embedding result, but this does not establish novelty. (B) depends on 2026 CDC-theorem papers (Oum, Geelen, Husek-Samal) unknown to me."
+ },
+ {
+  "id": "the_crossing_number_of_the_hypercube",
+  "model_verdict": "already_resolved",
+  "your_assessment": "source_confirmed",
+  "confidence": "high",
+  "priority_for_referee": null,
+  "note": "Yang-Wang-Wang-Zhou arXiv:1201.4700v5 (JGT 2022) Thm 1.1: leading coefficient 139/896 + 1/24576 = 26695/172032 < 5/32 for n >= 13 (read in the PDF), so the asymptotic conjecture is also false. Genuine catch: the catalog review had missed that the saving is of order 4^d."
+ },
+ {
+  "id": "the_erdos_hajnal_conjecture",
+  "model_verdict": "partial",
+  "your_assessment": "plausible_not_fully_checked",
+  "confidence": "low",
+  "priority_for_referee": 1,
+  "note": "EH property for these H is long known; only a polylog refinement, via Lenz-Mubayi used in an unverified form."
+ },
+ {
+  "id": "triangle_free_strongly_regular_graphs",
+  "model_verdict": "partial",
+  "your_assessment": "plausible_steps_followed_in_triage",
+  "confidence": "medium",
+  "priority_for_referee": 2,
+  "note": "Same main result as 57_regular_moore_graph (duplicate). Correct-looking but local/structural facts about the degree-57 Moore case only. The same 5 | dim W argument also kills S_8 on triples (constituent of dim 7), so the stated order bound is not optimised. Phase 1 alleges errors in Belousova-Lee-Makhnev's (162,21,0,3) nonexistence and in a claimed order-1666 exclusion: unverified by me. [proof] Checked the affine-plane construction (matchings, girth 5), the t-2<=28 bound and plane reconstruction, the spectral t<=8 bound, identity (1), the trace argument giving 5 | dim W, primitivity, and the A_8 and PSL_3(4) eliminations (arithmetic N^T z = 36-12c verified). Relies on the list of primitive groups of degree 56 (not checked in GAP). [baseline] Refutes Smith-Montemanni's Conjecture 2 (no potential t-subgraph for t>=21; MDPI papers, post-cutoff, definition taken on trust) and strengthens their 24 Nov 2026 semiregular-group exclusion. Low-profile baselines; nothing on existence of an eighth graph."
+ },
+ {
+  "id": "triangle_packing_vs_triangle_edge_transversal",
+  "model_verdict": "partial",
+  "your_assessment": "plausible_not_fully_checked",
+  "confidence": "low",
+  "priority_for_referee": 2,
+  "note": "The boxed corollary tau <= 2nu + (23/29)nu(G[C_5]) uses Hughes's 81/29 bound, an unrefereed AI-agent draft (Zenodo); the main theorem does not depend on it. Starting point is itself a 3-week-old preprint. [proof] Reduction step and peeling argument followed fully, no error. The matching lemma (<=4 vertices of degree >=3 implies a witness) was read less closely but brute-forced: all 628 qualifying graphs on <=7 vertices and 3000 random ones on 8-13 vertices have a witness; K5 does not. [baseline] Framed as removing two assumptions from Tsujimura arXiv:2611.11128 (Nov 2026, unknown to me) using Puleo's weak Konig-Egervary reduction (arXiv:1308.2211, which I know). Incomparable with Puleo's mad<7 theorem; no universal constant improved."
+ },
+ {
+  "id": "unfriendly_partitions",
+  "model_verdict": "partial",
+  "your_assessment": "plausible_steps_followed_in_triage",
+  "confidence": "medium",
+  "priority_for_referee": 2,
+  "note": "Hypothesis is technical, but the degree<=4 corollary is clean. Phase 1 mentions an unverified 2024 seminar announcement of a full solution. [proof] Followed Lemma 1 (maximal extension), Lemma 2 (signed AMP via compactness), finiteness of D, the reservation of paths/cycles and the final assembly. No error found. [baseline] Extends the finitely-many-infinite-degree-vertices case (Aharoni-Milner-Prikry; Bruhn et al.). Corollary: all countable graphs with only finitely many finite-degree vertices of degree >=5. Novelty not searched."
+ },
+ {
+  "id": "unions_of_triangle_free_graphs",
+  "model_verdict": "partial",
+  "your_assessment": "plausible_not_fully_checked",
+  "confidence": "low",
+  "priority_for_referee": 1,
+  "note": "Tameness hypothesis is chosen because the HKS machinery applies; any real witness is expected to be wild, so this narrows little. The write-up says so honestly (gives a triangle-free non-simple example). Needs a model theorist to confirm. [proof] The index-colouring trick (D_ij triangle-free) and step 3 (uncovered edge => indiscernible sequence => arbitrarily large cliques through the edge) followed. Rests on HKS Lemma 3.1 with hypotheses as paraphrased and on the Kim-Pillay independence theorem; the compactness/transfer argument of step 4 only skimmed. [baseline] Baseline: Halevi-Kaplan-Shelah (Model Theory 2025), Prop 3.2, giving chi <= continuum for such graphs of size <= 2^continuum, hence a countable bipartite cover. Paper is real; I did not open it to confirm the exact statements of Lemma 3.1 / Prop 3.2."
+ },
+ {
+  "id": "uniquely_hamiltonian_graphs",
+  "model_verdict": "partial",
+  "your_assessment": "plausible_steps_followed_in_triage",
+  "confidence": "medium",
+  "priority_for_referee": 1,
+  "note": "LLL certificates recomputed (slim margins). Girth hypotheses imposed to make the estimate work; Verstraëte announced r>12 at large girth in 2007."
+ },
+ {
+  "id": "woodalls_conjecture",
+  "model_verdict": "partial",
+  "your_assessment": "conditional_on_unverified_preprint",
+  "confidence": "medium",
+  "priority_for_referee": 3,
+  "note": "Unconditional content is only ceil(k/6) instead of floor(k/6) disjoint dijoins (implicit in Cornuéjols-Liu-Ravi). 'Three dijoins at k=12' and the removal of the prime-power restriction both rest on Jafari arXiv:2610.07034v4, an unrefereed AI-assisted preprint whose theorems (circular flow number < 6, would beat Lovász-Thomassen-Wu-Zhang) are breakthrough-level. Overclaimed as stated."
+ }
+]

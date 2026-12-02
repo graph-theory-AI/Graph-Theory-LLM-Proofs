@@ -1,0 +1,23 @@
+{
+  "verdict": "partial",
+  "confidence": "high",
+  "one_line": "For every fixed \u03b5>0, the displayed digraph conjecture holds for all sufficiently large n with n\u2264(4\u2212\u03b5)k; the proof also gives the sharp minimum-semidegree threshold uniformly in k.",
+  "would_publish": true,
+  "caveats": "The result does not settle the conjecture at arbitrary order, in particular for fixed k and sparse digraphs. The bipartite-subgraph title and review concern a different problem.",
+  "status_check": "partially_advanced",
+  "status_sources": [
+    "J\u00f8rgen Bang-Jensen and Shuo Wei, Degree conditions for k-strong orientations of digraphs, arXiv:2609.36551",
+    "Hanzhi Bai, J\u00f8rgen Bang-Jensen and Jin Yan, Sharp connectivity thresholds for mixed rigidity packings and improved bounds for highly connected orientations of graphs, arXiv:2609.24463",
+    "G. Gutin, Y. Hao and Y. Zhou, An O(k log(n/k)) Bound on Spanning Bipartite Connectivity, arXiv:2609.23262",
+    "Micha Christoph, Zach Hunter and Benny Sudakov, Thinning and sprinkling: from robust sampling to almost Hamiltonicity, arXiv:2609.30165"
+  ],
+  "new_relative_to": "Bang-Jensen and Wei, arXiv:2609.36551, Theorem 1.2 and Proposition 3.2: their sharp semidegree theorem covers fixed k and, uniformly, k\u2264\u03b1n for \u03b1<0.094882\u2026. The proof below gives the sharp threshold for every feasible k simultaneously, and a separate connectivity-based result for orders up to (4\u2212\u03b5)k.",
+  "id": "bm-025",
+  "model": "gpt-6.2-astra",
+  "usd": 2.024621,
+  "eur": 2.097092,
+  "elapsed_s": 8646.0,
+  "status": "completed",
+  "response_id": "resp_0595954751908fc5006b0d3b5b96e087d288c2d208ecc9ab0f",
+  "when": "2026-11-30T11:25:17Z"
+}

@@ -1,0 +1,20 @@
+{
+  "verdict": "already_resolved",
+  "confidence": "high",
+  "one_line": "Yang, Wang, Wang, and Zhou proved that the limsup of cr(Q_d)/4^d is at most 26695/172032, strictly below 5/32.",
+  "would_publish": false,
+  "caveats": "Their upper bound rules out the proposed limit without determining the true asymptotic constant.",
+  "status_check": "disproved",
+  "status_sources": [
+    "Yuansheng Yang, Guoqing Wang, Haoli Wang, and Yan Zhou, Disproof of a conjecture by Erd\u0151s and Guy on the crossing number of hypercubes, Journal of Graph Theory 100 (2022), 389\u2013434, DOI: 10.1002/jgt.22787; arXiv:1201.4700v5, Theorem 1.1 and Section 4."
+  ],
+  "new_relative_to": "",
+  "id": "the_crossing_number_of_the_hypercube",
+  "model": "gpt-6.2-astra",
+  "usd": 0.40883,
+  "eur": 0.423464,
+  "elapsed_s": 786.3,
+  "status": "completed",
+  "response_id": "resp_02e58219c0911b07006b0daece436887d29ba2ffa1761e4ab7",
+  "when": "2026-11-30T17:26:56Z"
+}

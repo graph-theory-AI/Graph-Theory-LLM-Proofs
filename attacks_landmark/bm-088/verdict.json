@@ -1,0 +1,25 @@
+{
+  "verdict": "partial",
+  "confidence": "high",
+  "one_line": "Every connected bipartite vertex-transitive graph of order 2p^a, with p prime and a \u2265 1, has a Hamilton cycle.",
+  "would_publish": true,
+  "caveats": "The proof uses the cyclic-layer lemma of a November 2026 preprint. It does not settle the nonbipartite case of order 2p^a or the general conjecture.",
+  "status_check": "partially_advanced",
+  "status_sources": [
+    "Bowen Li and Abhishek Methuku, A nearly linear bound for the Lov\u00e1sz conjecture, arXiv:2609.38135v2",
+    "Jie Ma and Ziyuan Zhao, Linear circumference in vertex-transitive graphs, arXiv:2610.02053",
+    "Jiyong Chen, Jianyu Ou, Yan-Li Qin, Binzhou Xia and Kai Yuan, Hamilton cycles in generalized dihedral Cayley graphs and digraphs, arXiv:1810.13311v3",
+    "Hao Yu and Tianlei Zhou, On Hamilton cycles in quasiprimitive graphs of order 2pq, arXiv:2610.35976",
+    "Farzad Maghsoudi, Dragan Maru\u0161i\u010d and Bobby Miraftab, Hamilton cycles in vertex-transitive graphs of prime-power order, arXiv:2611.13415",
+    "Ning Su and Binzhou Xia, Almost all vertex-transitive graphs and digraphs are Cayley, arXiv:2611.23641"
+  ],
+  "new_relative_to": "Maghsoudi\u2013Maru\u0161i\u010d\u2013Miraftab prove Hamiltonicity for prime-power total order and give a lifting lemma for regular p-group layers. The argument below handles nonregular actions on up to p cyclically arranged blocks of prime-power size. In particular it extends the bipartite part of Maru\u0161i\u010d\u2019s order-2p\u00b2 theorem to arbitrary exponents.",
+  "id": "bm-088",
+  "model": "gpt-6.2-astra",
+  "usd": 2.219525,
+  "eur": 2.298972,
+  "elapsed_s": 9230.5,
+  "status": "completed",
+  "response_id": "resp_08e11dd71c22586b006b0d3b585e1087d2b4d0714769e62263",
+  "when": "2026-11-30T11:35:02Z"
+}

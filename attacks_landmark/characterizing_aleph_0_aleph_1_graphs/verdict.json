@@ -1,0 +1,24 @@
+{
+  "verdict": "partial",
+  "confidence": "high",
+  "one_line": "I prove in ZFC that, for a fixed ultrafilter U admitting U-indivisible graphs, the graphs minor-incomparable with any prescribed family of at most \u2135\u2081 such graphs contain an order copy of (P(\u03c9\u2081), \u2286).",
+  "would_publish": true,
+  "caveats": "This answers Bowler\u2013Geschke\u2013Pitz Question 3, not the classification of all (\u2135\u2080,\u2135\u2081)-graphs; the ZFC statement is conditional on the fixed-ultrafilter class being nonempty.",
+  "status_check": "open",
+  "status_sources": [
+    "Reinhard Diestel and Imre Leader, Normal spanning trees, Aronszajn trees and excluded minors, DOI:10.1112/S0024610700001708, \u00a7\u00a78\u20139",
+    "Nathan Bowler, Stefan Geschke and Max Pitz, Minimal obstructions for normal spanning trees, arXiv:1609.01042v2, DOI:10.4064/fm337-10-2017, Theorems 1.1, 5.1, 6.2 and Question 3",
+    "Max Pitz, A new obstruction for normal spanning trees, arXiv:2005.04150, DOI:10.1112/blms.12495",
+    "Nicola Lorenz and Max Pitz, Obstructions for normally spanned sets of vertices, arXiv:2510.04367",
+    "Nathan Bowler and Max Pitz, Thin ends and topological spanning trees, arXiv:2610.40458"
+  ],
+  "new_relative_to": "Bowler\u2013Geschke\u2013Pitz Theorem 6.2 excludes only one minor direction for a prescribed graph under CH. The result below excludes both directions simultaneously, keeps the ultrafilter fixed, and does not need CH. Diestel\u2013Leader's large antichain in \u00a79 instead varies the ultrafilter.",
+  "id": "characterizing_aleph_0_aleph_1_graphs",
+  "model": "gpt-6.2-astra",
+  "usd": 1.59197,
+  "eur": 1.648954,
+  "elapsed_s": 8385.3,
+  "status": "completed",
+  "response_id": "resp_01d2f6ee0f888914006b0d3c8a2c4087d283b5b6452f9b112e",
+  "when": "2026-11-30T11:26:03Z"
+}

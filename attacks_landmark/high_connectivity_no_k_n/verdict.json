@@ -1,0 +1,25 @@
+{
+  "verdict": "partial",
+  "confidence": "high",
+  "one_line": "Norin and Thomas announced the full affirmative answer in 2009; independently of that announcement, I verify the n=7 case for disconnected complements and prove that a planarizing set, if it exists, is unique above order 2(n-5).",
+  "would_publish": false,
+  "caveats": "I found the precise general theorem announcement but not a public full proof. The results below do not independently prove existence for general graphs.",
+  "status_check": "unclear",
+  "status_sources": [
+    "Robin Thomas, K_t Minors in Large t-Connected Graphs, IWOCA 2009, p. 19, DOI: 10.1007/978-3-642-10217-2_4 (announces joint work with Sergey Norin)",
+    "Ken-ichi Kawarabayashi, Serguei Norine, Robin Thomas and Paul Wollan, K_6 minors in large 6-connected graphs, arXiv:1203.2192, Theorem 1.3 and the paragraph following it",
+    "Paul Seymour, Hadwiger\u2019s Conjecture, DOI: 10.1007/978-3-319-32162-2_13, Theorem 10.6",
+    "Zden\u011bk Dvo\u0159\u00e1k, Minors in Large Connected Graphs, DOI: 10.1007/978-3-031-87469-7_10, reference 7",
+    "On-Hei Solomon Lo, A characterization of graphs with no K_{3,4} minor, arXiv:2603.27973, Theorem 1.3",
+    "Ken-ichi Kawarabayashi and Alexandre Simon, A Rooted Structure Theorem for 5-Connected Graphs and K_6^--Minors, arXiv:2611.12172, Theorem 24"
+  ],
+  "new_relative_to": "The Norin\u2013Thomas announcement asserts existence for sufficiently large order. The refinements here are an all-orders classification for 7-connected joins whose two sides each have at least two vertices, and a sharp uniqueness bound for the planarizing set at every connectivity.",
+  "id": "high_connectivity_no_k_n",
+  "model": "gpt-6.2-astra",
+  "usd": 5.592914,
+  "eur": 5.793111,
+  "elapsed_s": 9598.2,
+  "status": "completed",
+  "response_id": "resp_0a6d0ae37525ac76006b0d3b5908b887d2b10e6c5ba10957f8",
+  "when": "2026-11-30T11:41:11Z"
+}

@@ -1,0 +1,25 @@
+{
+  "verdict": "partial",
+  "confidence": "high",
+  "one_line": "Every countable graph with only finitely many vertices of finite degree at least five has an unfriendly bipartition, as a consequence of a stronger fan-exclusion theorem.",
+  "would_publish": true,
+  "caveats": "The fan condition is sufficient, not necessary; the unrestricted countable conjecture remains open.",
+  "status_check": "open",
+  "status_sources": [
+    "Yash Chawda, Saraswati Girish Nanoti, Brahadeesh Sankarnarayanan and Eshwar Srinivasan, Structural and computational aspects of majority coloring games, arXiv:2609.37796, \u00a71.2",
+    "Jos\u00e9 de Jes\u00fas Pelayo-G\u00f3mez, Unfriendly partitions of locally finite Borel graphs, arXiv:2609.11919, Theorems A\u2013C",
+    "Leandro Fiorini Aurichi and Lucas Real, Remarks on the countable case of the Unfriendly Partition Problem, arXiv:2412.14151, Theorem 1.1",
+    "Rafa\u0142 Kalinowski, Monika Pil\u015bniak and Marcin Stawiski, Unfriendly Partition Conjecture Holds for Line Graphs, DOI:10.1007/s00493-024-00131-1",
+    "Eli Berger, Unfriendly partitions for graphs not containing a subdivision of an infinite clique, DOI:10.1007/s00493-015-3261-1",
+    "Henning Bruhn, Reinhard Diestel, Agelos Georgakopoulos and Philipp Spr\u00fcssel, Every rayless graph has an unfriendly partition, arXiv:0901.4858, \u00a74"
+  ],
+  "new_relative_to": "The theorem strictly enlarges the finite-V* base case of Bruhn\u2013Diestel\u2013Georgakopoulos\u2013Spr\u00fcssel: only those vertices of V* with a fan to finite-degree vertices of degree at least five need be finite in number. It raises the degree-two bound in the supplied earlier attempt to four, allows finitely many exceptions, and reaches graphs outside both Berger's and Aurichi\u2013Real's exclusion hypotheses.",
+  "id": "unfriendly_partitions",
+  "model": "gpt-6.2-astra",
+  "usd": 2.314077,
+  "eur": 2.396909,
+  "elapsed_s": 12487.9,
+  "status": "completed",
+  "response_id": "resp_02cc15114c344321006b0d3b57229487d29d5b71747dffc72b",
+  "when": "2026-11-30T12:29:18Z"
+}

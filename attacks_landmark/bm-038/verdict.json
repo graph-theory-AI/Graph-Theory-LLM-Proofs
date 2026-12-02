@@ -1,0 +1,27 @@
+{
+  "verdict": "partial",
+  "confidence": "high",
+  "one_line": "The root limit remains open; I obtain the local bound r(k+1,k+1) < 23.552 r(k,k) for all sufficiently large k.",
+  "would_publish": false,
+  "caveats": "This bounds consecutive terms, not the exponential base. The smallest global upper bound I found is a November 2026 announcement, not a paper I could audit.",
+  "status_check": "partially_advanced",
+  "status_sources": [
+    "Joel Spencer, Ramsey\u2019s theorem\u2014A new lower bound, DOI 10.1016/0097-3165(75)90071-0",
+    "Marcelo Campos, Simon Griffiths, Robert Morris and Julian Sahasrabudhe, An exponential improvement for diagonal Ramsey, arXiv:2303.09521",
+    "Parth Gupta, Ndiam\u00e9 Ndiaye, Sergey Norin and Louis Wei, Optimizing the CGMS upper bound on Ramsey numbers, arXiv:2407.19026v2",
+    "Zhipeng Lu and Sichen Wang, Retained-Set Descent for Diagonal Ramsey Numbers, arXiv:2609.14525",
+    "Zhipu Zhao, William Booth-Clibborn and Casper Schwahn, A (3.49...)^k bound for diagonal Ramsey numbers, October 8, 2026, GitHub: w2ll2am/diagonal-ramsey",
+    "EvolvingPrograms, An eventual diagonal Ramsey bound, GitHub: EvolvingPrograms/DiagonalRamsey, theorem eventual_diagonal_bound",
+    "Quantavane, R(k,k) \u2264 (3.4827 + o(1))^k: a record diagonal Ramsey bound, November 19, 2026, research announcement; no arXiv ID or DOI located",
+    "Robert J. Betts, A nonconstructive Proof to show the Convergence of the n-th root of diagonal Ramsey Number r(n,n), arXiv:1208.4618v9; claimed proof has a gap"
+  ],
+  "new_relative_to": "Conlon\u2013Fox\u2013Sudakov, Short proofs of some extremal results III, arXiv:1910.08661, Lemma 5.5 and the following remark, give an unspecified absolute bound for consecutive diagonal ratios. I give an explicit eventual factor and sharpen the mixed-neighborhood coefficient in Wigderson, Ramsey numbers upon vertex deletion, DOI 10.1002/jgt.23093, Lemma 4.1.",
+  "id": "bm-038",
+  "model": "gpt-6.2-astra",
+  "usd": 4.749452,
+  "eur": 4.919458,
+  "elapsed_s": 9772.8,
+  "status": "completed",
+  "response_id": "resp_0123a0f6a44e2fbf006b0d3b57a68887d2a2aa9ed67e459950",
+  "when": "2026-11-30T11:44:04Z"
+}

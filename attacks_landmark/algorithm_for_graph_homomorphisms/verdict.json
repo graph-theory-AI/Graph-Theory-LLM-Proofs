@@ -1,0 +1,29 @@
+{
+  "verdict": "partial",
+  "confidence": "high",
+  "one_line": "I find no resolution for unrestricted graphs, but derive a deterministic plain-exponential algorithm for arbitrary targets with log |V(H)| = O((log |V(G)|)^(1/4)), and a subexponential algorithm below that threshold.",
+  "would_publish": false,
+  "caveats": "The quantitative bound uses a tensor-contraction theorem from a 2026 preprint. The extension below is a mathematical deduction, not a machine-checked result, and does not cover balanced unrestricted instances.",
+  "status_check": "partially_advanced",
+  "status_sources": [
+    "Fedor V. Fomin, Alexander Golovnev, Alexander S. Kulikov, Ivan Mihajlin, Lower Bounds for the Graph Homomorphism Problem, arXiv:1502.05447, Theorem 1",
+    "Marek Cygan, Fedor V. Fomin, Alexander Golovnev, Alexander S. Kulikov, Ivan Mihajlin, Jakub Pachocki, Arkadiusz Soca\u0142a, Tight Lower Bounds on Graph Embedding Problems, arXiv:1602.05016, DOI:10.1145/3051094, Theorem 1.1",
+    "Cl\u00e9ment Carbonnel, Faster algorithms for graph homomorphism via tractable constraint satisfaction, arXiv:2602.23000, Theorem 1",
+    "Grigorii Braulov, Nikolai Chukhin, Alexander S. Kulikov, Ivan Mihajlin, Complexity of the Graph Homomorphism Problem w.r.t. Degeneracy, arXiv:2607.09377",
+    "OpenAI, The Exponential Time Hypothesis is False, October 25, 2026 revision, Theorems 1.1 and D.1",
+    "Claude (Anthropic), A 2^{o(n)} Time Algorithm for 3-SAT, hexagon:2610.00577v1, Theorem 1 and Appendix D",
+    "Sebastian Senge, Machine-Checked Algorithmic Consequences of a 2^{o(n)} Algorithm for #k-SAT, ssenge/eth-corollaries, result N5",
+    "Troy Nguyen, A Sublinear Treewidth Exponent for Binary Constraint Satisfaction, hexagon:2611.00004v1",
+    "Virginia Vassilevska Williams, Or Zamir, The k-Clique hypothesis is dead, for good, arXiv:2611.09764, Theorem 1.2",
+    "Noam Mazor, Rafael Pass, Counting from Geographic Information Retrieval: An Elementary Refutation of ETH, ECCC TR26-347"
+  ],
+  "new_relative_to": "For arbitrary G and H, Senge's N5 uses a width-2q Boolean encoding, q = ceil(log2 h), with exponent O(n q^3 loglog(nq)/sqrt(log(nq))). I obtain O(n q (q + loglog n)/sqrt(log n)) for q <= sqrt(log n), by sparsifying on vertex-value pairs and keeping each vertex's bits together during contraction.",
+  "id": "algorithm_for_graph_homomorphisms",
+  "model": "gpt-6.2-astra",
+  "usd": 4.497361,
+  "eur": 4.658343,
+  "elapsed_s": 9228.6,
+  "status": "completed",
+  "response_id": "resp_0459faed523aec09006b0d590d1ea887d2be8f329c7ab0fc08",
+  "when": "2026-11-30T13:41:45Z"
+}

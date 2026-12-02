@@ -1,0 +1,24 @@
+{
+  "verdict": "partial",
+  "confidence": "high",
+  "one_line": "In an inclusion-minimal counterexample, no weak component of any color can be an in-star or an out-star; consequently the conjecture holds whenever one color class is a disjoint union of such stars.",
+  "would_publish": false,
+  "caveats": "The result is for finite nonempty tournaments. Each star must be uniformly oriented, although different stars may have different orientations. The general conjecture remains unresolved.",
+  "status_check": "open",
+  "status_sources": [
+    "B. Sands, N. Sauer, R. Woodrow, On monochromatic paths in edge-coloured digraphs, DOI 10.1016/0095-8956(82)90047-8",
+    "H. Galeana-S\u00e1nchez, R. Rojas-Monroy, A counterexample to a conjecture on edge-coloured tournaments, DOI 10.1016/j.disc.2003.11.015",
+    "H. Galeana-S\u00e1nchez, R. Rojas-Monroy, Monochromatic Paths and at Most 2-Coloured Arc Sets in Edge-Coloured Tournaments, DOI 10.1007/s00373-005-0618-z",
+    "A. Georgakopoulos, P. Spr\u00fcssel, On 3-coloured tournaments, arXiv:0904.1967v2",
+    "M. Melcher, K. B. Reid, Monochromatic sinks in nearly transitive arc-colored tournaments, DOI 10.1016/j.disc.2010.04.003"
+  ],
+  "new_relative_to": "Georgakopoulos\u2013Spr\u00fcssel, Theorem 3.1, excludes isolated vertices in every color class of an inclusion-minimal counterexample. The reduction below also excludes every nontrivial weak component that is an in-star or an out-star, improving the resulting per-color edge lower bound from ceil(n/2) to ceil(2n/3).",
+  "id": "monochromatic_reachability_vs_rainbow_triangles",
+  "model": "gpt-6.2-astra",
+  "usd": 2.404862,
+  "eur": 2.490944,
+  "elapsed_s": 9050.1,
+  "status": "completed",
+  "response_id": "resp_0d653c9b17a0e1db006b0d3b59125887d2ba4878dd015ef01f",
+  "when": "2026-11-30T11:32:03Z"
+}

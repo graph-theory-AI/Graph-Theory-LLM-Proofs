@@ -1,0 +1,29 @@
+{
+  "verdict": "partial",
+  "confidence": "high",
+  "one_line": "Every tree with h \u2265 1 internal vertices and at least 400000 h^(2+log_2 3) edges is graceful.",
+  "would_publish": true,
+  "caveats": "This is a sufficient condition for leaf-rich trees, not a resolution of the general conjecture. The new bound has a paper proof below, not a machine-checked proof.",
+  "status_check": "partially_advanced",
+  "status_sources": [
+    "Akram Younso, Polynomial thresholds for graceful leaf extensions of arbitrary trees, hexagon:2611.01141v1, Theorem 1 and Corollary 4",
+    "Akram Younso (project contact), A finite certificate for graceful labelings of subcubic lobsters, hexagon:2611.01156v1, Theorem 1",
+    "Obinna Okechukwu, Graceful supertrees with at most 2m-diam(T) edges, arXiv:2611.01340, Theorem 1.1",
+    "Songling Shan and Yucheng Zhong, Graceful Labeling of Two Families of Spiders, arXiv:2605.14295",
+    "JenW1N, Graceful labelings of trees with one vertex of degree four and one of degree three, Conjectures.io result 16b0de31-98a9-4867-8e45-b2f65d4b1712",
+    "JenW1N, Graceful three-degree-3 trees, Conjectures.io result c875252a-a6d8-4720-95e1-f773f3c87717",
+    "A. Panpa, S. Imnang and T. Wasuanankul, Graceful Labeling of Spider Graphs With at Most Five Legs, DOI:10.1155/jama/5826777",
+    "Shoham Letzter, Alexey Pokrovskiy and Ella Williams, On the gracesize of trees, arXiv:2511.11331v2",
+    "Parikshit Chalise, Antwan Clark and Edinah K. Gnang, Every tree on n edges decomposes K_{nx,nx} and K_{2nx+1}, arXiv:2409.01981v3, withdrawal notice",
+    "Edinah K. Gnang, A proof of the Kotzig-Ringel-Rosa Conjecture, arXiv:2202.03178v3"
+  ],
+  "new_relative_to": "Younso's November 2026 uniform threshold of 3,955,201 n^7 edges for arbitrary prescribed leaf attachments to an n-vertex core. The bound below is 400,000 n^(2+log_2 3), and two attachment sites with at least 24,000 n requested leaves each suffice regardless of the other demands.",
+  "id": "graceful_tree_conjecture",
+  "model": "gpt-6.2-astra",
+  "usd": 1.93727,
+  "eur": 2.006615,
+  "elapsed_s": 8444.8,
+  "status": "completed",
+  "response_id": "resp_0c9a7a604052ac2f006b0d3b58fe3887d2b7361f6cb3060642",
+  "when": "2026-11-30T11:21:57Z"
+}

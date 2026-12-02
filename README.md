@@ -126,10 +126,15 @@ language model.
 
 The raw material for every attempt, including the ones that went nowhere, is
 in [`attacks/`](attacks/), [`attacks_opg/`](attacks_opg/),
-[`attacks_arxiv_astra/`](attacks_arxiv_astra/) and
-[`attacks_retry/`](attacks_retry/), indexed in [`RESULTS.md`](RESULTS.md),
-[`RESULTS_OPG.md`](RESULTS_OPG.md), [`RESULTS_ARXIV_ASTRA.md`](RESULTS_ARXIV_ASTRA.md)
-and [`RESULTS_RETRY.md`](RESULTS_RETRY.md).
+[`attacks_arxiv_astra/`](attacks_arxiv_astra/), [`attacks_retry/`](attacks_retry/) and
+[`attacks_landmark/`](attacks_landmark/), indexed in [`RESULTS.md`](RESULTS.md),
+[`RESULTS_OPG.md`](RESULTS_OPG.md), [`RESULTS_ARXIV_ASTRA.md`](RESULTS_ARXIV_ASTRA.md),
+[`RESULTS_RETRY.md`](RESULTS_RETRY.md) and [`RESULTS_LANDMARK.md`](RESULTS_LANDMARK.md).
+These raw writeups are unrefereed model output. Some of them state that a
+published paper or preprint by other authors contains an error or a gap, usually
+while explaining why the model did not count that work as a solution. Such
+statements are the model's, not ours: we have not checked them and do not
+endorse them.
 
 ## Details
 

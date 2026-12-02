@@ -1,0 +1,25 @@
+{
+  "verdict": "partial",
+  "confidence": "high",
+  "one_line": "Reed's bound holds for every graph obtained by substituting arbitrary nonempty graphs for the vertices of a connected line graph on at least two vertices; in particular, it holds for every odd-hole expansion.",
+  "would_publish": true,
+  "caveats": "This does not resolve the conjecture for general graphs. The proof of the special case does not rely on either of the 2026 preprint claims discussed below.",
+  "status_check": "partially_advanced",
+  "status_sources": [
+    "Lizhong Chen, The Borodin\u2013Kostochka inequality from degree 750, arXiv:2611.05423v3",
+    "OpenAI, Correspondence coloring graphs with a forbidden clique, OpenAI Math Release preprint, October 5, 2026 (no arXiv ID or DOI located)",
+    "Ken-ichi Kawarabayashi and Lucas Picasarri-Arrieta, An analogue of Reed's conjecture for digraphs, arXiv:2407.05827v5",
+    "Eoin Hurley, R\u00e9mi de Joannis de Verclos and Ross J. Kang, An improved procedure for colouring graphs of bounded local density, DOI:10.19086/aic.2022.7",
+    "Andrew D. King, Bruce A. Reed and Adrian R. Vetta, An upper bound for the chromatic number of line graphs, DOI:10.1016/j.ejc.2007.04.014",
+    "Jean-Luc Fouquet and Jean-Marie Vanherpe, Reed's Conjecture on hole expansions, arXiv:1205.0731"
+  ],
+  "new_relative_to": "Theorem 26 of Fouquet\u2013Vanherpe gives Reed's bound plus one for arbitrary odd-hole expansions. The proof below removes that extra colour without restrictions on the bags, and extends the result from odd holes to all nontrivial connected line-graph bases.",
+  "id": "reeds_omega_delta_and_chi_conjecture",
+  "model": "gpt-6.2-astra",
+  "usd": 2.367232,
+  "eur": 2.451967,
+  "elapsed_s": 8990.3,
+  "status": "completed",
+  "response_id": "resp_00d5ad375b4ed35f006b0d3b56fd6887d2a9253a321f705094",
+  "when": "2026-11-30T11:31:01Z"
+}

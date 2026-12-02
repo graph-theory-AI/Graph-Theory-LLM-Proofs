@@ -1,0 +1,25 @@
+{
+  "verdict": "partial",
+  "confidence": "high",
+  "one_line": "Every connected gluing of copies of Maz\u00e1k\u2019s 22-vertex block along junction edges between distinct copies has a Hamiltonian line graph; in fact, a longest root cycle using every junction edge can be chosen dominating.",
+  "would_publish": false,
+  "caveats": "The block decomposition is a genuine restriction. The length formula is for cycles required to use every junction edge, not for unrestricted circumference.",
+  "status_check": "open",
+  "status_sources": [
+    "Adam Kabela, Zden\u011bk Ryj\u00e1\u010dek, Petr Vr\u00e1na, Equivalent Formulation of Thomassen\u2019s Conjecture Using Tutte Paths in Claw-Free Graphs, arXiv:1907.08029, DOI 10.1002/jgt.70113",
+    "Kenta Ozeki, Leilei Zhang, A sharp minimum degree condition for Hamiltonicity in line graphs of 3-hypergraphs, arXiv:2611.22507",
+    "J\u00e1n Maz\u00e1k, Cubic graphs with circumference ratio 21/22 and cyclic connectivity 5, arXiv:2611.22037",
+    "Tom\u00e1\u0161 Kaiser, Petr Vr\u00e1na, Hamilton cycles in 5-connected line graphs, arXiv:1009.3754",
+    "Tom\u00e1\u0161 Kaiser, Petr Vr\u00e1na, The hamiltonicity of essentially 9-connected line graphs, arXiv:2001.00042",
+    "Xiaofeng Gu, Runrun Liu, Gexin Yu, Spanning tree packing and 2-essential edge-connectivity, arXiv:2208.12922"
+  ],
+  "new_relative_to": "Maz\u00e1k\u2019s Theorem 1 determines the circumference for one periodic wiring, and his Lemma 10 constructs a longest cycle that skips one family of junction edges. The result below allows arbitrary connected inter-block wiring, requires every junction edge, and determines the exact maximum length under that requirement.",
+  "id": "hamiltonian_cycles_in_line_graphs",
+  "model": "gpt-6.2-astra",
+  "usd": 1.785131,
+  "eur": 1.84903,
+  "elapsed_s": 8388.1,
+  "status": "completed",
+  "response_id": "resp_03014788802ea4fb006b0d3b56c5a487d2b96f82fbec54a305",
+  "when": "2026-11-30T11:20:58Z"
+}

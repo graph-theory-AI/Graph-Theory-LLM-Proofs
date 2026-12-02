@@ -1,0 +1,24 @@
+{
+  "verdict": "partial",
+  "confidence": "high",
+  "one_line": "For every t-vertex tree T, I obtain a chromatic bound of O(t^8 log^2(2+n)) for n-vertex triangle-free graphs with no induced T.",
+  "would_publish": false,
+  "caveats": "The bound still depends on n. Bierbaumer and Buci\u0107 announce further optimizations, so I would check for overlap before submitting.",
+  "status_check": "partially_advanced",
+  "status_sources": [
+    "Martin Bierbaumer and Matija Buci\u0107, Polylogarithmic bound for the Gy\u00e1rf\u00e1s-Sumner conjecture, arXiv:2611.06699v1",
+    "Tung Nguyen, Alex Scott and Paul Seymour, Trees and near-linear stable sets, arXiv:2409.09397v2",
+    "Ryan R. Martin, A note on a conjecture of Gy\u00e1rf\u00e1s, arXiv:1605.06638",
+    "Andr\u00e1s Gy\u00e1rf\u00e1s, Endre Szemer\u00e9di and Zsolt Tuza, Induced subtrees in graphs of large chromatic number, DOI 10.1016/0012-365X(80)90230-7",
+    "Amir Nikabadi, On (Pathwidth, Clique)-boundedness, arXiv:2611.22552"
+  ],
+  "new_relative_to": "Bierbaumer\u2013Buci\u0107, arXiv:2611.06699v1, Theorem 1 gives exponent 28 for clique number two; specializing their proof in \u00a72.6 to independent neighborhoods gives exponent 14. The argument below gives exponent 2, with polynomial dependence on the order of the tree.",
+  "id": "bm-050",
+  "model": "gpt-6.2-astra",
+  "usd": 1.996762,
+  "eur": 2.068235,
+  "elapsed_s": 8264.1,
+  "status": "completed",
+  "response_id": "resp_06227e61c3fcbcad006b0d3b57ce1887d28487f4dae0d5b746",
+  "when": "2026-11-30T11:18:55Z"
+}

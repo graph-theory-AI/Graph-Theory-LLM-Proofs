@@ -1,0 +1,23 @@
+{
+  "verdict": "partial",
+  "confidence": "high",
+  "one_line": "I prove the sharp bound w(C) \u2265 w(D)/(n\u22121) for arbitrary arc weights on Cayley digraphs of finite groups in which every subgroup is normal, including every finite abelian group.",
+  "would_publish": false,
+  "caveats": "The sharp bound uses symmetry of the digraph, not of its weights; I do not resolve the conjecture for general strongly connected digraphs.",
+  "status_check": "open",
+  "status_sources": [
+    "B. Bollob\u00e1s and A. D. Scott, A Proof of a Conjecture of Bondy Concerning Paths in Weighted Digraphs, DOI: 10.1006/jctb.1996.0021",
+    "C. Knierim, M. Larcher, A. Martinsson and A. Noever, Long Cycles, Heavy Cycles and Cycle Decompositions in Digraphs, arXiv:1911.07778",
+    "B. Ning, The Bollob\u00e1s\u2013Scott Conjecture on Heavy Cycles in Weighted Digraphs, DOI: 10.13140/RG.2.2.21869.76007",
+    "Argus Open Research Project, A 26-Vertex Counterexample to the Literal Weak-Inequality Form of AIM Conjecture 6.23, technical report 20001068, August 30, 2026"
+  ],
+  "new_relative_to": "On the stated Cayley supports, the sharp bound w(D)/(n\u22121) replaces the \u03a9(w(D)/(n log \u0394)) guarantee from Knierim\u2013Larcher\u2013Martinsson\u2013Noever's Eulerian cycle decomposition, without any local weight hypothesis.",
+  "id": "bm-070",
+  "model": "gpt-6.2-astra",
+  "usd": 2.477938,
+  "eur": 2.566635,
+  "elapsed_s": 9112.0,
+  "status": "completed",
+  "response_id": "resp_0567f7e89ade65dd006b0d3b58171c87d28999b1172ea815f5",
+  "when": "2026-11-30T11:33:03Z"
+}

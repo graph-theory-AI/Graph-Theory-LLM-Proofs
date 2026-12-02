@@ -1,0 +1,25 @@
+{
+  "verdict": "partial",
+  "confidence": "high",
+  "one_line": "Every noncomplete double-critical graph must contain two vertex-disjoint independent triples and must satisfy \u03c7(G) \u2212 \u03c7_f(G) \u2265 13/10.",
+  "would_publish": false,
+  "caveats": "These are necessary conditions, not a general resolution; novelty is relative to the literature located.",
+  "status_check": "partially_advanced",
+  "status_sources": [
+    "Zi-Xia Song, The Erd\u0151s-Lov\u00e1sz Tihany Conjecture holds for all even-hole-free graphs, arXiv:2607.20376, Theorems 1.4\u20131.5",
+    "J\u00f3zsef Balogh, Alexandr V. Kostochka, Noah Prince and Michael Stiebitz, The Erd\u0151s-Lov\u00e1sz Tihany conjecture for quasi-line graphs, DOI:10.1016/j.disc.2008.11.016",
+    "Ken-ichi Kawarabayashi, Anders Sune Pedersen and Bjarne Toft, Double-critical graphs and complete minors, arXiv:0810.3133",
+    "Martin Rolek and Zi-Xia Song, Double-critical graph conjecture for claw-free graphs, arXiv:1610.00636",
+    "Martin Rolek and Zi-Xia Song, Clique Minors in Double-critical Graphs, arXiv:1603.06964",
+    "Akbar Davoodi, Local Clique Covers and Chromatic Number, arXiv:2609.07988"
+  ],
+  "new_relative_to": "For the double-critical case, the packing theorem extends the Balogh\u2013Kostochka\u2013Prince\u2013Stiebitz result from triangle-free complements to complements with no two vertex-disjoint triangles. It does not require an even-hole restriction or an edge whose deletion destroys all independent triples.",
+  "id": "double_critical_graph_conjecture",
+  "model": "gpt-6.2-astra",
+  "usd": 2.530008,
+  "eur": 2.620569,
+  "elapsed_s": 9531.5,
+  "status": "completed",
+  "response_id": "resp_00d67912744891db006b0d5eb6c37887d2b95bc62524100b90",
+  "when": "2026-11-30T14:10:57Z"
+}

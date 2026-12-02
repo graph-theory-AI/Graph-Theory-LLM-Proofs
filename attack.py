@@ -76,12 +76,80 @@ MODEL_PRICES = {
         "long_output": 75.00 / 1_000_000,
         "long_threshold": 272_000,
     },
+    # developers.openai.com/api/docs/pricing, checked 2026-11-30. No Flex row.
+    "gpt-6.2-astra": {
+        "input": 8.00 / 1_000_000,
+        "cached_input": 0.40 / 1_000_000,
+        "output": 40.00 / 1_000_000,
+        "long_input": 16.00 / 1_000_000,
+        "long_cached": 0.80 / 1_000_000,
+        "long_output": 60.00 / 1_000_000,
+        "long_threshold": 272_000,
+    },
 }
 
 # Multiplies every rate. Batch and flex are half price, fast/priority double.
 # Flex is the default tier: these sweeps are batch jobs with no latency
 # requirement, and it halves the bill for identical output.
 TIER_MULTIPLIER = {"default": 1.0, "flex": 0.5, "batch": 0.5, "priority": 2.0}
+
+# Models without Flex get the discounted background completion windows instead
+# (pricing page + guides/background, checked 2026-11-30): background=true,
+# background_options.completion_window "8h" (40% off) or "2h" (30% off),
+# service_tier "default". The user's rule: 8h unless told otherwise.
+WINDOW_MODELS = {"gpt-6.2-astra", "gpt-6.2-sol", "gpt-6.1-terra", "gpt-6-luna"}
+WINDOW_FACTOR = {"8h": 0.6, "2h": 0.7}
+WINDOW: str | None = None
+# Optional wall-clock deadline (epoch seconds, --deadline): every call must finish
+# before it, so the window is chosen per call from the time left (see choose_window).
+DEADLINE: float | None = None
+# Per-call reserve floor from the command line; overrides the wallet's
+# conservative_max_usd_per_call (lets a wallet block an older process that
+# still reads that field, while this one keeps working).
+RESERVE_FLOOR_USD: float | None = None
+# Hard cutoff (epoch seconds, --cutoff; with --deadline it defaults to deadline + 50 min): a call still
+# queued or running then is cancelled, so nothing can be billed after it (OpenAI's billing month ends at
+# 00:00 UTC). A completion window is a target, not a guarantee.
+CUTOFF: float | None = None
+CANCEL_WAIT_S = 900
+_UNSET = object()
+
+
+class UnsettledCall(RuntimeError):
+    """A response we gave up on and could not see end: its reserve must stay held."""
+
+
+def choose_window():
+    """The completion window for a call started now: "8h", "2h", None (standard) or "stop".
+
+    Without --deadline this is the configured WINDOW. With it, the cheapest window
+    whose target completion (plus 30 min margin) still falls before the deadline;
+    standard rates in the last stretch (a pro call takes ~15-40 min); "stop" when
+    not even that fits.
+    """
+    if DEADLINE is None or MODEL not in WINDOW_MODELS:
+        return WINDOW
+    left = DEADLINE - time.time()
+    if left >= 8.5 * 3600:
+        return "8h"
+    if left >= 2.5 * 3600:
+        return "2h"
+    if left >= 3600:
+        return None
+    return "stop"
+
+# Built-in web_search tool: $10 per 1K calls (pricing page, 2026-11-30); the
+# search content tokens are billed as model tokens and are already in `usage`.
+# The window discount is documented for token rates only, so the per-call fee
+# is counted at full price.
+WEB_SEARCH_USD_PER_CALL = 0.01
+# Our own catalog site must not come back as "literature" (self-contamination,
+# see verification_astra/SUMMARY.md). GitHub cannot be blocked as a domain
+# without also losing github.com/openai/math, so our repos are excluded in the
+# prompt instead.
+WEB_SEARCH_BLOCKED = ["graph-theory-ai.github.io"]
+# Corpora whose prompt asks for a fresh status check, so the call gets web_search.
+WEB_CORPORA = {"more_open", "landmark"}
 
 PRICE = MODEL_PRICES[MODEL]
 
@@ -242,12 +310,15 @@ def remaining(spend: dict) -> dict:
     }
 
 
-def tier_mult() -> float:
+def tier_mult(window=_UNSET) -> float:
+    w = WINDOW if window is _UNSET else window
+    if w:
+        return WINDOW_FACTOR[w]
     return TIER_MULTIPLIER.get(SERVICE_TIER, 1.0)
 
 
-def price_usd(input_tokens: int, output_tokens: int, cached_tokens: int = 0) -> float:
-    mult = tier_mult()
+def price_usd(input_tokens: int, output_tokens: int, cached_tokens: int = 0, window=_UNSET) -> float:
+    mult = tier_mult(window)
     long_ctx = input_tokens > PRICE["long_threshold"]
     uncached = max(input_tokens - cached_tokens, 0)
     if long_ctx:
@@ -263,23 +334,22 @@ def price_usd(input_tokens: int, output_tokens: int, cached_tokens: int = 0) -> 
     )
 
 
-def hard_ceiling_usd(max_output_tokens: int, assumed_input: int = 30_000) -> float:
+def hard_ceiling_usd(max_output_tokens: int, assumed_input: int = 30_000, window=_UNSET) -> float:
     """Worst-case bill if the call fills max_output_tokens (short-context rates)."""
-    return price_usd(assumed_input, max_output_tokens)
+    return price_usd(assumed_input, max_output_tokens, window=window)
 
 
-def reserve_amount(max_output_tokens: int, spend: dict) -> float:
-    return max(
-        spend.get("conservative_max_usd_per_call", 3.5),
-        hard_ceiling_usd(max_output_tokens) * 1.15,
-    )
+def reserve_amount(max_output_tokens: int, spend: dict, window=_UNSET) -> float:
+    floor = (RESERVE_FLOOR_USD if RESERVE_FLOOR_USD is not None
+             else spend.get("conservative_max_usd_per_call", 3.5))
+    return max(floor, hard_ceiling_usd(max_output_tokens, window=window) * 1.15)
 
 
-def try_reserve(max_output_tokens: int) -> tuple[bool, float, dict]:
+def try_reserve(max_output_tokens: int, window=_UNSET) -> tuple[bool, float, dict]:
     """Atomically reserve worst-case USD for one in-flight call."""
     with SpendLock():
         spend = load_spend()
-        amount = reserve_amount(max_output_tokens, spend)
+        amount = reserve_amount(max_output_tokens, spend, window)
         rem = remaining(spend)
         if spend.get("stopped"):
             return False, amount, rem
@@ -539,7 +609,83 @@ def retry_records() -> list[dict]:
     return rows
 
 
+MORE_OPEN_PATH = CATALOG / "more_open_2026_11.json"
+PAPER_CACHE = ROOT / ".cache" / "papers"
+
+
+def more_open_index() -> dict[str, dict]:
+    data = json.loads(MORE_OPEN_PATH.read_text())
+    return {it["id"]: it for it in data["items"]}
+
+
+def more_open_records() -> list[dict]:
+    """Candidate open problems imported from upstream's November 2026 list.
+
+    No difficulty ranking exists for them; they keep the list's order (by arXiv
+    id, i.e. oldest paper first).
+    """
+    rows = []
+    for it in more_open_index().values():
+        rows.append(
+            {
+                "id": it["id"],
+                "tier": None,
+                "score": None,
+                "lean": None,
+                "status": "candidate",
+                "title_md": it["label"],
+                "paper": it["paper_title"],
+                "source": "more_open",
+                "url": it["abs_url"],
+            }
+        )
+    return rows
+
+
+LANDMARK_PATH = CATALOG / "landmark_2026_12.json"
+
+
+SECOND_SUFFIX = "__b"
+
+
+def landmark_index() -> dict[str, dict]:
+    data = json.loads(LANDMARK_PATH.read_text())
+    return {it["id"]: it for it in data["items"]}
+
+
+def landmark_item(rec_id: str) -> dict:
+    return landmark_index()[rec_id.removesuffix(SECOND_SUFFIX)]
+
+
+def landmark_records() -> list[dict]:
+    """Important unsolved problems (Bondy–Murty + OpenProblemGarden), in the import's priority order."""
+    rows = []
+    items = sorted(landmark_index().values(), key=lambda x: x["rank"])
+    # After every problem has had one attempt: an independent second attempt on the
+    # top band (Bondy–Murty, OPG Outstanding/High), same prompt, id `<id>__b`.
+    second = [dict(it, id=it["id"] + SECOND_SUFFIX) for it in items if it["band"] == 0]
+    for it in items + second:
+        rows.append(
+            {
+                "id": it["id"],
+                "tier": it["band"],
+                "score": it["tractability"],
+                "lean": (it.get("upstream_scores") or {}).get("lean"),
+                "status": it["review"]["status"],
+                "title_md": it["title"] or it["id"],
+                "paper": it["importance"],
+                "source": "landmark",
+                "url": it.get("canonical_url") or "",
+            }
+        )
+    return rows
+
+
 def corpus_records() -> list[dict]:
+    if CORPUS == "landmark":
+        return landmark_records()
+    if CORPUS == "more_open":
+        return more_open_records()
     if CORPUS == "opg":
         return opg_records()
     if CORPUS == "retry":
@@ -611,7 +757,9 @@ def cmd_queue(args: argparse.Namespace) -> None:
     done = attacked_ids()
     pending = [r for r in rows if r["id"] not in done]
     n = args.n or 15
-    label = {"opg": "OpenProblemGarden", "retry": "still-open earlier attempts"}.get(
+    label = {"opg": "OpenProblemGarden", "retry": "still-open earlier attempts",
+             "more_open": "candidate (more-open, Nov 2026)",
+             "landmark": "important unsolved (Bondy–Murty + OPG)"}.get(
         CORPUS, "open/partial arXiv")
     print(f"{len(rows)} {label} records; {len(done)} attacked; {len(pending)} pending")
     print(f"first {n}:")
@@ -619,6 +767,10 @@ def cmd_queue(args: argparse.Namespace) -> None:
         if CORPUS == "retry":
             why = r.get("review_verdict") or f"{r.get('prior_verdict')}/{r.get('prior_confidence')}"
             print(f"  band {r['band']}  {r['score']:.2f}  {why:16} {r['id'][:24]:26} {r['paper'][:46]}")
+        elif CORPUS == "landmark":
+            print(f"  {r['paper'][:22]:22} tract {r['score'] or '-'}  {r['status']:8} {r['id'][:56]}")
+        elif CORPUS == "more_open":
+            print(f"  {r['id']:18} {r['title_md'][:40]:40}  {r['paper'][:50]}")
         elif CORPUS == "opg":
             flag = "ugrad" if r.get("undergrad") else "     "
             print(f"  {r.get('importance') or '?':11} {flag}  {r['id'][:58]:58}  {r.get('subject') or ''}")
@@ -705,7 +857,270 @@ def fetch_retry_dossier(rec: dict) -> dict:
     }
 
 
+def _eprint_tex(arxiv_id: str) -> str:
+    """LaTeX source of an arXiv paper (e-print endpoint: a tar.gz, or a single gzipped .tex)."""
+    import gzip
+    import io
+    import tarfile
+
+    req = urllib.request.Request(f"https://arxiv.org/e-print/{arxiv_id}",
+                                 headers={"User-Agent": "graph-theory-auto/1.0"})
+    with urllib.request.urlopen(req, timeout=120) as r:
+        blob = r.read()
+    try:
+        with tarfile.open(fileobj=io.BytesIO(blob), mode="r:*") as tar:
+            texs = []
+            for m in tar.getmembers():
+                if m.isfile() and m.name.endswith(".tex") and m.size < 5_000_000:
+                    texs.append(tar.extractfile(m).read().decode("utf-8", "replace"))
+    except tarfile.ReadError:
+        texs = [gzip.decompress(blob).decode("utf-8", "replace")]
+    # main file (with \begin{document}) first, then the inputs
+    texs.sort(key=lambda t: "\\begin{document}" not in t)
+    text = "\n\n".join(texs)
+    return re.sub(r"(?m)(?<!\\)%.*$", "", text)  # drop comments
+
+
+def paper_text(arxiv_id: str) -> tuple[str, str]:
+    """Full text of the source paper, cached under .cache/papers/. Returns (text, how)."""
+    PAPER_CACHE.mkdir(parents=True, exist_ok=True)
+    cache = PAPER_CACHE / f"{arxiv_id}.json"
+    if cache.exists():
+        d = json.loads(cache.read_text())
+        return d["text"], d["how"]
+    text, how = "", "none"
+    try:
+        html = http_get(ARXIV_HTML.format(arxiv_id=arxiv_id))
+        t = html_to_text(html)
+        if len(t) > 5000:
+            text, how = t, "arxiv-html"
+    except Exception:  # noqa: BLE001
+        pass
+    if not text:
+        try:
+            text, how = _eprint_tex(arxiv_id), "arxiv-latex-source"
+        except Exception as exc:  # noqa: BLE001
+            text, how = "", f"unavailable ({type(exc).__name__}: {exc})"
+    if text:
+        cache.write_text(json.dumps({"how": how, "text": text}))
+    return text, how
+
+
+_STOP = set("""about above after again against because before being below between could does doing
+during each every further having into itself least more most other ours ourselves same should such
+than that their theirs them then there these they this those through under until very what when where
+which while whom with would every graph graphs vertex vertices edges number there""".split())
+
+
+def paper_excerpt(text: str, label: str, statement: str, head: int = 15000, span: int = 16000) -> str:
+    """The paper's opening (definitions) plus the region where the problem is stated.
+
+    The region is found from the label's number ("Conjecture 2.3") when the text
+    carries numbers (arXiv HTML), otherwise from the densest cluster of the
+    statement's rarer words (LaTeX source has no numbers).
+    """
+    if len(text) <= head + span:
+        return text
+    pos = None
+    m = re.search(r"(Conjecture|Problem|Question|Open [Pp]roblem)\s+(\d+(?:\.\d+)*)", label)
+    if m:
+        hit = re.search(rf"{m.group(1)}\s+{re.escape(m.group(2))}(?!\d)", text[head // 2:])
+        if hit:
+            pos = head // 2 + hit.start()
+    low = text.lower()
+    if pos is None and re.search(r"open (problem|question)|concluding|final remark|further|future", label, re.I):
+        heads = list(re.finditer(r"\n\s*(?:\d+(?:\.\d+)*\s*)?(concluding remarks|open problems|open questions|"
+                                 r"further (?:research|directions|questions)|final remarks|future (?:work|directions)"
+                                 r"|questions and remarks|problems and remarks)", low))
+        if heads:
+            pos = heads[-1].start()
+    if pos is None:
+        # densest cluster of the statement's words, rarer words weighing more,
+        # with a bonus where a problem is actually posed
+        import math
+        words = {w for w in re.findall(r"[a-z]{6,}", statement.lower()) if w not in _STOP}
+        weight = {w: 1.0 / math.log(2 + low.count(w)) for w in words if w in low}
+        best, step, win = -1.0, 1000, 3000
+        for i in range(0, max(len(text) - win, 1), step):
+            chunk = low[i:i + win]
+            score = sum(v for w, v in weight.items() if w in chunk)
+            score *= 1.3 if re.search(r"\b(conjecture|problem|question)\b", chunk) else 1.0
+            if score > best:
+                best, pos = score, i
+    start = max(pos - span * 3 // 8, head)
+    return (text[:head] + "\n\n[... omitted ...]\n\n" + text[start:start + span]
+            + ("\n\n[... omitted ...]" if start + span < len(text) else ""))
+
+
+def fetch_more_open_dossier(rec: dict) -> dict:
+    it = more_open_index()[rec["id"]]
+    text, how = paper_text(it["arxiv_id"])
+    excerpt = paper_excerpt(text, it["label"], it["statement_text"]) if text else ""
+    rel = []
+    for r in it.get("related") or []:
+        if r.get("statement_text"):
+            rel.append(f"- `{r['name']}` ({r.get('title') or ''}): {r['statement_text'][:2500]}")
+    return {
+        "id": it["id"],
+        "url": it["abs_url"],
+        "source": "more_open",
+        "arxiv_id": it["arxiv_id"],
+        "page_text": "",
+        "abstract": "",
+        "status": "candidate",
+        "paper": it["paper_title"],
+        "authors": ", ".join(it.get("paper_authors") or []),
+        "published": it.get("published"),
+        "label": it["label"],
+        "attributed_to": it["attributed_to"],
+        "statement_text": it["statement_text"],
+        "related_text": "\n".join(rel),
+        "paper_how": how,
+        "paper_chars": len(text),
+        "paper_excerpt": excerpt,
+    }
+
+
+MORE_OPEN_TASK = """\
+This problem comes from a list of open problems that were extracted automatically
+from the source paper and restated in self-contained form. Neither the restatement
+nor the problem's current status has been checked by a human. Your task has three
+phases, in this order.
+
+PHASE 1 - Fidelity. Compare the restated problem with what the paper actually says
+(an excerpt of the paper is given below; open the arXiv page if you need more).
+Decide whether the restatement is faithful. If it is not (a wrong quantifier, bound,
+hypothesis or definition, or it states something the paper does not pose), write
+the corrected statement and work on the paper's version from then on.
+
+PHASE 2 - Status. Use web search to find out whether the problem has been solved,
+disproved or advanced since the paper appeared: papers citing the source paper,
+arXiv preprints, journal versions, and AI-produced results (for example
+github.com/openai/math and papers crediting a language model). Open the source you
+rely on; do not trust a search snippet alone. Ignore the graph-conjectures catalog
+and the repositories github.com/graph-theory-AI/* and github.com/mlelarge/graph-conjectures:
+they are our own catalog and attack archive, not literature.
+- If it is already solved or disproved: set "verdict" to "already_resolved", cite
+  the result precisely (authors, title, arXiv id or DOI, where in it), and stop
+  after a short writeup. Do not re-prove it.
+- If it was partially advanced: start Phase 3 from the current state of the art and
+  say what is new relative to it.
+- If you find nothing: say which searches you ran.
+
+PHASE 3 - Attack the (possibly corrected) open problem as usual.
+"""
+
+MORE_OPEN_JSON_KEYS = """\
+For this problem the JSON block must also contain these keys:
+   "fidelity": "faithful" | "corrected" | "cannot_check",
+   "statement_used": "<the statement you attacked, if corrected; else empty>",
+   "status_check": "open" | "solved" | "disproved" | "partially_advanced" | "unclear",
+   "status_sources": ["<authors, title, arXiv id or DOI>", ...]
+"""
+
+
+def build_more_open_prompt(d: dict) -> str:
+    parts = [
+        "Attack the following open graph-theory problem.",
+        "",
+        f"Catalog id: {d['id']}",
+        f"Source paper: {d['paper']} by {d.get('authors') or '?'} (arXiv:{d['arxiv_id']}, {d['url']}, "
+        f"first posted/published {d.get('published')})",
+        f"Where in the paper: {d['label']}",
+        f"Posed by: {d['attributed_to']}",
+        "",
+        MORE_OPEN_TASK,
+        MORE_OPEN_JSON_KEYS,
+        "=== Restated problem (unverified) ===",
+        d["statement_text"],
+    ]
+    if d.get("related_text"):
+        parts += ["", "=== Related problems already in the catalog (variants, special cases, strengthenings) ===",
+                  d["related_text"]]
+    parts += ["", f"=== Source paper excerpt ({d.get('paper_how')}, {d.get('paper_chars')} chars in full) ===",
+              d.get("paper_excerpt") or "(paper text unavailable: open the arXiv page)"]
+    return "\n".join(parts) + "\n"
+
+
+LANDMARK_TASK = """\
+This is an important open problem. Your task has two phases, in this order.
+
+PHASE 1 - Status. The literature review below is dated (see its date) and may be
+out of date: this field now moves within weeks, partly through AI-produced results.
+Use web search to find out whether the problem has been solved, disproved or
+advanced since that review: recent arXiv preprints, papers citing the key references,
+and AI-produced results (for example github.com/openai/math and papers crediting a
+language model). Open the source you rely on; do not trust a search snippet alone.
+Ignore the graph-conjectures catalog and the repositories github.com/graph-theory-AI/*
+and github.com/mlelarge/graph-conjectures: they are our own catalog and attack
+archive, not literature.
+- If it is now solved or disproved: set "verdict" to "already_resolved", cite the
+  result precisely (authors, title, arXiv id or DOI, where in it), and stop after a
+  short writeup. Do not re-prove it.
+- If it was advanced: start Phase 2 from the current state of the art and say what
+  is new relative to it.
+- If you find nothing new: say which searches you ran.
+
+PHASE 2 - Attack the problem. A full resolution is the goal; for a problem of this
+standing, a precise new partial result (a new case, a better bound, a structural
+reduction, a verified small-case computation) is a valuable outcome, provided it is
+new relative to the literature you found. Earlier attempts by language models are
+summarised below; they are unverified, and repeating them is not progress.
+
+For this problem the JSON block must also contain these keys:
+   "status_check": "open" | "solved" | "disproved" | "partially_advanced" | "unclear",
+   "status_sources": ["<authors, title, arXiv id or DOI>", ...],
+   "new_relative_to": "<the strongest prior result your answer improves on, or empty>"
+"""
+
+
+def fetch_landmark_dossier(rec: dict) -> dict:
+    it = landmark_item(rec["id"])
+    return {"id": rec["id"], "url": it.get("canonical_url") or "", "source": "landmark",
+            "arxiv_id": None, "page_text": "", "abstract": "", "status": it["review"]["status"],
+            "item": it}
+
+
+def build_landmark_prompt(d: dict) -> str:
+    it = d["item"]
+    rv = it["review"]
+    src = ("Bondy and Murty, Graph Theory (GTM 244), Appendix A: unsolved problems"
+           if it["source"] == "bondy_murty" else f"OpenProblemGarden ({it.get('canonical_url')})")
+    parts = [
+        "Attack the following open graph-theory problem.",
+        "",
+        f"Catalog id: {it['id']}",
+        f"Title: {it.get('title')}",
+        f"Source: {src}; importance: {it['importance']}",
+        f"Attributed to: {it.get('attributed_to') or '?'} ({it.get('attributed_year') or '?'})",
+        "",
+        LANDMARK_TASK,
+        "=== Problem statement ===",
+        it["statement_text"][:8000],
+    ]
+    if it.get("context_text"):
+        parts += ["", "=== Context ===", it["context_text"][:6000]]
+    parts += ["", f"=== Literature review (status `{rv['status']}`, as of {rv['reviewed_at']}) ===",
+              rv["summary"] or "(none)"]
+    for s in rv["since_posted"][:15]:
+        ref = s.get("arxiv_id") and f"arXiv:{s['arxiv_id']}" or s.get("doi") or s.get("url") or ""
+        parts.append(f"- {s.get('authors')} ({s.get('year')}), {s.get('title')} [{ref}] "
+                     f"({s.get('kind')}): {s.get('claim')}")
+    if it.get("openai_math"):
+        parts += ["", "=== Related result in github.com/openai/math ===", it["openai_math"]]
+    if it.get("prior_attempts"):
+        parts += ["", "=== Earlier attempts by language models (unverified) ==="]
+        for a in it["prior_attempts"]:
+            parts.append(f"- {a['model']} ({(a.get('when') or '')[:10]}): verdict {a['verdict']} "
+                         f"({a['confidence']}): {a['one_line']} Caveats: {a['caveats']}")
+    return "\n".join(parts) + "\n"
+
+
 def fetch_dossier(rec: dict) -> dict:
+    if rec.get("source") == "landmark" or CORPUS == "landmark":
+        return fetch_landmark_dossier(rec)
+    if rec.get("source") == "more_open" or CORPUS == "more_open":
+        return fetch_more_open_dossier(rec)
     if rec.get("retry_of"):
         return fetch_retry_dossier(rec)
     if rec.get("source") == "opg" or CORPUS == "opg":
@@ -807,6 +1222,10 @@ def build_retry_prompt(d: dict) -> str:
 
 
 def build_prompt(dossier: dict) -> str:
+    if dossier.get("source") == "landmark":
+        return build_landmark_prompt(dossier)
+    if dossier.get("source") == "more_open":
+        return build_more_open_prompt(dossier)
     if dossier.get("source") == "retry":
         return build_retry_prompt(dossier)
     if dossier.get("source") == "opg":
@@ -860,6 +1279,9 @@ def parse_verdict(text: str) -> dict:
     except json.JSONDecodeError:
         return default
     default.update({k: data.get(k, default.get(k)) for k in default})
+    for k in ("fidelity", "statement_used", "status_check", "status_sources", "new_relative_to"):
+        if k in data:
+            default[k] = data[k]
     return default
 
 
@@ -902,20 +1324,56 @@ def usage_from_response(resp) -> dict:
     }
 
 
-def call_sol(prompt: str, max_output_tokens: int, timeout_s: int):
+def _cancel_and_settle(client, rid: str, why: str):
+    """Cancel a background response we stop waiting for and return it once it is terminal.
+
+    Releasing the reserve without cancelling would leave a request that can still finish and be billed
+    outside the wallet. A cancelled response still reports the tokens it used, so the caller records
+    its real cost like any other call.
+    """
+    log(f"  ✗ {rid}: {why}; cancelling")
+    try:
+        client.responses.cancel(rid)
+    except Exception as exc:  # noqa: BLE001 -- it may have just finished; the retrieve below tells
+        log(f"  … cancel {rid} failed ({exc})")
+    t0 = time.time()
+    while time.time() - t0 < CANCEL_WAIT_S:
+        try:
+            resp = client.responses.retrieve(rid)
+            if resp.status not in {"queued", "in_progress", "cancelling"}:
+                log(f"  ✗ {rid}: now {resp.status}")
+                return resp
+        except Exception as exc:  # noqa: BLE001
+            log(f"  … retrieve {rid} failed ({exc})")
+        time.sleep(15)
+    raise UnsettledCall(f"{rid}: {why}, and still not cancelled after {CANCEL_WAIT_S}s")
+
+
+def call_sol(prompt: str, max_output_tokens: int, timeout_s: int, window=_UNSET, on_created=None):
     from openai import OpenAI
 
     client = OpenAI(timeout=timeout_s)
+    instructions = INSTRUCTIONS
+    if CORPUS in WEB_CORPORA:
+        instructions = INSTRUCTIONS.replace(
+            "with exactly these keys", "with these keys (plus the extra keys the task asks for)")
     kwargs = dict(
         model=MODEL,
-        instructions=INSTRUCTIONS,
+        instructions=instructions,
         input=[{"role": "user", "content": prompt}],
         max_output_tokens=max_output_tokens,
         reasoning={"effort": "max", "mode": "pro", "summary": "auto"},
         store=True,
     )
-    if SERVICE_TIER != "default":
+    if CORPUS in WEB_CORPORA:
+        kwargs["tools"] = [{"type": "web_search", "filters": {"blocked_domains": WEB_SEARCH_BLOCKED}}]
+    win = WINDOW if window is _UNSET else window
+    if win:
+        kwargs["service_tier"] = "default"
+        kwargs["extra_body"] = {"background_options": {"completion_window": win}}
+    elif SERVICE_TIER != "default":
         kwargs["service_tier"] = SERVICE_TIER
+    poll_s = 60 if win else 8
     last_exc: Exception | None = None
     for attempt in range(8):
         try:
@@ -923,20 +1381,31 @@ def call_sol(prompt: str, max_output_tokens: int, timeout_s: int):
                 resp = client.responses.create(background=True, **kwargs)
                 background = True
             except Exception as exc:  # noqa: BLE001
+                if win:  # a window request only exists in background: never fall back to a sync call
+                    raise
                 log(f"background create failed ({exc}); retrying synchronously")
                 resp = client.responses.create(**kwargs)
                 background = False
             if background:
                 rid = resp.id
+                if on_created:
+                    on_created(rid)
                 t0 = time.time()
                 while resp.status in {"queued", "in_progress"}:
                     if time.time() - t0 > timeout_s:
-                        raise TimeoutError(
-                            f"Sol call {rid} exceeded {timeout_s}s (status={resp.status})"
-                        )
-                    time.sleep(8)
-                    resp = client.responses.retrieve(rid)
-                    log(f"  … {rid} status={resp.status}  {int(time.time()-t0)}s")
+                        return _cancel_and_settle(
+                            client, rid, f"exceeded {timeout_s}s (status={resp.status})")
+                    if CUTOFF is not None and time.time() >= CUTOFF:
+                        return _cancel_and_settle(
+                            client, rid, f"hard cutoff reached (status={resp.status})")
+                    time.sleep(poll_s)
+                    try:
+                        resp = client.responses.retrieve(rid)
+                    except Exception as exc:  # noqa: BLE001 -- transient poll failure: the response lives on
+                        log(f"  … {rid} poll failed ({exc}); retrying")
+                        continue
+                    if not win or int(time.time() - t0) % 1800 < poll_s:
+                        log(f"  … {rid} status={resp.status}  {int(time.time()-t0)}s")
             return resp
         except Exception as exc:  # noqa: BLE001
             last_exc = exc
@@ -949,6 +1418,11 @@ def call_sol(prompt: str, max_output_tokens: int, timeout_s: int):
                 continue
             raise
     raise last_exc or RuntimeError("Sol call failed")
+
+
+def web_search_calls(resp) -> int:
+    return sum(1 for item in (getattr(resp, "output", None) or [])
+               if getattr(item, "type", None) == "web_search_call")
 
 
 def dump_response(resp) -> dict:
@@ -1023,7 +1497,11 @@ def attack_one(rec: dict, max_out: int, timeout_s: int, force: bool = False) -> 
     """Attack one record. Returns a short status tag."""
     out_dir = ATTACKS / rec["id"]
     out_dir.mkdir(parents=True, exist_ok=True)
-    ok, reserved, rem = try_reserve(max_out)
+    win = choose_window()
+    if win == "stop":
+        log(f"STOP {rec['id']}: too close to the deadline for any call")
+        return "deadline"
+    ok, reserved, rem = try_reserve(max_out, win)
     if not ok:
         log(f"STOP {rec['id']}: {rem.get('stop_reason')}")
         return "budget"
@@ -1061,11 +1539,13 @@ def attack_one(rec: dict, max_out: int, timeout_s: int, force: bool = False) -> 
                     "dossier_meta": {
                         k: dossier[k]
                         for k in dossier
-                        if k not in {"page_text", "abstract"}
+                        if k not in {"page_text", "abstract", "paper_excerpt", "item"}
                     },
                     "started": utc_now(),
                     "model": MODEL,
-                    "service_tier": SERVICE_TIER,
+                    "service_tier": "default" if MODEL in WINDOW_MODELS else SERVICE_TIER,
+                    "completion_window": win,
+                    "tools": ["web_search"] if CORPUS in WEB_CORPORA else [],
                     "corpus": CORPUS,
                     "reasoning": {"effort": "max", "mode": "pro"},
                 },
@@ -1074,10 +1554,13 @@ def attack_one(rec: dict, max_out: int, timeout_s: int, force: bool = False) -> 
             + "\n"
         )
         t0 = time.time()
-        resp = call_sol(prompt, max_output_tokens=max_out, timeout_s=timeout_s)
+        resp = call_sol(prompt, max_output_tokens=max_out, timeout_s=timeout_s, window=win,
+                        on_created=lambda rid: (out_dir / "response_id.txt").write_text(rid + "\n"))
         elapsed = time.time() - t0
         usage = usage_from_response(resp)
-        usd = price_usd(usage["input_tokens"], usage["output_tokens"], usage["cached_tokens"])
+        usage["web_search_calls"] = web_search_calls(resp)
+        usd = price_usd(usage["input_tokens"], usage["output_tokens"], usage["cached_tokens"], window=win)
+        usd += usage["web_search_calls"] * WEB_SEARCH_USD_PER_CALL
         spend = load_spend()
         text = getattr(resp, "output_text", None) or ""
         verdict = parse_verdict(text)
@@ -1126,11 +1609,30 @@ def attack_one(rec: dict, max_out: int, timeout_s: int, force: bool = False) -> 
             f"in_flight={rem['in_flight']}"
         )
         return verdict.get("verdict") or "unknown"
+    except UnsettledCall as exc:
+        # do NOT release: the request may still be billed; settle it by hand (response_id.txt)
+        (out_dir / "error.txt").write_text(f"{utc_now()} {type(exc).__name__}: {exc} (reserve kept)\n")
+        log(f"ERROR {rec['id']}: {exc}; reserve ${reserved:.2f} kept")
+        return "error"
     except Exception as exc:  # noqa: BLE001
         release_reserve(reserved)
         (out_dir / "error.txt").write_text(f"{utc_now()} {type(exc).__name__}: {exc}\n")
         log(f"ERROR {rec['id']}: {exc}")
         return "error"
+
+
+def cmd_prompt(args: argparse.Namespace) -> None:
+    """Dry run: build the dossier and prompt for some records, make no API call."""
+    out = Path(args.out)
+    out.mkdir(parents=True, exist_ok=True)
+    recs = select_records(args)
+    for rec in recs:
+        d = fetch_dossier(rec)
+        prompt = build_prompt(d)
+        (out / f"{rec['id']}.prompt.md").write_text(prompt)
+        print(f"{rec['id']}: {len(prompt)} chars (~{len(prompt) // 4} tokens), paper via {d.get('paper_how')}")
+    print(f"model {MODEL}, window {WINDOW}, tier {'default' if WINDOW else SERVICE_TIER}, "
+          f"rate multiplier {tier_mult()}")
 
 
 def cmd_run(args: argparse.Namespace) -> None:
@@ -1148,7 +1650,7 @@ def cmd_run(args: argparse.Namespace) -> None:
             timeout_s=args.timeout,
             force=bool(args.id),
         )
-        if tag == "budget":
+        if tag in ("budget", "deadline"):
             break
 
 
@@ -1164,7 +1666,10 @@ def _sweep_worker(deadline: float, max_out: int, timeout_s: int) -> None:
     while time.time() < deadline:
         spend = load_spend()
         rem = remaining(spend)
-        need_eur = usd_to_eur(spend.get("conservative_max_usd_per_call", 3.5), spend)
+        win = choose_window()
+        if win == "stop":
+            return
+        need_eur = usd_to_eur(reserve_amount(max_out, spend, win), spend)
         if rem["remaining_usable_eur"] < need_eur:
             if rem["in_flight"] == 0:
                 return
@@ -1187,6 +1692,9 @@ def _sweep_worker(deadline: float, max_out: int, timeout_s: int) -> None:
         if rec is None:
             return
         tag = attack_one(rec, max_out=max_out, timeout_s=timeout_s, force=False)
+        if tag == "deadline":
+            _unclaim(rec["id"])
+            return
         if tag == "budget":
             _unclaim(rec["id"])
             time.sleep(10)
@@ -1302,7 +1810,9 @@ def write_results_md(rows: list[dict] | None = None) -> Path:
 Auto-generated from `{attacks_dir}/*/verdict.json` by `python attack.py summary`.
 **These are unrefereed model self-reports.** A `proved` / `disproved` label is
 not a theorem. `would_publish` is the model's own claim that it would submit
-the writeup to a journal.
+the writeup to a journal. When a writeup says that another author's work
+contains an error or a gap, that is the model's statement: we have not checked
+it and do not endorse it.
 
 Catalog: [mlelarge/graph-conjectures](https://graph-theory-ai.github.io/graph-conjectures).
 Model: `{MODEL}`, reasoning effort `max`, `mode=pro`. Ultra / 64-subagent
@@ -1387,24 +1897,46 @@ def configure(args: argparse.Namespace) -> None:
     The OPG campaign keeps its own output directory, budget and ledger so it
     cannot disturb the arXiv/Sol artifacts already in `attacks/`.
     """
-    global CORPUS, MODEL, PRICE, SERVICE_TIER, DONE_DIRS
+    global CORPUS, MODEL, PRICE, SERVICE_TIER, DONE_DIRS, WINDOW, DEADLINE, RESERVE_FLOOR_USD, CUTOFF
     global ATTACKS, SPEND_PATH, LEDGER_PATH, LOCK_PATH, RESULTS_PATH
     CORPUS = getattr(args, "corpus", None) or "arxiv"
-    MODEL = getattr(args, "model", None) or (
-        "gpt-6-astra" if CORPUS == "opg" else "gpt-5.6-sol"
-    )
+    MODEL = getattr(args, "model", None) or {
+        "opg": "gpt-6-astra", "more_open": "gpt-6.2-astra", "landmark": "gpt-6.2-astra"}.get(CORPUS, "gpt-5.6-sol")
     if MODEL not in MODEL_PRICES:
         raise SystemExit(f"no price table for model {MODEL!r}; add one to MODEL_PRICES")
     PRICE = MODEL_PRICES[MODEL]
     SERVICE_TIER = getattr(args, "service_tier", None) or "flex"
     if SERVICE_TIER not in TIER_MULTIPLIER:
         raise SystemExit(f"unknown service tier {SERVICE_TIER!r}")
+    # Models without Flex: the discounted background window replaces it (8h by
+    # default, per the user's rule); --window none means standard rates.
+    win = getattr(args, "window", None) or "auto"
+    if MODEL in WINDOW_MODELS:
+        WINDOW = "8h" if win == "auto" else (None if win == "none" else win)
+        if SERVICE_TIER == "flex":
+            SERVICE_TIER = "default"  # flex does not exist on these models
+        if WINDOW and SERVICE_TIER != "default":
+            raise SystemExit(f"--window {WINDOW} needs the standard tier, not {SERVICE_TIER!r}")
+    elif win not in ("auto", "none"):
+        raise SystemExit(f"{MODEL} has no discounted background window")
+    if getattr(args, "deadline", None):
+        DEADLINE = datetime.fromisoformat(args.deadline).timestamp()
+        CUTOFF = DEADLINE + 50 * 60
+    if getattr(args, "cutoff", None):
+        CUTOFF = datetime.fromisoformat(args.cutoff).timestamp()
+    RESERVE_FLOOR_USD = getattr(args, "reserve_usd", None)
+    if WINDOW and hasattr(args, "timeout"):
+        args.timeout = max(args.timeout, (int(WINDOW[:-1]) + 1) * 3600)
     def _abs(value: str) -> Path:
         path = Path(value)
         return path if path.is_absolute() else ROOT / path
 
     if CORPUS == "opg":
         ATTACKS = ROOT / "attacks_opg"
+    elif CORPUS == "more_open":
+        ATTACKS = ROOT / "attacks_more_open"
+    elif CORPUS == "landmark":
+        ATTACKS = ROOT / "attacks_landmark"
     elif CORPUS == "retry":
         ATTACKS = ROOT / "attacks_retry"
     if getattr(args, "attacks_dir", None):
@@ -1427,14 +1959,25 @@ def configure(args: argparse.Namespace) -> None:
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__)
     common = argparse.ArgumentParser(add_help=False)
-    common.add_argument("--corpus", choices=["arxiv", "opg", "retry"], default="arxiv",
+    common.add_argument("--corpus", choices=["arxiv", "opg", "retry", "more_open", "landmark"], default="arxiv",
                         help="arxiv ranking (default), the OpenProblemGarden catalog, or "
                              "retry: still-open problems from earlier attacks, most promising first")
-    common.add_argument("--model", help="override the model (default: sol for arxiv, astra for opg)")
+    common.add_argument("--model", help="override the model (default: sol for arxiv, gpt-6-astra for opg, "
+                                        "gpt-6.2-astra for more_open)")
     common.add_argument("--attacks-dir", help="write attacks here (default: attacks/, or attacks_opg/ for --corpus opg)")
     common.add_argument("--wallet", help="directory holding spend.json/ledger.jsonl (default: the attacks dir)")
     common.add_argument("--done-dir", action="append", metavar="DIR",
                         help="also treat finished attacks in DIR as done; repeatable")
+    common.add_argument("--window", choices=["auto", "8h", "2h", "none"], default="auto",
+                        help="background completion window for models without Flex (gpt-6.2-*): "
+                             "auto = 8h (40%% off); 2h = 30%% off; none = standard rates")
+    common.add_argument("--deadline", help="ISO time with offset, e.g. 2026-11-30T23:45+01:00: every call must "
+                        "finish before it; the window (8h, 2h, standard) is picked per call from the time left, "
+                        "and no call starts when not even standard fits")
+    common.add_argument("--cutoff", help="ISO time with offset: cancel every call still queued or running "
+                        "then, so nothing is billed later (default with --deadline: deadline + 50 min)")
+    common.add_argument("--reserve-usd", type=float,
+                        help="per-call reserve floor, overriding the wallet's conservative_max_usd_per_call")
     common.add_argument("--service-tier", choices=sorted(TIER_MULTIPLIER), default="flex",
                         help="default flex: half the standard rate for the same model and "
                              "reasoning settings, which is the right trade for a batch sweep. "
@@ -1458,6 +2001,13 @@ def main() -> None:
     p_run.add_argument("--max-output-tokens", type=int, default=128_000)
     p_run.add_argument("--timeout", type=int, default=10_800, help="seconds")
     p_run.set_defaults(func=cmd_run)
+
+    p_pr = sub.add_parser("prompt", parents=[common], help="dry run: write prompts, no API call")
+    p_pr.add_argument("--id")
+    p_pr.add_argument("--next", action="store_true")
+    p_pr.add_argument("--limit", type=int)
+    p_pr.add_argument("--out", required=True, help="directory for the prompt files")
+    p_pr.set_defaults(func=cmd_prompt)
 
     p_sw = sub.add_parser("sweep", parents=[common], help="parallel attacks until budget or time is gone")
     p_sw.add_argument("--jobs", type=int, default=24, help="concurrent Sol calls")

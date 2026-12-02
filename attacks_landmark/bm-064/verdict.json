@@ -1,0 +1,22 @@
+{
+  "verdict": "partial",
+  "confidence": "high",
+  "one_line": "I obtain the full k-vertex intersection when n \u2264 11k \u2212 40, and without an order bound when deleting one of the two cycles leaves a forest or a graph with no five-vertex path.",
+  "would_publish": true,
+  "caveats": "The unrestricted conjecture remains open; the constant 40 uses the noncomplete-component refinement stated immediately after Jung's Theorem 1.",
+  "status_check": "partially_advanced",
+  "status_sources": [
+    "Jie Ma, Bo Ning, Ziyuan Zhao, Longest cycles intersect linearly in highly connected graphs, arXiv:2609.20724",
+    "Juan Guti\u00e9rrez, An improved bound for the intersection of two longest cycles in k-connected graphs, arXiv:2611.07145",
+    "Juan Guti\u00e9rrez, Christian Valqui, On two conjectures about the intersection of longest paths and cycles, arXiv:2310.03849, DOI:10.1016/j.disc.2024.114148"
+  ],
+  "new_relative_to": "Guti\u00e9rrez's Theorem 1 gives the exact conclusion for n \u2264 9k \u2212 30, and his Lemma 9 requires that both cycle exteriors exclude a four-vertex path. The argument below gives n \u2264 11k \u2212 40 and a one-sided exclusion of a five-vertex path.",
+  "id": "bm-064",
+  "model": "gpt-6.2-astra",
+  "usd": 2.134806,
+  "eur": 2.211221,
+  "elapsed_s": 8747.1,
+  "status": "completed",
+  "response_id": "resp_025d81f9c8e9f3be006b0d3b57f75887d2bdb649d64f1e38f6",
+  "when": "2026-11-30T11:26:58Z"
+}

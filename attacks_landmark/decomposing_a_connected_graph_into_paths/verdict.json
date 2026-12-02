@@ -1,0 +1,25 @@
+{
+  "verdict": "partial",
+  "confidence": "high",
+  "one_line": "The general conjecture remains open, but I obtain the exact path number for every odd semi-clique and for every graph with at least floor(n/2) universal vertices.",
+  "would_publish": true,
+  "caveats": "These are special cases, not a general proof. The odd semi-clique result is a short application of a published rainbow Hamilton decomposition theorem; I do not claim a new proof of that theorem.",
+  "status_check": "partially_advanced",
+  "status_sources": [
+    "Junhao Zhang, Qinghai Liu, Yanmei Hong, Gallai's path decomposition conjecture for K_5-minor-free graphs, arXiv:2611.21673",
+    "Jifu Lin, Heng Yang, Optimal path decompositions of sparse random graphs, arXiv:2610.37173",
+    "Idris Ali Shaik, Gallai's conjecture with two exceptional even vertices, DOI:10.5281/zenodo.23141299",
+    "Tong Zhang, Yang Zhang, Chuixiang Zhou, Gallai's Conjecture for Cartesian Product of Graphs, DOI:10.4208/aam.OA-2025-0033",
+    "Yanan Chu, Genghua Fan, Chuixiang Zhou, Gallai's conjecture and the path number of odd semi-cliques, DOI:10.1016/j.disc.2025.114725",
+    "Ramin Javadi, Meysam Miralaei, A conjecture on rainbow Hamiltonian cycle decomposition, arXiv:2403.17290, DOI:10.1016/j.disc.2025.114676"
+  ],
+  "new_relative_to": "Chu\u2013Fan\u2013Zhou give (4n+6)/7 as an upper bound for odd semi-cliques; the exact value obtained here is (n+1)/2, with a prescribed residual path. For graphs with at least floor(n/2) universal vertices, the second result replaces the n/2+o(n) dense-graph bound of Gir\u00e3o\u2013Granet\u2013K\u00fchn\u2013Osthus with an exact finite formula.",
+  "id": "decomposing_a_connected_graph_into_paths",
+  "model": "gpt-6.2-astra",
+  "usd": 2.256237,
+  "eur": 2.336998,
+  "elapsed_s": 9109.3,
+  "status": "completed",
+  "response_id": "resp_07b2c6c776d3acfc006b0d3b56a1cc87d29ffe0c0ac43a790c",
+  "when": "2026-11-30T11:32:59Z"
+}

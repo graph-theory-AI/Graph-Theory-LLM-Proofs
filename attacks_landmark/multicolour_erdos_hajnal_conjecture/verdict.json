@@ -1,0 +1,25 @@
+{
+  "verdict": "partial",
+  "confidence": "high",
+  "one_line": "For the prescribed rainbow triangle, adding a fourth host colour strictly decreases the guaranteed size of a colour-omitting set: I improve the upper bound from n^(1/3)(log n)^2 to n^(1/3) times less than any fixed positive power of any fixed iterated logarithm.",
+  "would_publish": true,
+  "caveats": "This is an upper bound from a construction, not the polynomial lower bound asserted by the conjecture; even the four-colour rainbow-triangle case remains open.",
+  "status_check": "partially_advanced",
+  "status_sources": [
+    "Tung H. Nguyen, Erd\u0151s\u2013Hajnal for excluding paths, arXiv:2610.24887v2",
+    "Shenwei Huang, Yidong Zhou and Yuwen Zhou, The Erd\u0151s\u2013Hajnal property for paths, arXiv:2611.01963",
+    "Maria Axenovich and Lea Weber, A note on the multicolour version of the Erd\u0151s\u2013Hajnal conjecture, DOI:10.1016/j.disc.2025.114437",
+    "Jacob Fox, Andrey Grinshpun and J\u00e1nos Pach, The Erd\u0151s\u2013Hajnal conjecture for rainbow triangles, arXiv:1303.2951",
+    "David Conlon, Jacob Fox and Vojt\u011bch R\u00f6dl, Hedgehogs are not colour blind, arXiv:1511.00563",
+    "Xiaoyu He, Ghaura Mahabaduge, Krishna Pothapragada, Josh Rooney and Jasper Seabold, Ramsey numbers of grid graphs, arXiv:2511.01215"
+  ],
+  "new_relative_to": "Axenovich\u2013Weber, Proposition 1, gives h_4(n,T)=O(n^(1/3)(log n)^2), also implicit in the concluding remarks of Conlon\u2013Fox\u2013R\u00f6dl. The construction below proves h_4(n,T)=o(h_3(n,T)) and improves the corresponding lower bound for their function F(t).",
+  "id": "multicolour_erdos_hajnal_conjecture",
+  "model": "gpt-6.2-astra",
+  "usd": 2.593718,
+  "eur": 2.68656,
+  "elapsed_s": 9110.9,
+  "status": "completed",
+  "response_id": "resp_059d6dcafe5c7b75006b0d3c8993b887d29580282b0439866e",
+  "when": "2026-11-30T11:38:08Z"
+}

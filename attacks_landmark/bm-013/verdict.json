@@ -1,0 +1,24 @@
+{
+  "verdict": "partial",
+  "confidence": "high",
+  "one_line": "Bondy's bound holds for every simple bridgeless graph of maximum degree at most four, and for every simple 2-connected graph with at most 2n\u22122 edges.",
+  "would_publish": true,
+  "caveats": "The general conjecture remains open; the proof uses the 2026 ordinary CDC theorem, and the novelty assessment is relative to the literature located.",
+  "status_check": "partially_advanced",
+  "status_sources": [
+    "J. A. Bondy, Small Cycle Double Covers of Graphs, DOI:10.1007/978-94-009-0517-7_4",
+    "Hong-Jian Lai, Xingxing Yu and Cun-Quan Zhang, Small Circuit Double Covers of Cubic Multigraphs, DOI:10.1006/jctb.1994.1012",
+    "Jorik Jooken, Ben Seamone and Carol T. Zamfirescu, Counting Small Cycle Double Covers, arXiv:2506.10604",
+    "Sang-il Oum, A proof of the cycle double cover conjecture by OpenAI: An exposition, arXiv:2607.16356v3",
+    "Jaehoon Kim, A proof of the Erd\u0151s\u2013Gallai cycle decomposition conjecture, arXiv:2610.07840v2"
+  ],
+  "new_relative_to": "Lai\u2013Yu\u2013Zhang plus the ordinary CDC theorem gives the stronger n/2 bound in the cubic case; Granville\u2013Moisiadis gives Bondy's bound in the even maximum-degree-four case. The argument below covers mixed degrees up to four and gives a separate sparsity theorem with no maximum-degree or planarity assumption.",
+  "id": "bm-013",
+  "model": "gpt-6.2-astra",
+  "usd": 2.419291,
+  "eur": 2.505889,
+  "elapsed_s": 9289.7,
+  "status": "completed",
+  "response_id": "resp_0664540e8d5ee1d7006b0d3b57281487d2a59c651f647fe60c",
+  "when": "2026-11-30T11:36:00Z"
+}

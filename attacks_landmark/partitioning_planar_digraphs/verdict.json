@@ -1,0 +1,26 @@
+{
+  "verdict": "partial",
+  "confidence": "high",
+  "one_line": "A planar orientation is 2-dicolorable if two vertices meet all its directed triangles, or if one vertex meets all but at most two of them.",
+  "would_publish": true,
+  "caveats": "The unrestricted conjecture remains open. The directed-triangle results do not depend on the 2026 proof of Barnette's conjecture; a separate one-edge corollary does.",
+  "status_check": "partially_advanced",
+  "status_sources": [
+    "Zhentao Li and Bojan Mohar, Planar digraphs of digirth four are 2-colourable, arXiv:1606.06114, Theorem 1.2 and Lemmas 2.2\u20132.3",
+    "Kolja Knauer and Petru Valicov, Cuts in matchings of 3-connected cubic graphs, arXiv:1712.06143, Proposition 4",
+    "Raphael Steiner, A Note on Graphs of Dichromatic Number 2, DOI 10.23638/DMTCS-22-4-11",
+    "Simon Dreyer, Feedback vertex sets in oriented graphs, arXiv:2607.13895, Corollary 9",
+    "OpenAI, Paired states and Hamiltonian cycles in cubic bipartite planar graphs, September 24, 2026 manuscript; exposition by Zhentao Li, A note on the proof of Barnette's conjecture, arXiv:2610.30490, Theorem 2",
+    "Jochen Harant, A Note on Barnette's Conjecture, DOI 10.7151/dmgt.1643",
+    "Laura Merker, Samuel Schneider and Torsten Ueckerdt, Characterizing Fixed-Treewidth Planar Graphs, arXiv:2611.14327, Theorem 1.4"
+  ],
+  "new_relative_to": "The directed-triangle criteria extend Li\u2013Mohar's one-common-vertex theorem, not just their digirth-four corollary. The one-edge corollary extends the two-induced-forests consequence of Barnette's theorem from properly 3-colorable planar graphs to graphs that become properly 3-colorable after deleting one edge.",
+  "id": "partitioning_planar_digraphs",
+  "model": "gpt-6.2-astra",
+  "usd": 2.76411,
+  "eur": 2.863051,
+  "elapsed_s": 5796.7,
+  "status": "completed",
+  "response_id": "resp_0eb6e53eb0f577e0006b0da02d7c3087d2b1108d239e8eef2b",
+  "when": "2026-11-30T17:48:01Z"
+}

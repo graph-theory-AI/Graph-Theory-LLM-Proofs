@@ -1,0 +1,28 @@
+{
+  "verdict": "partial",
+  "confidence": "high",
+  "one_line": "Every odd-hole-free graph in which a stable set meets all induced banners, or all induced darts, is 2-divisible.",
+  "would_publish": false,
+  "caveats": "The general conjecture remains unresolved. As in the original formulation, a 2-division is required only for induced subgraphs with at least one edge.",
+  "status_check": "partially_advanced",
+  "status_sources": [
+    "Ch\u00ednh T. Ho\u00e0ng and Colin McDiarmid, On the divisibility of graphs, DOI:10.1016/S0012-365X(01)00054-1",
+    "Maria Chudnovsky, Neil Robertson, Paul Seymour and Robin Thomas, K4-free graphs with no odd holes, DOI:10.1016/j.jctb.2009.10.001",
+    "Ch\u00ednh T. Ho\u00e0ng, On the structure of (banner, odd hole)-free graphs, arXiv:1510.02324",
+    "Wei Dong, Jia-lei Song and Bao-gang Xu, 2-divisibility of Some Odd Hole Free Graphs, DOI:10.1007/s10255-022-1110-8",
+    "Ch\u00ednh T. Ho\u00e0ng, On the structure of (dart, odd hole)-free graphs, arXiv:2504.20422; DOI:10.1007/s00373-026-03056-2",
+    "Zijian Deng and Caibing Chang, On the structure of some classes of (P2 \u222a P3)-free graphs, DOI:10.1007/s00373-025-02926-5",
+    "Zijian Deng and Chuanshu Wu, On the structure of some classes of hammer-free graphs, DOI:10.2139/ssrn.6788821",
+    "Shuang Sun and Yan Wang, $\\overline{2P_3}$-free graphs with no odd holes, DOI:10.13140/RG.2.2.14000.72967",
+    "Feng Liu, Shuang Sun, Yan Wang, Qi Wu and Jiasheng Zeng, Every fork-free graph is perfectly weight divisible, arXiv:2608.13519"
+  ],
+  "new_relative_to": "The banner-free and dart-free theorems require the configuration to be absent. I allow it to be present, provided deleting a set of clique number less than \u03c9(G)/3 destroys all its copies. The proof gives a sharp 2/3 bound for the clique number of a perfect transversal of the maximum cliques in the remaining graph.",
+  "id": "2_colouring_a_graph_without_a_monochromatic_maximum_clique",
+  "model": "gpt-6.2-astra",
+  "usd": 4.958294,
+  "eur": 5.135775,
+  "elapsed_s": 8990.0,
+  "status": "completed",
+  "response_id": "resp_0fd21b8ffb4f704a006b0d590cc05087d2969d583267277ee9",
+  "when": "2026-11-30T13:37:46Z"
+}

@@ -1,0 +1,26 @@
+{
+  "verdict": "partial",
+  "confidence": "high",
+  "one_line": "For fixed k, minimum outdegree exp(O_k(sqrt(log n))) suffices in every n-vertex digraph; for abelian Cayley digraphs, O(k^5) suffices independently of n.",
+  "would_publish": true,
+  "caveats": "The general bound still depends on the host order. In particular, it does not establish the existence of f(5).",
+  "status_check": "open",
+  "status_sources": [
+    "Chun-Hung Liu and Youngho Yoo, Tight minimum degree conditions for apex-outerplanar minors and subdivisions in graphs and digraphs, arXiv:2403.11470v2, Section 1.4",
+    "Daniela K\u00fchn, Deryk Osthus and Andrew Young, A note on complete subdivisions in digraphs of large outdegree, DOI 10.1002/jgt.20255, Theorem 2",
+    "William Lochet, Immersion of transitive tournaments in digraphs with large minimum outdegree, arXiv:1710.11482",
+    "Nemanja Dragani\u0107, David Munh\u00e1 Correia, Benny Sudakov and Raphael Yuster, Ramsey number of 1-subdivisions of transitive tournaments, DOI 10.1016/j.jctb.2022.06.001, Theorem 1.1",
+    "Raphael Steiner, Openly disjoint cycles and directed tree-width of regular digraphs, arXiv:2604.13700v2, Corollary 9 and Conjecture 5",
+    "Bin Chen, Jianfeng Hou, Xinmin Hou, Siyue Liu, Xinjie Wang and Xinyu Zhou, The exact digirth and out-degree bounds for C(k,k)-subdivision and out-forest in digraphs, arXiv:2610.38574, Theorem 1.4",
+    "Hao Zhang and Panpan Cheng, Sharp digirth bounds for C(k,k)-subdivisions in digraphs, arXiv:2611.00720v2"
+  ],
+  "new_relative_to": "For fixed k, K\u00fchn\u2013Osthus\u2013Young's Theorem 2 gives a sufficient outdegree of order n^(3/4), with the stronger bidirected target. For the transitive target, the argument below lowers the sufficient outdegree to exp(O_k(sqrt(log n))) and gives a local out-ball version.",
+  "id": "subdivision_of_a_transitive_tournament_in_digraphs_with_large_outdegree",
+  "model": "gpt-6.2-astra",
+  "usd": 2.386343,
+  "eur": 2.471762,
+  "elapsed_s": 4528.3,
+  "status": "completed",
+  "response_id": "resp_05a06131a2e5ae37006b0da02e73b087d2a2531a834abb0583",
+  "when": "2026-11-30T17:26:54Z"
+}

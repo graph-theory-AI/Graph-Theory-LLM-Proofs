@@ -1,0 +1,23 @@
+{
+  "verdict": "partial",
+  "confidence": "high",
+  "one_line": "The conjecture holds when the vertices of degree at least four induce a 2-degenerate graph, and every plane triangulation has an explicit 5-connected triangulated refinement satisfying the conjecture.",
+  "would_publish": false,
+  "caveats": "The refinement changes the graph, and its coloring does not descend to the original triangulation. Neither result improves the general eight-color bound.",
+  "status_check": "open",
+  "status_sources": [
+    "O. V. Borodin, On acyclic colorings of planar graphs, DOI:10.1016/0012-365X(79)90077-3",
+    "H. A. Kierstead, B. Mohar, S. \u0160pacapan, D. Yang, X. Zhu, The Two-Coloring Number and Degenerate Colorings of Planar Graphs, DOI:10.1137/070703697",
+    "Z. Dvo\u0159\u00e1k, A. Kabela, T. Kaiser, Planar graphs have two-coloring number at most 8, arXiv:1506.01412, DOI:10.1016/j.jctb.2017.12.003",
+    "Y. Gu, H. A. Kierstead, S. Oum, H. Qi, X. Zhu, 3-degenerate induced subgraph of a planar graph, arXiv:2002.07984"
+  ],
+  "new_relative_to": "Dvo\u0159\u00e1k\u2013Kabela\u2013Kaiser give eight colors in general; Borodin gives five for the one- and two-class conditions. The results below obtain the three- and four-class conditions with the same five colors on two classes, including 5-connected examples rather than sums along separating triangles.",
+  "id": "degenerate_colorings_of_planar_graphs",
+  "model": "gpt-6.2-astra",
+  "usd": 2.852368,
+  "eur": 2.954468,
+  "elapsed_s": 9230.1,
+  "status": "completed",
+  "response_id": "resp_06f896b4e72e8e66006b0d3c8a4e0887d288c9dad8114e97bf",
+  "when": "2026-11-30T11:40:08Z"
+}

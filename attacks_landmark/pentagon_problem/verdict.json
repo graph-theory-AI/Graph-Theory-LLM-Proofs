@@ -1,0 +1,25 @@
+{
+  "verdict": "partial",
+  "confidence": "high",
+  "one_line": "Girth at least 9 suffices for connected vertex-transitive cubic graphs of order 2p^m with p \u2265 5 prime, and odd girth greater than 11 suffices, sharply, for all generalized Petersen graphs.",
+  "would_publish": true,
+  "caveats": "The unrestricted Pentagon problem remains open; the ordinary-girth and odd-girth results concern different graph classes.",
+  "status_check": "open",
+  "status_sources": [
+    "Matt DeVos and Robert \u0160\u00e1mal, High-girth cubic graphs are homomorphic to the Clebsch graph, arXiv:math/0602580, DOI 10.1002/jgt.20580",
+    "Hamed Hatami, Random cubic graphs are not homomorphic to the cycle of size 7, arXiv:math/0701013",
+    "Mohammad Ghebleh, Theorems and computations in circular colourings of graphs, Simon Fraser University PhD thesis (2007), Theorem 5.4 and Proposition 5.5, OCLC 1127785902",
+    "Christian Schmidt, Nils-Eric Guenther and Lenka Zdeborov\u00e1, Circular Coloring of Random Graphs: Statistical Physics Investigation, arXiv:1605.06945",
+    "Amir Daneshgar and Meysam Madani, On the odd girth and the circular chromatic number of generalized Petersen graphs, arXiv:1501.06551, DOI 10.1007/s10878-016-0013-0",
+    "Reza Naserasr, Cyril Pujol and Lujia Wang, Winding number and circular coloring, arXiv:2606.25644"
+  ],
+  "new_relative_to": "Daneshgar\u2013Madani, Corollary 4, proved odd-pentagonality for two arithmetic subclasses of generalized Petersen graphs. I remove the arithmetic restrictions and give the sharp odd-girth cutoff. Separately, for the stated vertex-transitive orders I obtain a map to C_p itself at ordinary girth 9.",
+  "id": "pentagon_problem",
+  "model": "gpt-6.2-astra",
+  "usd": 2.306686,
+  "eur": 2.389254,
+  "elapsed_s": 9654.5,
+  "status": "completed",
+  "response_id": "resp_0415f566d1e422ef006b0d3c89dde487d2a1f6646c1a0e7313",
+  "when": "2026-11-30T11:47:12Z"
+}

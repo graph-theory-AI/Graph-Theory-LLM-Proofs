@@ -1,0 +1,25 @@
+{
+  "verdict": "partial",
+  "confidence": "high",
+  "one_line": "I prove acyclic 5-choosability for planar graphs in which deleting an independent set of vertices of degree at most four leaves components with at most one cycle each, and every such cycle is odd.",
+  "would_publish": false,
+  "caveats": "The unrestricted conjecture remains open; the novelty claim is relative to the literature located.",
+  "status_check": "partially_advanced",
+  "status_sources": [
+    "O. V. Borodin, D. G. Fon-Der-Flaass, A. V. Kostochka, A. Raspaud, E. Sopena, Acyclic list 7-coloring of planar graphs, DOI:10.1002/jgt.10035",
+    "O. V. Borodin, A. O. Ivanova, Acyclic 5-choosability of planar graphs without 4-cycles, DOI:10.1134/S0037446611030049",
+    "Min Chen, Yanfang He, Danjun Huang, Weifan Wang, On acyclic 4-choosability of planar graphs without cycles of length 4, 8 and 9, DOI:10.1016/j.disc.2026.115346",
+    "Luke Postle, Evelyne Smith-Roberge, Massimo Vicenzo, Acyclic List Colouring Locally Planar Graphs, arXiv:2412.09410",
+    "Micka\u00ebl Montassier, Pascal Ochem, Andr\u00e9 Raspaud, On the acyclic choosability of graphs, DOI:10.1002/jgt.20134",
+    "Daniel Gon\u00e7alves, Micka\u00ebl Montassier, Acyclic Choosability of Graphs with Small Maximum Degree, DOI:10.1007/11604686_21"
+  ],
+  "new_relative_to": "Borodin et al. give 7 for unrestricted planar graphs. Gon\u00e7alves\u2013Montassier give 5 for maximum degree at most four; for planar bipartite graphs the result here needs that degree bound on only one side. The more general partition theorem also allows adjacent 4-cycles and average degree tending to five.",
+  "id": "acyclic_list_colouring_of_planar_graphs",
+  "model": "gpt-6.2-astra",
+  "usd": 2.488053,
+  "eur": 2.577112,
+  "elapsed_s": 8630.9,
+  "status": "completed",
+  "response_id": "resp_0f5e1cad360c43d3006b0d3b58841087d29d4d5eb144e560c3",
+  "when": "2026-11-30T11:25:03Z"
+}

@@ -1,0 +1,32 @@
+{
+  "record": {
+    "id": "chromatic_number_of_frac_3_3_power_of_graph",
+    "tier": 1,
+    "score": 5,
+    "lean": "prove",
+    "status": "partial",
+    "title_md": "Chromatic number of $\\frac{3}{3}$-power of graph",
+    "paper": "Medium",
+    "source": "landmark",
+    "url": "http://www.openproblemgarden.org/op/chromatic_number_of_frac_3_3_power_of_graph"
+  },
+  "dossier_meta": {
+    "id": "chromatic_number_of_frac_3_3_power_of_graph",
+    "url": "http://www.openproblemgarden.org/op/chromatic_number_of_frac_3_3_power_of_graph",
+    "source": "landmark",
+    "arxiv_id": null,
+    "status": "partial"
+  },
+  "started": "2026-11-30T11:04:00Z",
+  "model": "gpt-6.2-astra",
+  "service_tier": "default",
+  "completion_window": "8h",
+  "tools": [
+    "web_search"
+  ],
+  "corpus": "landmark",
+  "reasoning": {
+    "effort": "max",
+    "mode": "pro"
+  }
+}

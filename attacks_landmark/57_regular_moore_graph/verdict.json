@@ -1,0 +1,26 @@
+{
+  "verdict": "partial",
+  "confidence": "high",
+  "one_line": "A potential 30-branch subgraph exists, disproving Smith\u2013Montemanni\u2019s proposed cutoff of 20, but even 56 branches are impossible if all matching permutations lie in one semiregular group.",
+  "would_publish": true,
+  "caveats": "The 30-branch configuration cannot be extended to a Moore graph. The unrestricted 57-branch existence question and the separate conjectured cutoff for cyclic constructions remain unresolved.",
+  "status_check": "partially_advanced",
+  "status_sources": [
+    "A. A. Makhnev, Moore graph with parameters (3250,57,0,1) does not exist, arXiv:2010.13443",
+    "Vance Faber and Jonathan Keegan, Existence of a Moore graph of degree 57 is still open, arXiv:2210.09577v6",
+    "Derek H. Smith and Roberto Montemanni, Potential Subgraphs of the Missing Moore Graph, DOI:10.3390/sym16121563",
+    "Derek H. Smith and Roberto Montemanni, The Moore Graph of Diameter 2 and Degree 57 via Cyclic Derangements, DOI:10.3390/axioms15050332",
+    "Yawara Ishida, No involutions in the missing Moore graph, arXiv:2606.29183v2",
+    "Paul Stankovski Wagner, Less is Moore, arXiv:2610.04815",
+    "Derek H. Smith and Roberto Montemanni, A Moore Graph of Diameter 2 and Degree 57 Cannot Be Constructed Using a Group of Derangements, DOI:10.3390/math14234318"
+  ],
+  "new_relative_to": "Smith\u2013Montemanni constructed potential subgraphs through t=20 and conjectured none exist for t>=21. I obtain t=30 and prove it optimal for bipartite leaf graphs. Their November 2026 Theorem 3 excludes t=57 in the semiregular-group model; I exclude t=56 in that model without assuming extendibility.",
+  "id": "57_regular_moore_graph",
+  "model": "gpt-6.2-astra",
+  "usd": 2.153749,
+  "eur": 2.230842,
+  "elapsed_s": 8626.7,
+  "status": "completed",
+  "response_id": "resp_054447e076dbb63f006b0d3b5894b487d2898ee7b450aa3e87",
+  "when": "2026-11-30T11:24:58Z"
+}

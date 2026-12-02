@@ -1,0 +1,26 @@
+{
+  "verdict": "partial",
+  "confidence": "high",
+  "one_line": "Every 4-edge-connected graph with no essential bond of size 6 through 10 has a nowhere-zero 3-flow; if it is essentially 11-edge-connected, its circular flow number is at most 80/27.",
+  "would_publish": true,
+  "caveats": "The unrestricted conjecture remains open. The proof uses two theorems from Jafari's November 2026 preprint; the circular bound is not claimed after gluing across essential 4- or 5-bonds.",
+  "status_check": "partially_advanced",
+  "status_sources": [
+    "L. M. Lov\u00e1sz, C. Thomassen, Y. Wu and C.-Q. Zhang, Nowhere-zero 3-flows and modulo k-orientations, DOI:10.1016/j.jctb.2013.06.003",
+    "H.-J. Lai and J. Li, Packing spanning trees in highly essentially connected graphs, DOI:10.1016/j.disc.2018.09.005",
+    "Jiaao Li and Xinyuan Li, Nowhere-zero 3-flows in graphs with forbidden edge-cuts, arXiv:2609.08377",
+    "Amir Jafari, Graphic additive bases and graph flows, arXiv:2610.07034v3; superseded by The Modular Nash--Williams Theorem, arXiv:2610.07034v4",
+    "Milad Ahanjideh and Istv\u00e1n Kov\u00e1cs, On nowhere-zero 3-flows in Cayley graphs on groups of order p^2 n, arXiv:2610.42099",
+    "Amir Jafari, Circular flows and bisections of random regular graphs, arXiv:2611.03763v2",
+    "Reza Naserasr, Jaeger conjecture and Jaeger-Zhang conjecture, arXiv:2611.08862"
+  ],
+  "new_relative_to": "Li\u2013Li's Theorem 2.8 excludes essential bonds of sizes 6 through 40; here 6 through 10 suffice. The essential-connectivity threshold is 11 rather than 23 in their Theorem A.1 or 14 from Lai\u2013Li plus Jafari. A second case below strengthens Jafari v3, Proposition 5.2, by allowing trivial 8-bonds.",
+  "id": "3_flow_conjecture",
+  "model": "gpt-6.2-astra",
+  "usd": 2.200518,
+  "eur": 2.279286,
+  "elapsed_s": 8931.9,
+  "status": "completed",
+  "response_id": "resp_02dc0f99ddd748b6006b0d3b587c5c87d29a5d961e68989fd5",
+  "when": "2026-11-30T11:30:04Z"
+}

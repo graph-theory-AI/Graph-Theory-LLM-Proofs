@@ -1,0 +1,21 @@
+{
+  "verdict": "already_resolved",
+  "confidence": "high",
+  "one_line": "Jaeger's conjecture is false: two explicit bridgeless cubic graphs on 52 vertices admit no Petersen coloring.",
+  "would_publish": false,
+  "caveats": "The 52-vertex counterexamples are not proved to have minimum order.",
+  "status_check": "disproved",
+  "status_sources": [
+    "Jan Goedgebeur, Jorik Jooken, Edita M\u00e1\u010dajov\u00e1, Davide Mattiolo, Giuseppe Mazzuoccolo, and Nikolay Ulyanov, Disproving the Petersen Coloring Conjecture: Theoretical Analysis and an Infinite Family of Counterexamples, arXiv:2608.10028v4, \u00a73, Theorem 6 and Figures 6 and 8; \u00a74, Theorem 8.",
+    "Bryce Putman, A 112-Vertex Counterexample to the Petersen Coloring Conjecture, arXiv:2608.10012, Theorem 1.1 and \u00a75."
+  ],
+  "new_relative_to": "",
+  "id": "petersen_coloring_conjecture",
+  "model": "gpt-6.2-astra",
+  "usd": 0.337386,
+  "eur": 0.349462,
+  "elapsed_s": 7361.5,
+  "status": "completed",
+  "response_id": "resp_090c429a46aa5c6d006b0d3b57011087d2989c5dcea37b1398",
+  "when": "2026-11-30T11:03:52Z"
+}

@@ -1,0 +1,26 @@
+{
+  "verdict": "partial",
+  "confidence": "high",
+  "one_line": "Bouchet's conjecture holds if the maximum number of pairwise vertex-disjoint unbalanced cycles is at most two, or at most five when the graph is 3-edge-connected.",
+  "would_publish": true,
+  "caveats": "The general conjecture remains open. The obstruction proved here rules out lifting a prescribed modular flow, not the possibility of choosing a different one.",
+  "status_check": "partially_advanced",
+  "status_sources": [
+    "Miaomiao Han, Jiaao Li, Rong Luo, Xiangqian Zhou, Nowhere-zero 9-flows of signed graphs, arXiv:2611.27023",
+    "Jing Chen, Genghua Fan, Integral Flows on Bidirected Eulerian Graphs, DOI:10.37236/14075",
+    "Kathryn Nurse, Bouchet's conjecture for cyclically 5-edge-connected, cubic signed graphs, arXiv:2601.05692",
+    "Matt DeVos, Kathryn Nurse, Robert \u0160\u00e1mal, Nowhere-zero 8-flows in 3-edge-connected signed graphs, arXiv:2512.18923",
+    "Matt DeVos, Jiaao Li, You Lu, Rong Luo, Cun-Quan Zhang, Zhang Zhang, Flows on flow-admissible signed graphs, arXiv:1908.10853",
+    "You Lu, Rong Luo, Michael Schubert, Eckhard Steffen, Cun-Quan Zhang, Flows on signed graphs without long barbells, arXiv:1908.11004",
+    "Xiao Wang, You Lu, Cun-Quan Zhang, Shenggui Zhang, Six-flows on almost balanced signed graphs, DOI:10.1002/jgt.22460"
+  ],
+  "new_relative_to": "The unrestricted-connectivity case extends the no-long-barbell 6-flow theorem and the two-vertex-transversal 6-flow theorem. In the 3-edge-connected class it improves the known 8-flow guarantee to 6 under a packing bound of five. The proof also weakens Nurse's cyclic cut hypothesis and does not require cubicity.",
+  "id": "bouchets_6_flow_conjecture",
+  "model": "gpt-6.2-astra",
+  "usd": 2.096741,
+  "eur": 2.171793,
+  "elapsed_s": 8391.4,
+  "status": "completed",
+  "response_id": "resp_0d3e30e685563b9a006b0d3b5603f487d2865cd3022f49edf0",
+  "when": "2026-11-30T11:20:58Z"
+}

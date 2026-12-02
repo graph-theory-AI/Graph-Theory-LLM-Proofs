@@ -1,0 +1,23 @@
+{
+  "verdict": "partial",
+  "confidence": "high",
+  "one_line": "Every finite simple graph with at least four edges, vertex-cover number k, and more than k(k+5)/2 nonisolated vertices is edge-reconstructible.",
+  "would_publish": false,
+  "caveats": "This is a sparse-case result, not a resolution. I did not find the vertex-cover bound in the literature checked, but have not established priority exhaustively.",
+  "status_check": "partially_advanced",
+  "status_sources": [
+    "Cogentic (Google Research, using Gemini 4), Unconditional Edge Reconstruction of Simple Graphs of Linear Density, November 25, 2026, repository commit 4a7bc8ab0bc7, Theorem 1.1 and Corollary 1.2; no arXiv ID or DOI found for the graph manuscript.",
+    "Joshua A. Grochow and Jacob Urisman, Geometric Complexity Theory and Graph Isomorphism, arXiv:2606.26244v2, Theorem 7.5.",
+    "George Tsoukalas et al., Advancing Mathematics Research with AI-Driven Formal Proof Search, arXiv:2605.22763v2, weak bipartite graph reconstruction theorem.",
+    "Vladim\u00edr M\u00fcller, The edge reconstruction hypothesis is true for graphs with more than n \u00b7 log\u2082 n edges, DOI 10.1016/0095-8956(77)90074-0."
+  ],
+  "new_relative_to": "The vertex-cover bound covers graphs below Cogentic's reported m \u2265 1000n threshold without improving that density constant. It also gives a uniform large-order case for every fixed bipartition-side size, whereas Seierstad's small-part results cover all side sizes up to five and some cases for six.",
+  "id": "edge_reconstruction_conjecture",
+  "model": "gpt-6.2-astra",
+  "usd": 4.922655,
+  "eur": 5.098861,
+  "elapsed_s": 10677.1,
+  "status": "completed",
+  "response_id": "resp_06cc0a170617e0f0006b0d3b58e3d887d2a0cfee9109692506",
+  "when": "2026-11-30T11:59:09Z"
+}

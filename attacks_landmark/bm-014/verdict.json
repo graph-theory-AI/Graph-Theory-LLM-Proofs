@@ -1,0 +1,26 @@
+{
+  "verdict": "partial",
+  "confidence": "high",
+  "one_line": "I prove a sharp prescribed-member result: if deleting an even subgraph C leaves at most four components, then C is a member of a five-cycle double cover exactly when contracting C gives a graph with a nowhere-zero 4-flow.",
+  "would_publish": true,
+  "caveats": "The four-component bound is sharp for a prescribed C. The argument does not produce a suitable C in every bridgeless graph.",
+  "status_check": "partially_advanced",
+  "status_sources": [
+    "Sang-il Oum, A proof of the cycle double cover conjecture by OpenAI: An exposition, arXiv:2607.16356, Theorem 18 and Conjecture 20",
+    "Radek Hu\u0161ek and Robert \u0160\u00e1mal, Exponentially Many Circuit Double Covers, arXiv:2607.24724, Theorem 3.16",
+    "Arthur Hoffmann-Ostenhof, Cun-Quan Zhang and Zhang Zhang, Cycle double covers and non-separating cycles, DOI 10.1016/j.ejc.2019.06.006, Theorem 3.1",
+    "Jean Paul Zerafa, A tris of perfect matchings in bridgeless claw-free cubic graphs, arXiv:2609.28118",
+    "Huaibin Zhou and Xiumei Wang, Covering Bridgeless Claw-Free Cubic Graphs with Perfect Matchings, arXiv:2610.01137v2",
+    "Nikolay Ulyanov, Graph Puzzles III.2-preview: Strong five-cycle double covers, DOI 10.5281/zenodo.23189149",
+    "Felipe Santib\u00e1\u00f1ez-Leal, Exact Invariants of Five Counterexamples to the Petersen Coloring Conjecture: Covers, Flows, Defect Two and Unbounded Abnormal Edges, DOI 10.5281/zenodo.24239715"
+  ],
+  "new_relative_to": "Hoffmann-Ostenhof\u2013Zhang\u2013Zhang require G\u2212E(C) to be connected; Ulyanov allows a disconnected complement when C is a single circuit in a cubic graph. The result below allows both sides to be disconnected, with no bound on the number of circuits of C, and determines the sharp uniform bound on the number of components of G\u2212E(C).",
+  "id": "bm-014",
+  "model": "gpt-6.2-astra",
+  "usd": 2.145418,
+  "eur": 2.222212,
+  "elapsed_s": 8809.6,
+  "status": "completed",
+  "response_id": "resp_08472eabe47450ea006b0d3b5738a887d299b31db1fc30564c",
+  "when": "2026-11-30T11:28:00Z"
+}

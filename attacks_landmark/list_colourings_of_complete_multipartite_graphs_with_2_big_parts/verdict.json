@@ -1,0 +1,21 @@
+{
+  "verdict": "partial",
+  "confidence": "high",
+  "one_line": "For every a \u2265 3 and k = t + 2 \u2265 100a^7, the first b for which K_{a,b}+K_t is not k-choosable is exactly 1 + k ceil(k/(a\u22121)), determining phi(a,b) for each fixed a and all sufficiently large b.",
+  "would_publish": true,
+  "caveats": "The cutoff is deliberately coarse, and the exact value for arbitrary pairs, including the balanced regime, is not settled.",
+  "status_check": "partially_advanced",
+  "status_sources": [
+    "Kennedy Cano, Emily Gutknecht, Gautham Kappaganthula, George Miller, Jeffrey A. Mudrock, Ezekiel Thornburgh, On the Ohba Number and Generalized Ohba Numbers of Complete Bipartite Graphs, arXiv:2403.06291v3, DOI:10.1007/s00373-026-03039-3",
+    "Alper Ferudun, On the Ohba Number of K_{3,b}: Exact Values for b \u2264 8 by a Certified Exhaustive Search, DOI:10.5281/zenodo.23411921"
+  ],
+  "new_relative_to": "Cano et al., Theorems 8\u20139, give the obstructing construction; I prove the matching choosability result for all sufficiently large t relative to a. This proves the eventual form of Ferudun's Conjecture 1.4 for a=3. The recolouring argument also answers Cano et al.'s asymptotic Question 14.",
+  "id": "list_colourings_of_complete_multipartite_graphs_with_2_big_parts",
+  "model": "gpt-6.2-astra",
+  "usd": 1.841197,
+  "eur": 1.907102,
+  "elapsed_s": 8145.8,
+  "status": "completed",
+  "response_id": "resp_062dc910989cba3e006b0d6020693087d28a06bfa77216dc44",
+  "when": "2026-11-30T13:53:54Z"
+}

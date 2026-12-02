@@ -1,0 +1,25 @@
+{
+  "verdict": "partial",
+  "confidence": "high",
+  "one_line": "For a finite simple digraph with independence number a and induced matching number h, I prove that arc-connectivity at least 3 + min(12a, 36h) suffices for every prescribed out-root to have a nonseparating out-branching.",
+  "would_publish": true,
+  "caveats": "The bounds are sufficient, not claimed sharp. Neither parameter is bounded on all digraphs, so the universal-k conjecture remains open.",
+  "status_check": "open",
+  "status_sources": [
+    "Hangning Liu, J\u00f8rgen Bang-Jensen, Jin Yan, Jia Zhou, Complexity of Arc-Decompositions involving Perfect Matchings and Cycle Factors, arXiv:2608.24031v1 and v2",
+    "J\u00f8rgen Bang-Jensen, St\u00e9phane Bessy, Fr\u00e9d\u00e9ric Havet, Anders Yeo, Arc-disjoint in- and out-branchings in digraphs of independence number at most 2, arXiv:2003.02107",
+    "J\u00f8rgen Bang-Jensen, St\u00e9phane Bessy, Anders Yeo, Non-separating spanning trees and out-branchings in digraphs of independence number 2, arXiv:2007.02834",
+    "Ran Gu, Gregory Gutin, Shasha Li, Yongtang Shi, Zhenyu Taoqiu, The smallest number of vertices in a 2-arc-strong digraph which has no good pair, arXiv:2012.03742",
+    "Jiangdong Ai, Yiming Hao, Zhaoxiang Li, Qi Shao, Arc-disjoint in- and out-branchings in semicomplete split digraphs, arXiv:2410.12575",
+    "SangHyun Park, Arc-disjoint Hamiltonian paths in Cayley digraphs with a normal difference subgroup, arXiv:2610.03763"
+  ],
+  "new_relative_to": "Bang-Jensen\u2013Bessy\u2013Havet\u2013Yeo guarantee some pair for independence number two, and Bang-Jensen\u2013Bessy\u2013Yeo guarantee a nonseparating out-branching under additional degree hypotheses without prescribing its root. The result here prescribes the root, applies to every bounded independence number and even bounded induced matching number, and gives a case at arc-connectivity three.",
+  "id": "arc_disjoint_out_branching_and_in_branching",
+  "model": "gpt-6.2-astra",
+  "usd": 4.831042,
+  "eur": 5.003969,
+  "elapsed_s": 9293.4,
+  "status": "completed",
+  "response_id": "resp_0e2955732f525eba006b0d5b2e3e9c87d2ad01632a05c9062d",
+  "when": "2026-11-30T13:51:55Z"
+}

@@ -1,0 +1,25 @@
+{
+  "verdict": "partial",
+  "confidence": "high",
+  "one_line": "Every Hamiltonian graph of maximum degree at most six has a circular embedding; at maximum degree four, any specified Hamiltonian cycle can be made facial with a 5-colorable dual.",
+  "would_publish": true,
+  "caveats": "The surface need not be orientable. The general conjecture remains open; novelty is relative to the literature located.",
+  "status_check": "open",
+  "status_sources": [
+    "Sang-il Oum, A proof of the cycle double cover conjecture by OpenAI: An exposition, arXiv:2607.16356v3",
+    "Radek Hu\u0161ek and Robert \u0160\u00e1mal, Exponentially Many Circuit Double Covers, arXiv:2607.24724",
+    "Cun-Quan Zhang, Some Early Results by Tutte Regarding the Cycle Double Cover Conjecture in 1948, arXiv:2609.10618",
+    "Xiaoya Zha, Closed 2-cell Embeddings of 5-crosscap Embeddable Graphs, DOI:10.1006/eujc.1995.0116",
+    "Cun-Quan Zhang, Nowhere-zero 4-flows and cycle double covers, DOI:10.1016/0012-365X(95)00047-Z",
+    "Giuseppe Mazzuoccolo and Vahan Mkrtchyan, Normal edge-colorings of cubic graphs, arXiv:1804.09449"
+  ],
+  "new_relative_to": "Zhang's Theorem 2.6 gives a double cover by even subgraphs containing a prescribed Hamiltonian cycle, not a facial cover. The construction below makes that cycle facial in a circular embedding for maximum degree four, then glues two such embeddings to reach degree six. Independently, the cubic flow-lifting result extends to all 2-connected subquartic graphs with at most two vertices of degree four.",
+  "id": "the_circular_embedding_conjecture",
+  "model": "gpt-6.2-astra",
+  "usd": 4.799536,
+  "eur": 4.971334,
+  "elapsed_s": 8989.7,
+  "status": "completed",
+  "response_id": "resp_0011ff29e714cd38006b0d57ea515087d2a31017087ece29bf",
+  "when": "2026-11-30T13:32:55Z"
+}

@@ -1,0 +1,27 @@
+{
+  "verdict": "partial",
+  "confidence": "high",
+  "one_line": "The general problem remains open, but the generalized degree polynomial already distinguishes every tree with exactly one or two vertices whose degrees are not 1 modulo a fixed odd integer.",
+  "would_publish": true,
+  "caveats": "The theorem requires at least one exceptional vertex. The subdivision result below also has explicit parity or end-order hypotheses. Neither result settles Stanley's conjecture, and the priority search is not exhaustive.",
+  "status_check": "partially_advanced",
+  "status_sources": [
+    "Keyang Feng, Reconstructing trees of diameter six from the ordinary chromatic symmetric function, Kyf-eng/diameter-six-chromatic-trees, v1.1.0, commit 2f6dc0b, November 27, 2026",
+    "Rosa Orellana and Mario Tomba, Proper implies improper for the chromatic symmetric function, arXiv:2611.18940",
+    "Saad A. Awan, First-Derivative Chromatic Symmetric Reconstruction for Proper Trees, arXiv:2609.13464v2",
+    "Zijian Zeng, Multiplicity-Isolated Cores and Chromatic Symmetric Reconstruction of Trees, arXiv:2608.18179",
+    "Cinna Davis / WadeDavis Codex research session, Recovering unequal core shapes across a balanced tree edge, November 2026, online research note",
+    "Jos\u00e9 Aliste-Prieto, Jeremy L. Martin, Jennifer D. Wagner and Jos\u00e9 Zamora, Chromatic symmetric functions and polynomial invariants of trees, arXiv:2402.10333, DOI 10.1112/blms.13144",
+    "Ricky Ini Liu and Michael Tang, Generalized degree polynomials of trees, arXiv:2411.18972",
+    "Sam Heil and Caleb Ji, On an Algorithm for Comparing the Chromatic Symmetric Functions of Trees, arXiv:1801.07363"
+  ],
+  "new_relative_to": "Aliste-Prieto\u2013Martin\u2013Wagner\u2013Zamora recover the generalized degree polynomial, and prior polarized versions keep track of two supplied vertices. Here degree residues recover enough of the polarized data from the ordinary, unmarked polynomial to reconstruct the tree. A second application removes the large-subdivision threshold in the Davis/Codex single-edge result for odd-degree trees when the number of inserted vertices is odd or the two end orders differ.",
+  "id": "does_the_symmetric_chromatic_function_distinguish_trees",
+  "model": "gpt-6.2-astra",
+  "usd": 2.618088,
+  "eur": 2.711802,
+  "elapsed_s": 9530.6,
+  "status": "completed",
+  "response_id": "resp_0b0bc6925296c55a006b0d586a805487d2a6ac2b18feef5e6d",
+  "when": "2026-11-30T13:44:05Z"
+}

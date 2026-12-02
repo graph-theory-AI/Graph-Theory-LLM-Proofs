@@ -1,0 +1,26 @@
+{
+  "verdict": "partial",
+  "confidence": "high",
+  "one_line": "Every graph whose proper minors have Euler genus at most 2 embeds in N_3, and a common obstruction for N_k and N_{k+1} can have at most floor((k+1)/4) blocks.",
+  "would_publish": true,
+  "caveats": "Existence for k >= 3 remains open. The Klein-bottle-only conclusion already appears in Petrenjuk and Petrenjuk; the result here allows different surfaces for different minors.",
+  "status_check": "open",
+  "status_sources": [
+    "Bojan Mohar and Petr \u0160koda, Excluded minors for the Klein bottle I. Low connectivity case, arXiv:2002.00258",
+    "Bojan Mohar and Petr \u0160koda, Excluded minors for the Klein bottle II. Cascades, arXiv:2002.00261",
+    "V. I. Petrenjuk and D. A. Petrenjuk, About Structure of Graph Obstructions for Klein Surface with 9 Vertices, DOI:10.34229/2707-451X.20.4.5, Theorem 1(1)",
+    "Russell Campbell, Finding Obstructions within Irreducible Triangulations, University of Victoria dissertation, hdl:1828/8212, Chapter 5",
+    "Hideto Ishihara, Fundamental theory of information technology, DOI:10.11517/jsaisigtwo.2025.AGI-031_01, Theorem 111 (invalid inference)",
+    "Sarah Houdaigoui and Ken-ichi Kawarabayashi, An almost quadratic bound for the minimal excluded minors for a surface, arXiv:2604.02796v2",
+    "Alec Shelley, The order of excluded minors for surfaces, Hexagon:2611.01149v1"
+  ],
+  "new_relative_to": "Petrenjuk and Petrenjuk state N_3 embeddability for Klein-bottle obstructions; Campbell proves it for subclasses of torus obstructions; Mohar and \u0160koda classify the connectivity-two case. The proof below covers all graphs whose proper minors have Euler genus at most two, and gives a local degree inequality and a block bound for higher-genus common obstructions.",
+  "id": "consecutive_non_orientable_embedding_obstructions",
+  "model": "gpt-6.2-astra",
+  "usd": 2.080958,
+  "eur": 2.155446,
+  "elapsed_s": 9832.8,
+  "status": "completed",
+  "response_id": "resp_02caa10bb97b0597006b0d3b58bfd087d2930453183e200973",
+  "when": "2026-11-30T11:45:05Z"
+}

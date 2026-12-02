@@ -1,0 +1,8 @@
+{
+  "input_tokens": 46344,
+  "output_tokens": 1928,
+  "cached_tokens": 0,
+  "reasoning_tokens": 1490,
+  "total_tokens": 48272,
+  "web_search_calls": 5
+}

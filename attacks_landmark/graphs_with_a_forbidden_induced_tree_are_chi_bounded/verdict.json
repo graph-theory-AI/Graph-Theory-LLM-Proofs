@@ -1,0 +1,24 @@
+{
+  "verdict": "partial",
+  "confidence": "high",
+  "one_line": "I obtain an O_{T,k}((log n)^k) chromatic bound for arbitrary T-free graphs of clique number at most k, and a bound independent of n for arbitrary subgraphs of shift graphs.",
+  "would_publish": true,
+  "caveats": "The unrestricted conjecture remains open. The exponent improvement uses Bierbaumer\u2013Buci\u0107's block-system lemma; their preprint also anticipates optimizations, so the comparison is to their stated theorem.",
+  "status_check": "partially_advanced",
+  "status_sources": [
+    "Martin Bierbaumer and Matija Buci\u0107, Polylogarithmic bound for the Gy\u00e1rf\u00e1s-Sumner conjecture, arXiv:2611.06699v1",
+    "Sarosh Adenwalla, Samuel Braunfeld, Tom\u00e1\u0161 Hons, John Sylvester and Viktor Zamaraev, Set-defined graph classes: \u03c7-boundedness meets tropical algebra, arXiv:2607.23754v2",
+    "Tung H. Nguyen and Sang-il Oum, Ramsey-type \u03c7-bounds for \u03c7-bounded graph classes, arXiv:2605.08848",
+    "Shenwei Huang, Yidong Zhou and Yuwen Zhou, A quasi-polynomial \u03c7-bound for P\u2086-free graphs, arXiv:2610.33407",
+    "Tung Nguyen, Alex Scott and Paul Seymour, Trees and near-linear stable sets, arXiv:2409.09397"
+  ],
+  "new_relative_to": "Theorem 1 of Bierbaumer\u2013Buci\u0107 gives exponent 14k for arbitrary hosts; the argument below gives exponent k. The shift-graph result extends Lemma 6.5 of Adenwalla et al. from induced subgraphs of canonical shift graphs to arbitrary subgraphs, answering their Problem 1.13.",
+  "id": "graphs_with_a_forbidden_induced_tree_are_chi_bounded",
+  "model": "gpt-6.2-astra",
+  "usd": 2.008013,
+  "eur": 2.079889,
+  "elapsed_s": 8927.8,
+  "status": "completed",
+  "response_id": "resp_0d252c8b059fcffa006b0d3c8a52e087d2b94c1fa5a5c8fe3f",
+  "when": "2026-11-30T11:35:05Z"
+}

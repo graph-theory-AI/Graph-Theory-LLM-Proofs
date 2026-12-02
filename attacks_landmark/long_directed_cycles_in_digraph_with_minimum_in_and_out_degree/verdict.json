@@ -1,0 +1,24 @@
+{
+  "verdict": "partial",
+  "confidence": "high",
+  "one_line": "Jackson's exact bound holds for every uniform t-fold blow-up of a strong oriented graph of minimum semidegree d when 2t>d, and an asymptotic (2-o(1))d cycle bound holds without regularity whenever d^4/(n^3 log n) tends to infinity.",
+  "would_publish": false,
+  "caveats": "The unrestricted exact conjecture remains open. The asymptotic result uses a November 2026 preprint; the blow-up result is independent of it.",
+  "status_check": "open",
+  "status_sources": [
+    "Bill Jackson, Long paths and cycles in oriented graphs, DOI:10.1002/jgt.3190050204",
+    "Allan Lo, Viresh Patel, Mehmet Akif Y\u0131ld\u0131z, Cycle Partitions in Dense Regular Digraphs and Oriented Graphs, arXiv:2309.11677, DOI:10.1017/fms.2025.28",
+    "Xinyao Ren, Yisai Xue, Ai Yang, An asymptotic form of Thomass\u00e9's directed path conjecture, arXiv:2611.29486",
+    "Bo Ning, Xiumin Wang, Counterexamples to two conjectures of Zhang on bipartite oriented graphs, DOI:10.1016/j.disc.2026.115464",
+    "Dhruv Mubayi, Jacques Verstra\u00ebte, Erd\u0151s-S\u00f3s for digraphs, arXiv:2609.10987"
+  ],
+  "new_relative_to": "Ren\u2013Xue\u2013Yang's Theorem 1.2 gives a path under a minimum outdegree condition; the argument below gives a cycle with the same leading constant in a polynomial range of orders. The exact blow-up case has neither the regularity nor the density hypothesis of Lo\u2013Patel\u2013Y\u0131ld\u0131z's Theorem 1.3.",
+  "id": "long_directed_cycles_in_digraph_with_minimum_in_and_out_degree",
+  "model": "gpt-6.2-astra",
+  "usd": 4.998973,
+  "eur": 5.17791,
+  "elapsed_s": 9838.6,
+  "status": "completed",
+  "response_id": "resp_01099491d50a5145006b0d3b5914c487d28a9aca5de04dbe5d",
+  "when": "2026-11-30T11:45:11Z"
+}

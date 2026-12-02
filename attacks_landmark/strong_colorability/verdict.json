@@ -1,0 +1,27 @@
+{
+  "verdict": "partial",
+  "confidence": "high",
+  "one_line": "For maximum degree two, I prove strong 4-colorability with up to six triangles, and improve the general bound on the number of vertices that must be left uncolored from n/22 to n/28.",
+  "would_publish": true,
+  "caveats": "The unrestricted conjecture remains open, including for maximum degree two; the recent packing results found in the status check have additional hypotheses.",
+  "status_check": "partially_advanced",
+  "status_sources": [
+    "P. E. Haxell, On the Strong Chromatic Number, DOI 10.1017/S0963548304006157",
+    "P. E. Haxell, An improved bound for the strong chromatic number, DOI 10.1002/jgt.20300",
+    "Ron Aharoni, Eli Berger, Ran Ziv, Independent systems of representatives in weighted graphs, DOI 10.1007/s00493-007-2086-y",
+    "Allan Lo, Nicol\u00e1s Sanhueza-Matamala, An asymptotic bound for the strong chromatic number, arXiv:1711.08214",
+    "Jessica McDonald, Gregory J. Puleo, Strong coloring 2-regular graphs: Cycle restrictions and partial colorings, arXiv:2001.05051",
+    "Aseem Dalal, Jessica McDonald, Songling Shan, A reduction of the \u201ccycles plus K4's\u201d problem, arXiv:2406.17723",
+    "Xin Zhang, A proof of a conjecture on bipartite correspondence packing, arXiv:2611.20504",
+    "Xin Zhang, An asymptotic bound for Yuster's independent transversal factor conjecture, arXiv:2611.26259"
+  ],
+  "new_relative_to": "McDonald\u2013Puleo, Theorems 1.2, 1.3 and 4.1: the unconditional triangle cutoff increases from three to six, the triangle-dependent deletion bound improves from t/4 to t/6, and the order-dependent deletion bound improves from n/22 to n/28.",
+  "id": "strong_colorability",
+  "model": "gpt-6.2-astra",
+  "usd": 3.060314,
+  "eur": 3.169857,
+  "elapsed_s": 8928.6,
+  "status": "completed",
+  "response_id": "resp_0ace57bae2b57dce006b0d3c8a0be087d2b609c8d9c2c75867",
+  "when": "2026-11-30T11:35:06Z"
+}
